@@ -45,6 +45,7 @@ const Scan = (props: Props) => {
       if (!Array.isArray(visits) || visits.length === 0) { fail(t("scan.codeNotFound")); return; }
       const ids: string[] = ArrayHelper.getUniqueValues(visits, "personId");
       const found: PersonInterface[] = await ApiHelper.get("/people/ids?ids=" + encodeURIComponent(ids.join(",")), "MembershipApi");
+      if (!LabelHelper.hasVisitPeople(visits, found)) { fail(t("scan.lookupError")); return; }
       setPeople(found);
       if (!CachedData.printer?.ipAddress) {
         Toast.show(t("scan.noPrinter"), "info");

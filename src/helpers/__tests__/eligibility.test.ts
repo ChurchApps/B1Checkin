@@ -55,6 +55,12 @@ describe("EligibilityHelper.isEligible — age", () => {
     expect(EligibilityHelper.isEligible({ birthDate: new Date("not-a-date") }, nursery, asOf)).toBe("unknown");
   });
 
+  it("keeps a child in the nursery until the calendar day they turn 25 months", () => {
+    const child = { birthDate: "2024-06-04" as any };
+    expect(EligibilityHelper.isEligible(child, nursery, asOf)).toBe("eligible");
+    expect(EligibilityHelper.isEligible(child, nursery, new Date(2026, 6, 4))).toBe("ineligible");
+  });
+
   it("accepts string birthDates", () => {
     expect(EligibilityHelper.isEligible({ birthDate: "2025-07-03" as any }, nursery, asOf)).toBe("eligible");
   });
@@ -98,4 +104,8 @@ describe("EligibilityHelper.isEligible — combined + unconstrained", () => {
   it("unknown when no declared dimension can be evaluated", () => {
     expect(EligibilityHelper.isEligible({}, both, asOf)).toBe("unknown");
   });
+});
+
+it("does not infer an age from a malformed timestamp", () => {
+  expect(EligibilityHelper.parseBirthDate("2000-01-01T25:61Z").getTime()).toBeNaN();
 });

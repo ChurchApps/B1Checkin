@@ -27,16 +27,34 @@ test("typing a last name lists matches as you type and Search still opens the fu
   await page.waitForTimeout(800);
   await expect(live).toHaveCount(0);
 
+  let smithRequests = 0;
+  page.on("request", request => {
+    if (request.url().includes("/people/search?term=Smith")) smithRequests++;
+  });
   await page.getByPlaceholder("Enter last name").fill("Smith");
   await expect(live.getByRole("button", { name: /John Smith/ })).toBeVisible({ timeout: 30000 });
 
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page.getByRole("button", { name: "Back to keypad" })).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole("button", { name: /Mary Smith/ })).toBeVisible();
+  expect(smithRequests).toBe(1);
 });
 
 test("a live search with no matches says so", async ({ page }) => {
   await startKiosk(page);
   await tapDigits(page, "9989");
   await expect(page.getByTestId("lookup-live-results").getByText("No Matches Found")).toBeVisible({ timeout: 30000 });
+});
+
+test("Search retries a malformed live response instead of caching no matches", async ({ page }) => {
+  await startKiosk(page);
+  await page.getByRole("button", { name: "Search by name" }).click();
+  await page.route("**/people/search?term=Smith*", route => route.fulfill({
+    contentType: "text/html", body: "<p>Unavailable</p>"
+  }), { times: 1 });
+  const liveResponse = page.waitForResponse(r => r.url().includes("/people/search?term=Smith"));
+  await page.getByPlaceholder("Enter last name").fill("Smith");
+  await (await liveResponse).finished();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Mary Smith/ })).toBeVisible();
 });

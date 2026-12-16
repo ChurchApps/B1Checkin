@@ -28,9 +28,21 @@ export class EligibilityHelper {
     return months;
   }
 
+  // A birth date is a calendar day. ISO date-only values and midnight UTC
+  // from JSON must not become the previous day on kiosks west of UTC.
+  static parseBirthDate(value: Date | string): Date {
+    if (value instanceof Date) return value;
+    const match = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(value);
+    if (!match) return new Date(value);
+    if (value.length > 10 && Number.isNaN(Date.parse(value))) return new Date(NaN);
+    const [, year, month, day] = match.map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getMonth() === month - 1 && date.getDate() === day ? date : new Date(NaN);
+  }
+
   private static evalAge(person: { birthDate?: Date | string }, group: { minAgeMonths?: number; maxAgeMonths?: number }, asOfDate: Date): Eligibility {
     if (!person.birthDate) return "unknown";
-    const birth = person.birthDate instanceof Date ? person.birthDate : new Date(person.birthDate);
+    const birth = this.parseBirthDate(person.birthDate);
     if (isNaN(birth.getTime())) return "unknown";
     const months = this.ageInMonths(birth, asOfDate);
     if (group.minAgeMonths != null && months < group.minAgeMonths) return "ineligible";

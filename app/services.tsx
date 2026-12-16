@@ -1,13 +1,13 @@
 import React from "react";
 import { FlatList, View } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { loadLabelTemplates } from "../src/helpers/loadLabelTemplates";
 import { useTranslation } from "react-i18next";
 import { MaterialIcons } from "@expo/vector-icons";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { router } from "expo-router";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
-import { AnnouncementHelper, ApiHelper, ArrayHelper, CachedData, FirebaseHelper, GroupInterface, GroupServiceTimeInterface, screenNavigationProps, ServiceTimeHelper, ServiceTimeInterface } from "../src/helpers";
+import { AnnouncementHelper, ApiHelper, CachedData, FirebaseHelper, screenNavigationProps, ServiceTimeHelper } from "../src/helpers";
 import { useCheckinTheme } from "../src/context/CheckinThemeContext";
 import { useAppTheme } from "../src/theme";
 import { Button, EmptyState, ListRow, Screen, SkeletonList } from "../src/components/ui";
@@ -54,54 +54,33 @@ const Services = (props: Props) => {
   const selectService = (serviceId: string) => {
     if (selectingId) return;
     setSelectingId(serviceId);
-    let allClosed = false;
 
-    const promises: Promise<any>[] = [
-      ApiHelper.get("/servicetimes?serviceId=" + serviceId, "AttendanceApi").then(times => {
-        CachedData.serviceId = serviceId;
-        CachedData.serviceTimes = Array.isArray(times) ? ServiceTimeHelper.sortByTime(times) : [];
-        allClosed = CachedData.serviceTimes.length > 0 && CachedData.serviceTimes.every((st: ServiceTimeInterface) => st?.checkinOpen === false);
-      }),
-      ApiHelper.get("/groupservicetimes", "AttendanceApi").then(groupServiceTimes => { CachedData.groupServiceTimes = groupServiceTimes; }),
-      ApiHelper.get("/groups", "MembershipApi").then(groups => { CachedData.groups = groups; }),
-      ApiHelper.get("/checkin/settings", "AttendanceApi")
-        .then((settings: any) => {
-          CachedData.gradePromotionDate = settings?.gradePromotionDate ?? null;
-          CachedData.checkinAnnouncement = AnnouncementHelper.normalize(settings?.checkinAnnouncement);
-        })
-        .catch(() => { CachedData.gradePromotionDate = null; CachedData.checkinAnnouncement = ""; }),
-      ApiHelper.get("/labeltemplates", "AttendanceApi")
-        .then(templates => {
-          CachedData.labelTemplates = Array.isArray(templates) ? templates : [];
-          return AsyncStorage.setItem("@LabelTemplates", JSON.stringify(CachedData.labelTemplates));
-        })
-        .catch(() => AsyncStorage.getItem("@LabelTemplates").then(cached => {
-          try { CachedData.labelTemplates = cached ? JSON.parse(cached) : []; } catch { CachedData.labelTemplates = []; }
-        }).catch(() => { CachedData.labelTemplates = []; }))
-    ];
-
-    Promise.all(promises)
-      .then(() => {
+    // Publish the selection only once all required responses have succeeded.
+    // A late response from a failed attempt must not overwrite a later service.
+    Promise.all([
+      ApiHelper.get("/servicetimes?serviceId=" + serviceId, "AttendanceApi"),
+      ApiHelper.get("/groupservicetimes", "AttendanceApi"),
+      ApiHelper.get("/groups", "MembershipApi"),
+      ApiHelper.get("/checkin/settings", "AttendanceApi").catch(() => null),
+      loadLabelTemplates(CachedData.userChurch?.church?.id)
+    ])
+      .then(([times, links, groups, settings, templates]) => {
+        const serviceTimes = ServiceTimeHelper.sortByTime(times);
+        const allClosed = serviceTimes.length > 0 && serviceTimes.every(st => st.checkinOpen === false);
         if (allClosed) {
-          const opens = ServiceTimeHelper.getOpensLabel(CachedData.serviceTimes, i18n.language);
+          const opens = ServiceTimeHelper.getOpensLabel(serviceTimes, i18n.language);
           setNotOpen(opens ? t("services.checkinOpensAt", { time: opens }) : t("services.checkinNotOpen"));
           setSelectingId(null);
           return;
         }
-        //for simplicity, iterate the group service times and add groups to the services.
-        if (CachedData.serviceTimes && Array.isArray(CachedData.serviceTimes)) {
-          CachedData.serviceTimes.forEach(st => {
-            if (st) {
-              st.groups = [];
-              ArrayHelper.getAll(CachedData.groupServiceTimes || [], "serviceTimeId", st.id).forEach((gst: GroupServiceTimeInterface) => {
-                const g: GroupInterface = ArrayHelper.getOne(CachedData.groups || [], "id", gst.groupId);
-                if (g) {
-                  st.groups?.push(g);
-                }
-              });
-            }
-          });
-        }
+        ServiceTimeHelper.attachGroups(serviceTimes, links, groups);
+        CachedData.serviceId = serviceId;
+        CachedData.serviceTimes = serviceTimes;
+        CachedData.groupServiceTimes = links;
+        CachedData.groups = groups;
+        CachedData.gradePromotionDate = settings?.gradePromotionDate ?? null;
+        CachedData.checkinAnnouncement = AnnouncementHelper.normalize(settings?.checkinAnnouncement);
+        CachedData.labelTemplates = templates;
         router.navigate("/lookup");
         setSelectingId(null);
       })

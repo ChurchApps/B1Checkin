@@ -34,7 +34,7 @@ export class VisitHelper {
   public static getCheckedInById(lookedUp: PersonInterface | null | undefined, today: Date = new Date()): string {
     if (!lookedUp?.id) return "";
     if (lookedUp.householdRole === "Child") return "";
-    const birth = lookedUp.birthDate ? new Date(lookedUp.birthDate) : null;
+    const birth = lookedUp.birthDate ? EligibilityHelper.parseBirthDate(lookedUp.birthDate) : null;
     const knownBirth = birth && !isNaN(birth.getTime()) ? birth : null;
     if (knownBirth) return EligibilityHelper.ageInMonths(knownBirth, today) >= 18 * 12 ? lookedUp.id : "";
     // "Other" can be a child (a grandchild, a foster child), so without a birth date only Head and Spouse count.

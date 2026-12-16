@@ -160,6 +160,7 @@ export interface GroupServiceTimeInterface {
 
 // Attendance interfaces
 export interface VisitInterface {
+  securityCode?: string;
   id?: string;
   personId?: string;
   serviceId?: string;

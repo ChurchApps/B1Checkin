@@ -1,4 +1,4 @@
-import { ServiceTimeInterface } from "./Interfaces";
+import { GroupInterface, GroupServiceTimeInterface, ServiceTimeInterface } from "./Interfaces";
 
 const DAY = 1440;
 const WEEK = 7 * DAY;
@@ -19,6 +19,20 @@ const parseNameTime = (name?: string | null) => {
 };
 
 export class ServiceTimeHelper {
+  static attachGroups(times: ServiceTimeInterface[], links: GroupServiceTimeInterface[], groups: GroupInterface[]) {
+    const byTime = new Map<string, GroupInterface[]>();
+    for (const time of times) {
+      time.groups = [];
+      if (time.id) byTime.set(time.id, time.groups);
+    }
+    const byId = new Map(groups.map(group => [group.id, group]));
+    for (const { serviceTimeId, groupId } of links) {
+      if (!serviceTimeId || !groupId) continue;
+      const group = byId.get(groupId);
+      if (group) byTime.get(serviceTimeId)?.push(group);
+    }
+  }
+
   // Earliest first: the scheduled day and start time when set, else the time in the name, else the name.
   // The Api orders by name as text, which puts "10:30 AM" before "9:00 AM".
   static sortByTime(times: ServiceTimeInterface[]): ServiceTimeInterface[] {

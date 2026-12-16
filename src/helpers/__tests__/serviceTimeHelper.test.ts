@@ -93,3 +93,15 @@ describe("ServiceTimeHelper.sortByTime", () => {
     expect(names(input)).toEqual(["Kids", "Adults", "9:00 AM"]);
   });
 });
+
+it("assigns groups in link order, ignoring missing groups and unrelated service times", () => {
+  const times = [{ id: "morning" }, { id: "evening" }];
+  const groups = [{ id: "a" }, { id: "b" }];
+  ServiceTimeHelper.attachGroups(times, [
+    { serviceTimeId: "other", groupId: "a" },
+    { serviceTimeId: "morning", groupId: "b" },
+    { serviceTimeId: "morning", groupId: "missing" },
+    { serviceTimeId: "morning", groupId: "a" }
+  ], groups);
+  expect(times).toEqual([{ id: "morning", groups: [groups[1], groups[0]] }, { id: "evening", groups: [] }]);
+});

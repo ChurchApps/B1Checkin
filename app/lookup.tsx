@@ -66,14 +66,14 @@ const Lookup = (props: Props) => {
   const [searchFailed, setSearchFailed] = React.useState(false);
   const [manned, setManned] = React.useState(CachedData.stationMode === "manned");
   const [livePeople, setLivePeople] = React.useState<PersonInterface[] | null>(null);
-  const liveSearchSeq = React.useRef(0);
+  const searchRequest = React.useRef<{ url: string; result: Promise<PersonInterface[]> } | null>(null);
 
   useFocusEffect(React.useCallback(() => { setManned(CachedData.stationMode === "manned"); }, []));
 
   const keyHeight = windowHeight < 1000 ? 72 : 88;
   const canSearch = searchMode === "phone" ? phone.length >= 4 : lastName.trim().length >= 2;
 
-  const getSearchUrl = () => searchMode === "phone"
+  const searchUrl = !canSearch ? "" : searchMode === "phone"
     ? "/people/search/phone?number=" + (phone.length > 4 ? phone : phone.slice(-4))
     : "/people/search?term=" + encodeURIComponent(lastName.trim());
 
@@ -110,6 +110,7 @@ const Lookup = (props: Props) => {
 
   const switchMode = (mode: "phone" | "name") => {
     if (mode === searchMode) return;
+    searchRequest.current = null;
     setSearchMode(mode);
     setHasSearched(false);
     setSearchFailed(false);
@@ -117,6 +118,8 @@ const Lookup = (props: Props) => {
   };
 
   const resetSearch = () => {
+    searchRequest.current = null;
+    setIsLoading(false);
     setHasSearched(false);
     setSearchFailed(false);
     setPeople([]);
@@ -129,23 +132,37 @@ const Lookup = (props: Props) => {
     setHasSearched(true);
     setIsLoading(true);
     setSearchFailed(false);
-    ApiHelper.get(getSearchUrl(), "MembershipApi")
-      .then(data => setPeople(data))
-      .catch(() => setSearchFailed(true))
-      .finally(() => setIsLoading(false));
   };
 
-  // Search as the person types, once the same minimum the Search button needs is met.
+  // Promote the same live search to full results even if it is still in flight.
+  // Cleanup prevents a late response from replacing the next family's results.
   React.useEffect(() => {
-    const seq = ++liveSearchSeq.current;
-    if (hasSearched || !canSearch) { setLivePeople(null); return; }
-    const timer = setTimeout(() => {
-      ApiHelper.get(getSearchUrl(), "MembershipApi")
-        .then(data => { if (seq === liveSearchSeq.current) setLivePeople(Array.isArray(data) ? data : []); })
-        .catch(() => { if (seq === liveSearchSeq.current) setLivePeople(null); });
-    }, LIVE_SEARCH_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [searchMode, phone, lastName, hasSearched]);
+    setLivePeople(null);
+    if (searchRequest.current?.url !== searchUrl) searchRequest.current = null;
+    if (!searchUrl || searchFailed) return;
+
+    let active = true;
+    const search = async () => {
+      searchRequest.current ??= { url: searchUrl, result: ApiHelper.get(searchUrl, "MembershipApi") };
+      try {
+        const data = await searchRequest.current.result;
+        if (!Array.isArray(data)) throw new Error("Invalid people search response");
+        if (active) (hasSearched ? setPeople : setLivePeople)(data);
+      } catch {
+        if (active) {
+          searchRequest.current = null;
+          if (hasSearched) setSearchFailed(true);
+        }
+      } finally {
+        if (active && hasSearched) setIsLoading(false);
+      }
+    };
+    const timer = setTimeout(search, hasSearched ? 0 : LIVE_SEARCH_DELAY_MS);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [searchUrl, hasSearched, searchFailed]);
 
   React.useEffect(() => {
     FirebaseHelper.addOpenScreenEvent("Lookup");

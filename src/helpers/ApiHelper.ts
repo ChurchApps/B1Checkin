@@ -13,9 +13,10 @@ export class ApiHelper {
     try {
       const parts = jwt.split(".");
       if (parts.length !== 3) return true;
-      const payload = JSON.parse(atob(parts[1]));
-      if (!payload.exp) return false;
-      return (payload.exp * 1000) < Date.now();
+      const encoded = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      const payload = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, "=")));
+      if (payload.exp === undefined) return false;
+      return !Number.isFinite(payload.exp) || payload.exp * 1000 <= Date.now();
     } catch {
       return true;
     }
@@ -104,20 +105,16 @@ export class ApiHelper {
       if (authHeader) {
         const jwt = authHeader.replace("Bearer ", "");
         if (jwt && this.isJwtExpired(jwt)) {
-          clearTimeout(timeoutId);
           this.clearPermissions();
           throw new Error("JWT token has expired. Please log in again.");
         }
       }
 
       const response = await fetch(url, { ...requestOptions, signal: controller.signal });
-      clearTimeout(timeoutId);
 
       if (!response.ok) {
         const errorText = await response.text();
-        const error = new Error(`HTTP ${response.status}: ${errorText}`);
-        if (this.onError) this.onError(url, requestOptions, error);
-        throw error;
+        throw new Error(`HTTP ${response.status}: ${errorText}`);
       }
 
       const responseText = await response.text();
@@ -126,15 +123,16 @@ export class ApiHelper {
 
       try {
         return JSON.parse(responseText);
-      } catch (parseError) {
+      } catch {
         return responseText;
       }
     } catch (error) {
-      clearTimeout(timeoutId);
       if (this.onError) this.onError(url, requestOptions, error);
       const errorMessage = error instanceof Error ? error.message : String(error);
       ErrorHelper.logError("ApiHelper", `Request failed: ${url} - ${errorMessage}`);
       throw error;
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 }

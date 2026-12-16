@@ -73,6 +73,12 @@ describe("VisitHelper.getCheckedInById", () => {
     expect(VisitHelper.getCheckedInById({ householdRole: "Head" }, today)).toBe("");
   });
 
+  it.each(["2008-11-24", "2008-11-24T00:00:00.000Z"])("does not turn 18 a day early for %s", birthDate => {
+    const person = { id: "p1", birthDate: birthDate as any };
+    expect(VisitHelper.getCheckedInById(person, today)).toBe("");
+    expect(VisitHelper.getCheckedInById(person, new Date(2026, 10, 24))).toBe("p1");
+  });
+
   it("turns 18 on the birthday", () => {
     expect(VisitHelper.getCheckedInById({ id: "p1", birthDate: new Date(2008, 10, 23) }, today)).toBe("p1");
     expect(VisitHelper.getCheckedInById({ id: "p1", birthDate: new Date(2008, 10, 24) }, today)).toBe("");

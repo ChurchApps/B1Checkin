@@ -39,8 +39,7 @@ export class VisitSessionHelper {
   public static getPickupSessions = (visitSessions: VisitSessionInterface[]) => {
     const items: string[] = [];
     visitSessions.forEach(vs => {
-      const name = VisitSessionHelper.getDisplayText(vs);
-      if (name !== "") { items.push(name); }
+      if (VisitSessionHelper.getPickupText(vs)) items.push(VisitSessionHelper.getDisplayText(vs));
     });
     return items.join();
   };

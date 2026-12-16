@@ -3,7 +3,7 @@ import { code128Svg, code39Svg, qrSvg } from "./barcode";
 
 export type LabelContext = Record<string, string>;
 
-const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export class LabelRenderer {
 
