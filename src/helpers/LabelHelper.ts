@@ -6,7 +6,7 @@ import { VisitInterface, PersonInterface, ServiceTimeInterface, GroupInterface, 
 import { ArrayHelper } from "./ArrayHelper";
 import { EligibilityHelper } from "./EligibilityHelper";
 import { PrinterLog } from "./PrinterLog";
-import { LabelContext, LabelRenderer } from "./LabelRenderer";
+import { escapeHtml, LabelContext, LabelRenderer } from "./LabelRenderer";
 
 export class LabelHelper {
 
@@ -71,33 +71,34 @@ export class LabelHelper {
     }
   }
 
-  private static replaceValues(html: string, visit: VisitInterface, childVisits: VisitInterface[], pickupCode: string) {
-    const person: PersonInterface = ArrayHelper.getOne(CachedData.householdMembers || [], "id", visit.personId || "");
-    let isChild: boolean = false;
-    childVisits.forEach(cv => { if (cv.personId === person.id) isChild = true; });
-    let result = html.replace(/\[Name\]/g, person.name?.display || person.displayName || "");
-    result = result.replace(/\[Sessions\]/g, VisitSessionHelper.getDisplaySessions(visit.visitSessions || []).replace(/ ,/g, "<br/>"));
-    result = result.replace(/\[PickupCode\]/g, (isChild) ? pickupCode : "");
-    result = result.replace(/\[Allergies\]/g, (person.nametagNotes) ? person.nametagNotes : "");
-    return result;
+  private static replaceValues(html: string, visit: VisitInterface, childVisits: VisitInterface[], pickupCode: string, people: PersonInterface[]) {
+    const person: PersonInterface = ArrayHelper.getOne(people, "id", visit.personId || "") || {};
+    const fields: Record<string, string> = {
+      Name: escapeHtml(person.name?.display || person.displayName || "Unknown"),
+      Sessions: (visit.visitSessions || []).map(vs => escapeHtml(VisitSessionHelper.getDisplayText(vs))).join("<br/>"),
+      PickupCode: childVisits.some(cv => cv.personId === visit.personId) ? escapeHtml(pickupCode) : "",
+      Allergies: escapeHtml(person.nametagNotes || "")
+    };
+    // Substitute once so literal template tokens and dollar signs in names stay unchanged.
+    return html.replace(/\[(Name|Sessions|PickupCode|Allergies)\]/g, (_, key) => fields[key]);
   }
 
-  private static replaceValuesPickup(html: string, childVisits: VisitInterface[], pickupCode: string) {
-    const childList: string[] = [];
-    const allergiesList: string[] = [];
-    childVisits.forEach(cv => {
-      const person: PersonInterface = ArrayHelper.getOne(CachedData.householdMembers || [], "id", cv.personId || "");
-      childList.push((person.name?.display || person.displayName || "Unknown") + " - " + VisitSessionHelper.getPickupSessions(cv.visitSessions || []));
-      allergiesList.push(person.nametagNotes ?? "");
-    });
-    let childBullets = "";
-    let allergiesBullets = "";
-    childList.forEach(child => childBullets += "<li>" + child + "</li>");
-    allergiesList.forEach(child => allergiesBullets += "<li>" + child + "</li>");
-    let result = html.replace(/\[Children\]/g, childBullets);
-    result = result.replace(/\[PickupCode\]/g, pickupCode);
-    result = result.replace(/\[Allergies\]/g, allergiesBullets);
-    return result;
+  private static replaceValuesPickup(html: string, childVisits: VisitInterface[], pickupCode: string, people: PersonInterface[]) {
+    const children: string[] = [];
+    const allergies: string[] = [];
+    for (const visit of childVisits) {
+      const person: PersonInterface = ArrayHelper.getOne(people, "id", visit.personId || "") || {};
+      const name = person.name?.display || person.displayName || "Unknown";
+      const rooms = VisitSessionHelper.getPickupSessions(visit.visitSessions || []);
+      children.push("<li>" + escapeHtml(name + " - " + rooms) + "</li>");
+      allergies.push("<li>" + escapeHtml(person.nametagNotes || "") + "</li>");
+    }
+    const fields: Record<string, string> = {
+      Children: children.join(""),
+      PickupCode: escapeHtml(pickupCode),
+      Allergies: allergies.join("")
+    };
+    return html.replace(/\[(Children|PickupCode|Allergies)\]/g, (_, key) => fields[key]);
   }
 
   private static getTemplateBlocks(labelType: string): LabelBlockInterface[] | null {
@@ -122,9 +123,8 @@ export class LabelHelper {
 
   // Month/day only, +/- windowDays, wraps across year end (e.g. Dec 30 vs Jan 2) and normalizes Feb 29 to Feb 28 in non-leap years.
   public static isBirthdayWithin(birthDate: Date | string | null | undefined, windowDays: number, today: Date = new Date()): boolean {
-    if (!birthDate) return false;
-    const bd = birthDate instanceof Date ? birthDate : new Date(birthDate);
-    if (isNaN(bd.getTime())) return false;
+    const bd = this.parseBirthDate(birthDate);
+    if (!bd) return false;
     const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
     const oneDay = 86400000;
     const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
@@ -140,9 +140,7 @@ export class LabelHelper {
   // "YYYY-MM-DD..." strings are read as a local calendar date so the day never shifts with the kiosk's time zone.
   public static parseBirthDate(birthDate: Date | string | null | undefined): Date | null {
     if (!birthDate) return null;
-    if (birthDate instanceof Date) return isNaN(birthDate.getTime()) ? null : birthDate;
-    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(birthDate);
-    const bd = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(birthDate);
+    const bd = EligibilityHelper.parseBirthDate(birthDate);
     return isNaN(bd.getTime()) ? null : bd;
   }
 
@@ -177,16 +175,16 @@ export class LabelHelper {
   }
 
   // Name and phone of the adult who checked this person in, from the household loaded for the check-in (blank when none).
-  public static getCheckedInBy(visit: VisitInterface): { name: string; phone: string } {
-    const adult: PersonInterface | null = visit.checkedInById ? ArrayHelper.getOne(CachedData.householdMembers || [], "id", visit.checkedInById) : null;
+  public static getCheckedInBy(visit: VisitInterface, people = CachedData.householdMembers): { name: string; phone: string } {
+    const adult: PersonInterface | null = visit.checkedInById ? ArrayHelper.getOne(people, "id", visit.checkedInById) : null;
     if (!adult) return { name: "", phone: "" };
     const ci = adult.contactInfo || {};
     return { name: adult.name?.display || adult.displayName || "", phone: ci.mobilePhone || ci.homePhone || ci.workPhone || "" };
   }
 
-  private static getNametagContext(visit: VisitInterface, isChild: boolean, pickupCode: string): LabelContext {
-    const person: PersonInterface = ArrayHelper.getOne(CachedData.householdMembers || [], "id", visit.personId || "") || {};
-    const checkedInBy = this.getCheckedInBy(visit);
+  private static getNametagContext(visit: VisitInterface, isChild: boolean, pickupCode: string, people: PersonInterface[]): LabelContext {
+    const person: PersonInterface = ArrayHelper.getOne(people, "id", visit.personId || "") || {};
+    const checkedInBy = this.getCheckedInBy(visit, people);
     return {
       ...this.getCommonContext(isChild ? pickupCode : ""),
       "person.displayName": person.name?.display || person.displayName || "",
@@ -205,11 +203,11 @@ export class LabelHelper {
     };
   }
 
-  private static getPickupContext(childVisits: VisitInterface[], pickupCode: string): LabelContext {
+  private static getPickupContext(childVisits: VisitInterface[], pickupCode: string, people: PersonInterface[]): LabelContext {
     const children: string[] = [];
     const allergies: string[] = [];
     childVisits.forEach(cv => {
-      const person: PersonInterface = ArrayHelper.getOne(CachedData.householdMembers || [], "id", cv.personId || "") || {};
+      const person: PersonInterface = ArrayHelper.getOne(people, "id", cv.personId || "") || {};
       children.push((person.name?.display || person.displayName || "Unknown") + " - " + VisitSessionHelper.getPickupSessions(cv.visitSessions || []));
       if (person.nametagNotes) allergies.push((person.name?.display || person.displayName || "Unknown") + " - " + person.nametagNotes);
     });
@@ -235,10 +233,6 @@ export class LabelHelper {
     return result;
   }
 
-  private static getChildVisits() {
-    return LabelHelper.selectChildVisits(CachedData.pendingVisits, CachedData.serviceTimes || []);
-  }
-
   private static shouldPrintNametag(visit: VisitInterface): boolean {
     let shouldPrint = false;
     visit.visitSessions?.forEach(vs => {
@@ -261,43 +255,47 @@ export class LabelHelper {
     return shouldPrint;
   }
 
-  // Preserves adult-blank-code contract by temporarily swapping cached data.
-  public static async getAllLabelsFor(visits: VisitInterface[], people: PersonInterface[], securityCode?: string) {
-    const prevPending = CachedData.pendingVisits;
-    const prevMembers = CachedData.householdMembers;
-    CachedData.pendingVisits = visits;
-    CachedData.householdMembers = people;
-    try {
-      return await this.getAllLabels(securityCode);
-    } finally {
-      CachedData.pendingVisits = prevPending;
-      CachedData.householdMembers = prevMembers;
-    }
+  public static async getAllLabels(securityCode?: string) {
+    return this.getAllLabelsFor(CachedData.pendingVisits, CachedData.householdMembers, securityCode);
   }
 
-  public static async getAllLabels(securityCode?: string) {
+  public static hasVisitPeople(visits: VisitInterface[], people: PersonInterface[]) {
+    if (!Array.isArray(people)) return false;
+    const ids = new Set(people.map(person => person.id));
+    return visits.every(visit => !!visit.personId && ids.has(visit.personId));
+  }
+
+  // Reprints can overlap template reads. Keep each family's data local to its print job.
+  public static async getAllLabelsFor(visits: VisitInterface[], people: PersonInterface[], securityCode?: string) {
     try {
+      // Never print a partial family or omit a child's nametag notes on a failed lookup.
+      if (!this.hasVisitPeople(visits, people)) {
+        PrinterLog.add("Cannot print labels: incomplete people lookup");
+        return [];
+      }
       const pickupCode = securityCode || LabelHelper.generatePickupCode();
-      const childVisits: VisitInterface[] = LabelHelper.getChildVisits();
+      const childVisits: VisitInterface[] = LabelHelper.selectChildVisits(visits, CachedData.serviceTimes || []);
       const nametagBlocks = this.getTemplateBlocks("nametag");
       const pickupBlocks = this.getTemplateBlocks("pickup");
-      const labelTemplate = nametagBlocks ? "" : await this.readHtml("1_1x3_5.html");
-      const pickupTemplate = pickupBlocks ? "" : await this.readHtml("pickup_1_1x3_5.html");
+      const [labelTemplate, pickupTemplate] = await Promise.all([
+        nametagBlocks ? "" : this.readHtml("1_1x3_5.html"),
+        pickupBlocks || !childVisits.length ? "" : this.readHtml("pickup_1_1x3_5.html")
+      ]);
       const result: string[] = [];
 
-      CachedData.pendingVisits.forEach(pv => {
+      visits.forEach(pv => {
         if (pv.visitSessions && pv.visitSessions.length > 0 && this.shouldPrintNametag(pv)) {
           const isChild = childVisits.some(cv => cv.personId === pv.personId);
           result.push(nametagBlocks
-            ? LabelRenderer.render(nametagBlocks, this.getNametagContext(pv, isChild, pickupCode), { checkinType: this.printedCheckinType(pv) })
-            : this.replaceValues(labelTemplate, pv, childVisits, pickupCode));
+            ? LabelRenderer.render(nametagBlocks, this.getNametagContext(pv, isChild, pickupCode, people), { checkinType: this.printedCheckinType(pv) })
+            : this.replaceValues(labelTemplate, pv, childVisits, pickupCode, people));
         }
       });
 
       if (childVisits.length > 0 && this.shouldPrintPickup(childVisits)) {
         result.push(pickupBlocks
-          ? LabelRenderer.render(pickupBlocks, this.getPickupContext(childVisits, pickupCode))
-          : this.replaceValuesPickup(pickupTemplate, childVisits, pickupCode));
+          ? LabelRenderer.render(pickupBlocks, this.getPickupContext(childVisits, pickupCode, people))
+          : this.replaceValuesPickup(pickupTemplate, childVisits, pickupCode, people));
       }
       PrinterLog.add(`getAllLabels: produced ${result.length} label(s)`);
       return result;

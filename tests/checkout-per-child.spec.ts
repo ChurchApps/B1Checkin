@@ -23,6 +23,26 @@ test.afterAll(async ({ request }) => {
   await deleteVisitsForPeople(request, attendance, DEMO.serviceId, DEMO.davisKids);
 });
 
+test("checkout refuses a partial roster or a code spanning households", async ({ page }) => {
+  await startKiosk(page);
+  await enableManned(page);
+  await page.getByRole("button", { name: "Check Out" }).click();
+  const input = page.getByPlaceholder("____");
+  for (const mode of ["missing", "mixed"]) {
+    await page.route("**/membership/people/ids?*", async route => {
+      const response = await route.fetch();
+      const rows = await response.json();
+      if (mode === "missing") rows.pop();
+      else rows[1].householdId = "different";
+      await route.fulfill({ response, json: rows });
+    }, { times: 1 });
+    await input.fill(code);
+    await expect(page.getByText("Couldn't look up that code. Please try again.")).toBeVisible();
+    await expect(input).toHaveValue("");
+    await expect(page.getByText("Who is picking up?")).toHaveCount(0);
+  }
+});
+
 test("manned check-out lists each child checked and sends only the checked visits", async ({ page, request }) => {
   await startKiosk(page);
   await enableManned(page);

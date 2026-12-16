@@ -33,7 +33,7 @@ export class ErrorHelper {
   }
 
   static initUnhandled() {
-    setJSExceptionHandler((error, isFatal) => {
+    setJSExceptionHandler((error) => {
       ErrorHelper.logError("Unhandled Javascript", error.toString());
     });
   }

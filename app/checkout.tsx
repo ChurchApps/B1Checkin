@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { MaterialIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
+import { checkoutPeople, reprintGroups } from "../src/helpers/checkoutPeople";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import PrintUI from "../src/components/PrintUI";
@@ -64,6 +65,15 @@ const Checkout = (props: Props) => {
     inputRef.current?.focus();
   };
 
+  // An unavailable list may contain a pickup restriction. Let lookup fail so
+  // staff can retry instead of treating an error as an unrestricted household.
+  const loadPickupPeople = async (householdId?: string): Promise<HouseholdPickupInterface[]> => {
+    if (!householdId) return [];
+    const pickup = await ApiHelper.get("/householdpickup/" + householdId, "MembershipApi");
+    if (!Array.isArray(pickup)) throw new Error("Invalid household pickup response");
+    return pickup;
+  };
+
   const lookupCode = (value: string) => {
     setLooking(true);
     setError("");
@@ -76,15 +86,16 @@ const Checkout = (props: Props) => {
         const ids: string[] = ArrayHelper.getUniqueValues(found, "personId");
         const people: PersonInterface[] = await ApiHelper.get("/people/ids?ids=" + encodeURIComponent(ids.join(",")), "MembershipApi");
         const householdId = people[0]?.householdId;
-        const members: PersonInterface[] = householdId ? await ApiHelper.get("/people/household/" + householdId, "MembershipApi") : [];
-        const pickup: HouseholdPickupInterface[] = householdId
-          ? await ApiHelper.get("/householdpickup/" + householdId, "MembershipApi").catch(() => [])
-          : [];
+        const roster = checkoutPeople(found, people, householdId);
+        const [members, pickup]: [PersonInterface[], HouseholdPickupInterface[]] = await Promise.all([
+          householdId ? ApiHelper.get("/people/household/" + householdId, "MembershipApi") : [],
+          loadPickupPeople(householdId)
+        ]);
         setVisits(found);
         setSelectedPersonIds(ids);
-        setChildren(people);
+        setChildren(roster);
         setAdults(members.filter(m => !ids.includes(m.id || "") && m.householdRole !== "Child"));
-        setPickupPeople(Array.isArray(pickup) ? pickup : []);
+        setPickupPeople(pickup);
         setLooking(false);
       })
       .catch(() => reset(t("checkout.lookupError")));
@@ -104,14 +115,13 @@ const Checkout = (props: Props) => {
         return;
       }
       const ids: string[] = ArrayHelper.getUniqueValues(found, "personId");
-      const pickup: HouseholdPickupInterface[] = householdId
-        ? await ApiHelper.get("/householdpickup/" + householdId, "MembershipApi").catch(() => [])
-        : [];
+      const roster = checkoutPeople(found, members, householdId);
+      const pickup = await loadPickupPeople(householdId);
       setVisits(found);
       setSelectedPersonIds(ids);
-      setChildren(members.filter(m => ids.includes(m.id || "")));
+      setChildren(roster);
       setAdults(members.filter(m => !ids.includes(m.id || "") && m.householdRole !== "Child"));
-      setPickupPeople(Array.isArray(pickup) ? pickup : []);
+      setPickupPeople(pickup);
       setLoadingPersonId(null);
     } catch {
       setLoadingPersonId(null);
@@ -174,12 +184,17 @@ const Checkout = (props: Props) => {
       });
   };
 
+  const printGroups = reprintGroups(visits);
   const reprint = async () => {
-    if (reprinting) return;
+    if (reprinting || !printGroups.size) return;
     setReprinting(true);
     try {
       PrinterLog.add("--- Reprint from checkout ---");
-      const labels = await LabelHelper.getAllLabelsFor(visits, children, code);
+      const labels: string[] = [];
+      for (const [savedCode, group] of printGroups) {
+        const batch = await LabelHelper.getAllLabelsFor(group, children, savedCode);
+        labels.push(...batch);
+      }
       if (labels.length === 0) { Toast.show(t("checkout.nothingToPrint"), "info"); setReprinting(false); return; }
       setReprintLabels(labels);
     } catch {
@@ -295,7 +310,7 @@ const Checkout = (props: Props) => {
       {manned && (
         <View style={{ flexDirection: "row", gap: theme.spacing.md, marginBottom: theme.spacing.md }}>
           <Button label={t("checkout.pageParent")} variant="outline" size="md" icon="sms" onPress={() => { setPageResult(""); setPageOpen(true); }} style={{ flex: 1 }} />
-          <Button label={t("checkout.reprint")} variant="outline" size="md" icon="print" loading={reprinting} onPress={reprint} style={{ flex: 1 }} />
+          <Button label={t("checkout.reprint")} variant="outline" size="md" icon="print" disabled={!printGroups.size} loading={reprinting} onPress={reprint} style={{ flex: 1 }} />
         </View>
       )}
       <Text style={{ ...theme.type.overline, color: theme.colors.textMuted, marginBottom: theme.spacing.sm }}>{t("checkout.checkingOut")}</Text>

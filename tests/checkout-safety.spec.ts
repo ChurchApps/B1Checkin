@@ -9,7 +9,7 @@ const ATT = "http://127.0.0.1:8084/attendance";
 let code = "";
 let visitId = "";
 
-test.beforeAll(async ({ request }) => {
+test.beforeEach(async ({ request }) => {
   const { attendance } = await apiLogin(request);
   const res = await directCheckin(request, attendance, { serviceId: DEMO.serviceId, personId: DEMO.michael, serviceTimeId: DEMO.serviceTimeId, groupId: DEMO.preschool });
   code = res.securityCode;
@@ -17,7 +17,7 @@ test.beforeAll(async ({ request }) => {
   visitId = found[0].id;
 });
 
-test.afterAll(async ({ request }) => {
+test.afterEach(async ({ request }) => {
   const { attendance } = await apiLogin(request);
   await deleteVisitsForPeople(request, attendance, DEMO.serviceId, [DEMO.michael]);
 });
@@ -73,4 +73,18 @@ test("checkout Scan button opens the pickup-code camera scanner", async ({ page 
   await page.getByRole("button", { name: "Cancel" }).last().click();
   await expect(page.getByText("Scan pickup code", { exact: true })).toHaveCount(0);
   await expect(page.getByPlaceholder("____")).toBeVisible();
+});
+
+test("checkout waits for pickup restrictions and allows retry after a failed lookup", async ({ page }) => {
+  await startKiosk(page);
+  await enableManned(page);
+  await page.getByRole("button", { name: "Check Out" }).click();
+  await page.route("**/membership/householdpickup/**", route => route.fulfill({ status: 503, body: "Unavailable" }), { times: 1 });
+
+  const input = page.getByPlaceholder("____");
+  await input.fill(code);
+  await expect(page.getByText("Couldn't look up that code. Please try again.")).toBeVisible();
+  await expect(page.getByText("Who is picking up?")).toHaveCount(0);
+  await input.fill(code);
+  await expect(page.getByText(/Grandma Edna/)).toBeVisible();
 });
