@@ -323,7 +323,7 @@ const Checkout = (props: Props) => {
             key={child.id}
             accessibilityRole="checkbox"
             accessibilityLabel={childName}
-            accessibilityState={{ checked }}
+            aria-checked={checked}
             disabled={submitting}
             onPress={() => toggleChild(child.id || "")}
             style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: theme.spacing.md, backgroundColor: pressed ? theme.colors.primarySoft : theme.colors.surface, borderRadius: theme.radius.lg, padding: theme.spacing.md, marginBottom: theme.spacing.sm, ...theme.elevation.e1 })}>
