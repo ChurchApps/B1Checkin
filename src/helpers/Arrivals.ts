@@ -19,16 +19,51 @@ export function updateQueue(rows: Arrival[], scope: string, action?: string | Ar
 }
 
 let tail = Promise.resolve();
-export function arrivals(scope: string, action?: string | Arrival) {
-  const run = async () => {
-    const previous = await readArrivals() || "[]";
-    const next = updateQueue(JSON.parse(previous), scope, action);
-    const serialized = JSON.stringify(next);
-    if (serialized !== previous) await writeArrivals(serialized);
-    return next.filter(row => row.scope === scope);
-  };
+function locked<T>(run: () => Promise<T>): Promise<T> {
   const pending = tail.then(async () => typeof navigator !== "undefined" && navigator.locks
     ? await navigator.locks.request("b1arrivals", run) : run());
   tail = pending.then(() => {}, () => {});
   return pending;
+}
+
+async function edit(change: (rows: Arrival[]) => Arrival[]) {
+  const previous = await readArrivals() || "[]";
+  const next = change(JSON.parse(previous));
+  const serialized = JSON.stringify(next);
+  if (serialized !== previous) await writeArrivals(serialized);
+  return next;
+}
+
+export function arrivals(scope: string, action?: string | Arrival) {
+  return locked(async () => {
+    const next = await edit(rows => updateQueue(rows, scope, action));
+    return next.filter(row => row.scope === scope);
+  });
+}
+
+// Read once for all visible services. No digits leave the store for this screen.
+export function arrivalCounts(scopes: string[]) {
+  return locked(async () => {
+    const counts = new Map<string, number>();
+    if (!scopes.length) return counts;
+    const rows = await edit(stored => updateQueue(stored, scopes[0]));
+    for (const row of rows) {
+      if (scopes.includes(row.scope)) counts.set(row.scope, (counts.get(row.scope) || 0) + 1);
+    }
+    return counts;
+  });
+}
+
+export function forgetArrivals(api: string, userId: string) {
+  return locked(async () => {
+    await edit(rows => rows.filter(row => {
+      // Older anonymous lists cannot be safely assigned to a staff member.
+      try {
+        const [host, owner, , service] = JSON.parse(row.scope);
+        return service && (host !== api || owner !== userId);
+      } catch {
+        return false;
+      }
+    }));
+  });
 }

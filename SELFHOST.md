@@ -37,7 +37,11 @@ Keep the signed-in tablet open. In **Manned station mode**, open **Arrival list*
 
 When a list is pending the kiosk probes the public settings endpoint every 30 seconds. Once connected, use **Look up** for each entry, verify the household and existing attendance, then use ordinary check-in. Remove the entry after confirmation. The kiosk never blindly replays a write. Matching digits can belong to different families.
 
-Entries are local to this device, API, church and service. The kiosk purges entries over two hours old the next time it reads or changes the list. It holds up to 50 entries across services. Browser data uses AES-GCM with a non-exportable IndexedDB key. Native data uses Expo SecureStore. Storage failures leave the family unconfirmed. Keep a paper fallback ready. A signed-in staffed station is required to reopen a list after restart. No directory, child notes or pickup permissions are copied into the list.
+If the station restarts, reconnect and sign in on the same device with the original staff account. Select the church. In staffed mode, **Resume waiting list** next to a service shows the pending count. Choose that service and open the list to see phone suffixes and expiration times. A reload requires online authentication. The kiosk does not keep household names, contact records or pickup permissions for offline use.
+
+Complete the waiting list before signing out. Explicit logout removes that account’s waiting lists for every church on this API and resets the station to self-service. Switching to self-service hides the list. Keep a staffed station under staff supervision and lock its settings with a PIN.
+
+Entries are local to this device, API, staff account, church and service. The kiosk purges entries over two hours old the next time it reads or changes the list. It holds up to 50 entries across services. Browser data uses AES-GCM with a non-exportable IndexedDB key. Native data uses Expo SecureStore. Storage failures leave the family unconfirmed. Keep a paper fallback ready. A signed-in staffed station is required to reopen a list after restart. No directory, child notes or pickup permissions are copied into the list.
 
 ## Local browser tests
 

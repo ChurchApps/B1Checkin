@@ -1,5 +1,8 @@
 {
   "arrivals": {
+    "resume": "Resume waiting list ({{count}})",
+    "expires": "Expires at {{time}}",
+    "signOut": "Signing out clears your waiting lists on this station for all services. Complete any pending check-ins first.",
     "enlarge": "Show larger QR code",
     "notice": "This kiosk connects to your church’s server for membership lookup, check-in and pickup. Device settings are stored locally. The optional staffed waiting list stores encrypted phone suffixes on this device for up to two hours of use. Ask your church administrator for its complete privacy policy before signing in.",
     "unconfirmed": "Check-in unconfirmed",

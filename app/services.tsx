@@ -4,7 +4,9 @@ import { loadLabelTemplates } from "../src/helpers/loadLabelTemplates";
 import { useTranslation } from "react-i18next";
 import { MaterialIcons } from "@expo/vector-icons";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { router } from "expo-router";
+import { arrivalCounts } from "../src/helpers/Arrivals";
+import { SessionHelper } from "../src/helpers/SessionHelper";
+import { router, useFocusEffect } from "expo-router";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import { AnnouncementHelper, ApiHelper, CachedData, FirebaseHelper, screenNavigationProps, ServiceTimeHelper } from "../src/helpers";
@@ -25,6 +27,24 @@ const Services = (props: Props) => {
   const [campuses, setCampuses] = React.useState<any[]>([]);
   const [selectingId, setSelectingId] = React.useState<string | null>(null);
   const [notOpen, setNotOpen] = React.useState<string | null>(null);
+
+  const [waiting, setWaiting] = React.useState<Map<string, number>>(new Map());
+  useFocusEffect(React.useCallback(() => {
+    if (!services.length || CachedData.stationMode !== "manned") return;
+    let active = true;
+    const refresh = () => {
+      const scopes = services.map((service: { id: string }) => SessionHelper.arrivalScope(service.id)).filter(Boolean);
+      arrivalCounts(scopes).then(counts => {
+        if (active) setWaiting(counts);
+      }).catch(() => { if (active) setWaiting(new Map()); });
+    };
+    refresh();
+    const timer = setInterval(refresh, 30000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [services]));
 
   const loadData = () => {
     setIsLoading(true);
@@ -91,11 +111,17 @@ const Services = (props: Props) => {
       });
   };
 
+  const serviceSubtitle = (service: { id: string; campusId: string }) => {
+    const count = waiting.get(SessionHelper.arrivalScope(service.id));
+    const campus = campuses.find(c => c.id === service.campusId)?.name;
+    return [campus, count ? t("arrivals.resume", { count }) : ""].filter(Boolean).join(" · ");
+  };
+
   const getRow = ({ item, index }: { item: any; index: number }) => (
     <Animated.View entering={FadeInDown.duration(200).delay(Math.min(index, 8) * 40)}>
       <ListRow
         title={item.name}
-        subtitle={campuses.find((c: any) => c.id === item.campusId)?.name}
+        subtitle={serviceSubtitle(item)}
         left={
           <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: theme.colors.primarySoft, alignItems: "center", justifyContent: "center" }}>
             <MaterialIcons name="event" size={22} color={theme.colors.primary} />

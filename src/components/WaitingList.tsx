@@ -4,7 +4,8 @@ import { ScrollView, Text, View } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { ApiHelper } from "../helpers/ApiHelper";
 import { CachedData } from "../helpers/CachedData";
-import { Arrival, arrivals } from "../helpers/Arrivals";
+import { SessionHelper } from "../helpers/SessionHelper";
+import { Arrival, arrivals, expiry } from "../helpers/Arrivals";
 import { useAppTheme } from "../theme";
 import { Button, Sheet, TextField } from "./ui";
 
@@ -20,14 +21,18 @@ export default function WaitingList({ phone, failed, lookup }: Props) {
   const [error, setError] = React.useState(false);
   const [reachable, setReachable] = React.useState<boolean>();
   const church = CachedData.userChurch?.church?.id;
-  const api = ApiHelper.getConfig("MembershipApi")?.url;
   const service = CachedData.serviceId;
-  const scope = church && api && service ? JSON.stringify([api, church, service]) : "";
+  const scope = SessionHelper.arrivalScope(service);
 
   useFocusEffect(React.useCallback(() => {
     let active = true;
     const refresh = async () => {
       try {
+        if (!scope || SessionHelper.arrivalScope(service) !== scope) {
+          setOpen(false);
+          setRows([]);
+          return;
+        }
         const current = await arrivals(scope);
         if (!active) return;
         setRows(current);
@@ -45,10 +50,10 @@ export default function WaitingList({ phone, failed, lookup }: Props) {
       active = false;
       clearInterval(interval);
     };
-  }, [scope, church, failed, open]));
+  }, [scope, church, failed, open, service]));
 
   async function change(action: string | Arrival) {
-    if (busy) return;
+    if (busy || !scope || SessionHelper.arrivalScope(service) !== scope) return;
     setBusy(true);
     try {
       setRows(await arrivals(scope, action));
@@ -61,6 +66,7 @@ export default function WaitingList({ phone, failed, lookup }: Props) {
     }
   }
 
+  if (!scope) return null;
   const status = reachable === false ? t("arrivals.offline") : reachable ? t("arrivals.online") : failed ? t("arrivals.failed") : "";
   const title = rows.length ? t("arrivals.waiting", { count: rows.length }) : t("arrivals.title");
   return (
@@ -83,6 +89,9 @@ export default function WaitingList({ phone, failed, lookup }: Props) {
           {rows.map(row => (
             <View key={row.at} style={{ gap: theme.spacing.sm }}>
               <Text style={{ ...theme.type.bodyLg, color: theme.colors.textPrimary }}>{new Date(row.at).toLocaleTimeString()} · ••• {row.digits}</Text>
+              <Text style={{ ...theme.type.body, color: theme.colors.textMuted }}>
+                {t("arrivals.expires", { time: new Date(row.at + expiry).toLocaleTimeString() })}
+              </Text>
               <View style={{ flexDirection: "row", gap: theme.spacing.sm }}>
                 <Button label={t("arrivals.lookup")} size="md" variant="secondary" disabled={busy} onPress={() => { setOpen(false); lookup(row.digits); }} />
                 <Button label={t("arrivals.remove")} size="md" variant="ghost" disabled={busy} onPress={() => change(row)} />
