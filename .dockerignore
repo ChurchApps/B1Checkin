@@ -1,0 +1,24 @@
+.git
+**/node_modules
+**/.env*
+**/dist
+**/test-results
+**/playwright-report
+**/.expo
+.yarn/cache
+.yarn/install-state.gz
+
+# Mobile projects, credentials and signing material are outside the web build.
+android
+ios
+**/*.keystore
+**/*.jks
+**/*.p12
+**/*.p8
+**/*.pfx
+**/*.key
+**/*.pem
+**/*.mobileprovision
+**/credentials.json
+**/google-service-account.json
+**/GoogleService-Info.plist
