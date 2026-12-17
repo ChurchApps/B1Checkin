@@ -1,6 +1,7 @@
+import { VisitHelper } from "../../src/helpers/VisitHelper";
 import { APIRequestContext, expect } from "@playwright/test";
 
-const BASE = "http://127.0.0.1:8084";
+const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
 const auth = (jwt: string) => ({ Authorization: "Bearer " + jwt });
 
 export interface Jwts { membership: string; attendance: string; }
@@ -38,12 +39,11 @@ export async function directCheckin(request: APIRequestContext, jwt: string, opt
 }
 
 // Uses /visits?personId (not /visits/checkin) to avoid date-copy id mangling.
-export async function deleteVisitsForPeople(request: APIRequestContext, jwt: string, _serviceId: string, personIds: string[]) {
-  const today = new Date().toLocaleDateString("en-CA");
+export async function deleteVisitsForPeople(request: APIRequestContext, jwt: string, serviceId: string, personIds: string[]) {
   for (const personId of personIds) {
     const visits = await (await request.get(BASE + "/attendance/visits?personId=" + personId, { headers: auth(jwt) })).json();
     for (const v of Array.isArray(visits) ? visits : []) {
-      if (v.id && String(v.visitDate).slice(0, 10) === today) {
+      if (v.id && v.serviceId === serviceId && VisitHelper.isToday(v)) {
         await request.delete(BASE + "/attendance/visits/" + v.id, { headers: auth(jwt) }).catch(() => {});
       }
     }

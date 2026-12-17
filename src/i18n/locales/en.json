@@ -1,4 +1,26 @@
 {
+  "arrivals": {
+    "enlarge": "Show larger QR code",
+    "notice": "This kiosk connects to your church’s server for membership lookup, check-in and pickup. Device settings are stored locally. The optional staffed waiting list stores encrypted phone suffixes on this device for up to two hours of use. Ask your church administrator for its complete privacy policy before signing in.",
+    "unconfirmed": "Check-in unconfirmed",
+    "confirming": "Confirming check-in…",
+    "verify": "Keep children with you. Ask staff to verify attendance before trying again.",
+    "back": "Back to lookup",
+    "offline": "Offline",
+    "online": "Connected",
+    "failed": "Lookup failed",
+    "title": "Arrival list",
+    "heading": "Waiting for check-in",
+    "instructions": "Keep children with their guardians. This list saves only the last four digits locally for two hours. It does not check anyone in.",
+    "placeholder": "Last four phone digits",
+    "add": "Add to waiting list",
+    "storage": "Could not update the list. Check device storage or use a paper list.",
+    "review": "Look up each family when connected. Verify the household and check-in status before submitting. Remove the entry after confirmation.",
+    "lookup": "Look up",
+    "remove": "Remove",
+    "close": "Close",
+    "waiting": "{{count}} waiting"
+  },
   "addGuest": {
     "addButton": "Add Guest",
     "addFailed": "Couldn't add the guest. Please try again.",

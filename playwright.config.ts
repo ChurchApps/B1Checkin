@@ -24,7 +24,7 @@ export default defineConfig({
     navigationTimeout: 60 * 1000
   },
 
-  webServer: [
+  webServer: process.env.API_BASE ? undefined : [
     {
       command: "npm --prefix ../Api run dev",
       url: "http://localhost:8084/health",
@@ -47,6 +47,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
+        launchOptions: { args: ["--deny-permission-prompts", "--use-fake-device-for-media-stream", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1"] },
         headless: true,
         viewport: { width: 800, height: 1280 }
       }

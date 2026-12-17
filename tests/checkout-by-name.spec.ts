@@ -1,9 +1,10 @@
+import { VisitHelper } from "../src/helpers/VisitHelper";
 import { expect, test } from "@playwright/test";
 import { enableManned, startKiosk } from "./helpers/kiosk";
 import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO } from "./helpers/api";
 
 const AJWT = (jwt: string) => ({ Authorization: "Bearer " + jwt });
-const ATT = "http://127.0.0.1:8084/attendance";
+const ATT = (process.env.API_BASE || "http://127.0.0.1:8084") + "/attendance";
 const [olivia, noah] = DEMO.davisKids;
 
 // Check out without a printed code: staff find the family by last name, then the usual pickup step runs.
@@ -43,8 +44,7 @@ test("checkout by last name finds the family's active check-ins and records the 
   const active = await (await request.get(ATT + "/visits/active?peopleIds=" + olivia + "," + noah, { headers: AJWT(attendance) })).json();
   expect(active).toEqual([]);
   const visits = await (await request.get(ATT + "/visits?personId=" + olivia, { headers: AJWT(attendance) })).json();
-  const today = new Date().toLocaleDateString("en-CA");
-  const todays = visits.find((v: any) => String(v.visitDate).slice(0, 10) === today);
+  const todays = visits.find((v: any) => v.serviceId === DEMO.serviceId && VisitHelper.isToday(v));
   expect(todays?.checkedOutBy).toBe("Emily Davis");
 });
 

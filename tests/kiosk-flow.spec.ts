@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 import { apiLogin, deleteVisitsForPeople, DEMO, directCheckin } from "./helpers/api";
 import { confirmDuplicateIfPresent, startKiosk, tapDigits, WELCOME_TITLE } from "./helpers/kiosk";
 
-test("family checks in via phone keypad search", async ({ page }) => {
+test("family checks in via phone keypad search", async ({ page, request }) => {
+  const { attendance } = await apiLogin(request);
+  await deleteVisitsForPeople(request, attendance, DEMO.serviceId, ["PER00000001"]);
   await startKiosk(page);
 
   await tapDigits(page, "0101");

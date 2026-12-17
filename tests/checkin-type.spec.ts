@@ -44,7 +44,7 @@ test("volunteer check-in type is submitted and persisted", async ({ page, reques
 
   // API readback: John's visit is stored with checkinType volunteer.
   const { attendance } = await apiLogin(request);
-  const res = await request.get("http://127.0.0.1:8084/attendance/visits/checkin?serviceId=SER00000001&peopleIds=PER00000001&include=visitSessions", { headers: { Authorization: "Bearer " + attendance } });
+  const res = await request.get((process.env.API_BASE || "http://127.0.0.1:8084") + "/attendance/visits/checkin?serviceId=SER00000001&peopleIds=PER00000001&include=visitSessions", { headers: { Authorization: "Bearer " + attendance } });
   const visits = await res.json();
   expect(visits.some((v: any) => v.checkinType === "volunteer")).toBeTruthy();
 });

@@ -35,6 +35,7 @@ const CheckinComplete = (props: Props) => {
   const [htmlLabels, setHtmlLabels] = React.useState<string[]>([]);
   const [milestones, setMilestones] = React.useState<{ personId: string; streak: number }[]>([]);
   const [printStatus, setPrintStatus] = React.useState<"idle" | "printing" | "done">(CachedData.printer?.ipAddress ? "printing" : "idle");
+  const [confirmed, setConfirmed] = React.useState(false);
   const [checkinFailed, setCheckinFailed] = React.useState(false);
   const [gateError, setGateError] = React.useState<GateViolation[] | null>(null);
   const [gateWarning, setGateWarning] = React.useState<GateViolation[] | null>(null);
@@ -58,7 +59,6 @@ const CheckinComplete = (props: Props) => {
   const loadData = () => {
     PrinterLog.attachNativeListeners();
     FirebaseHelper.addOpenScreenEvent("CheckinCompleteScreen");
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     doCheckin(false);
   };
 
@@ -67,6 +67,9 @@ const CheckinComplete = (props: Props) => {
     setGateWarning(null);
     try {
       const securityCode = await checkin(acknowledgeWarnings);
+      if (!securityCode.trim()) throw new Error("Missing confirmation code");
+      setConfirmed(true);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       if (CachedData.printer?.ipAddress) await print(securityCode);
       else startOver(milestonesRef.current.length > 0);
     } catch (error) {
@@ -216,6 +219,24 @@ const CheckinComplete = (props: Props) => {
     return t("checkinComplete.gateFull");
   };
 
+  if (!confirmed && !gateWarning && !gateError) {
+    return (
+      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />}>
+        <View style={{ alignItems: "center", gap: theme.spacing.lg, padding: theme.spacing.xl }}>
+          <Text style={{ ...theme.type.h1, color: checkinFailed ? theme.colors.danger : theme.colors.textPrimary }}>
+            {checkinFailed ? t("arrivals.unconfirmed") : t("arrivals.confirming")}
+          </Text>
+          {checkinFailed && <>
+            <Text style={{ ...theme.type.bodyLg, color: theme.colors.textPrimary }}>
+              {t("arrivals.verify")}
+            </Text>
+            <Button label={t("arrivals.back")} onPress={goToLookup} />
+          </>}
+        </View>
+      </Screen>
+    );
+  }
+
   if (gateError) {
     return (
       <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} scroll={false}>
@@ -241,7 +262,7 @@ const CheckinComplete = (props: Props) => {
   return (
     <>
       <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} scroll={false}>
-        <Pressable style={{ flex: 1 }} onPress={handleTap} disabled={returnDelay === 0}>
+        {confirmed && <Pressable style={{ flex: 1 }} onPress={handleTap} disabled={returnDelay === 0}>
           <StepIndicator steps={[t("steps.find"), t("steps.select"), t("steps.done")]} current={2} style={{ marginTop: theme.spacing.lg }} />
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: theme.spacing.md }}>
             <Animated.View
@@ -267,7 +288,7 @@ const CheckinComplete = (props: Props) => {
               <ReturnProgress duration={returnDelay} />
             </View>
           )}
-        </Pressable>
+        </Pressable>}
       </Screen>
       <ConfettiCelebration milestones={milestones} />
       <Sheet visible={!!gateWarning} dismissible={false} maxWidth={440}>

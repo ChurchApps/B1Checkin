@@ -1,3 +1,4 @@
+import { selfHosted } from "../src/helpers/SelfHost";
 import React, { useEffect, useRef, useCallback } from "react";
 import { Image, Text, View } from "react-native";
 import { router, useRootNavigationState, Href } from "expo-router";
@@ -84,7 +85,7 @@ export default function Splash() {
 
   const checkForUpdates = async () => {
     try {
-      if (!__DEV__) {
+      if (!__DEV__ && !selfHosted) {
         setStatusMessage(t("splash.checkingUpdates"));
 
         const update = await Updates.checkForUpdateAsync();

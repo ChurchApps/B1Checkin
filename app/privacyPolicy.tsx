@@ -1,5 +1,6 @@
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { selfHosted } from "../src/helpers/SelfHost";
+import { ScrollView, Pressable, Text, View } from "react-native";
 import WebView from "react-native-webview";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,13 @@ const PrivacyPolicy = () => {
           <Text style={{ fontSize: 17, fontFamily: theme.fonts.semibold, color: theme.colors.textPrimary }}>{t("login.privacyPolicy")}</Text>
         </View>
       </View>
-      <WebView source={{ uri: "https://churchapps.org/privacy" }} style={{ flex: 1 }} />
+      {selfHosted ? (
+        <ScrollView contentContainerStyle={{ padding: theme.spacing.xl }}>
+          <Text style={{ ...theme.type.bodyLg, color: theme.colors.textPrimary }}>
+            {process.env.EXPO_PUBLIC_PRIVACY_NOTICE || t("arrivals.notice")}
+          </Text>
+        </ScrollView>
+      ) : <WebView source={{ uri: "https://churchapps.org/privacy" }} style={{ flex: 1 }} />}
     </View>
   );
 };

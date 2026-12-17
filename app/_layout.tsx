@@ -1,3 +1,4 @@
+import { selfHosted } from "../src/helpers/SelfHost";
 import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, useFonts } from "@expo-google-fonts/inter";
 import { Stack } from "expo-router";
@@ -10,24 +11,26 @@ import { ToastHost } from "../src/components/ui";
 import "../src/i18n";
 import * as Sentry from "@sentry/react-native";
 
-Sentry.init({
-  dsn: "https://b02de73c6c40f84c1360d6a3b8ffd3f7@o4510432524107776.ingest.us.sentry.io/4510443717591040",
+if (!selfHosted) {
+  Sentry.init({
+    dsn: "https://b02de73c6c40f84c1360d6a3b8ffd3f7@o4510432524107776.ingest.us.sentry.io/4510443717591040",
 
-  // Adds more context data to events (IP address, cookies, user, etc.)
-  // For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
-  sendDefaultPii: true,
+    // Adds more context data to events (IP address, cookies, user, etc.)
+    // For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
+    sendDefaultPii: true,
 
-  // Enable Logs
-  enableLogs: true,
+    // Enable Logs
+    enableLogs: true,
 
-  // Configure Session Replay
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1,
-  integrations: [Sentry.mobileReplayIntegration()]
+    // Configure Session Replay
+    replaysSessionSampleRate: 0.1,
+    replaysOnErrorSampleRate: 1,
+    integrations: [Sentry.mobileReplayIntegration()]
 
   // uncomment the line below to enable Spotlight (https://spotlightjs.com)
   // spotlight: __DEV__,
-});
+  });
+}
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -79,4 +82,4 @@ function RootLayout() {
   );
 }
 
-export default Sentry.wrap(RootLayout);
+export default selfHosted ? RootLayout : Sentry.wrap(RootLayout);

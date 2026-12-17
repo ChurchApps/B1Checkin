@@ -1,3 +1,4 @@
+import { roots } from "./SelfHost";
 import { ApiHelper } from "./ApiHelper";
 
 export class EnvironmentHelper {
@@ -10,6 +11,13 @@ export class EnvironmentHelper {
     const stage = process.env.EXPO_PUBLIC_STAGE || "prod";
 
     switch (stage) {
+      case "selfhost": {
+        const { api, content } = roots();
+        EnvironmentHelper.MembershipApi = api + "/membership";
+        EnvironmentHelper.AttendanceApi = api + "/attendance";
+        EnvironmentHelper.ContentRoot = content;
+        break;
+      }
       case "dev": EnvironmentHelper.initDev(); break;
       case "staging": EnvironmentHelper.initStaging(); break;
       default: EnvironmentHelper.initProd(); break;

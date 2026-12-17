@@ -4,7 +4,7 @@ import { apiLogin } from "./helpers/api";
 
 // The church-wide check-in announcement (Mobile > B1 CheckIn in B1Admin) shows with OK before the household screen.
 
-const BASE = "http://127.0.0.1:8084";
+const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
 const KEY = "checkinAnnouncement";
 // Markup must show as literal text on the kiosk.
 const MESSAGE = "Children's wing doors close at 10:15. <b>Thank you!</b>";

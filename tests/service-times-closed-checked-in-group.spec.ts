@@ -3,7 +3,7 @@ import { searchSmith, startKiosk } from "./helpers/kiosk";
 import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO } from "./helpers/api";
 
 // Issue #1317: a person already checked in to a service time whose window has since closed sees that check-in, not just "Closed".
-const BASE = "http://127.0.0.1:8084";
+const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
 const JOHN = "PER00000001";
 const ADULT_BIBLE_CLASS = "GRP00000004";
 

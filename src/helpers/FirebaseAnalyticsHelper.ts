@@ -1,7 +1,9 @@
+import { selfHosted } from "./SelfHost";
 import analytics from "@react-native-firebase/analytics";
 
 export class FirebaseAnalyticsHelper {
   static async init(data: Record<string, any>) {
+    if (selfHosted) return;
     try {
       // Set user properties for analytics
       if (data.userId) {
@@ -22,6 +24,7 @@ export class FirebaseAnalyticsHelper {
   }
 
   static async trackEvent(name: string, data: Record<string, any> = {}) {
+    if (selfHosted) return;
     try {
       await analytics().logEvent(name, data);
       console.log(`[FirebaseAnalyticsHelper] Event tracked: ${name}`, data);

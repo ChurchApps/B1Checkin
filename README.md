@@ -2,6 +2,10 @@
 
 > B1 Church Checkin is an Android app companion for the church management software B1.church. It's for use on self-checkin tablets at churches that prints name labels and parent pickup slips with unique id codes to ensure children are matched with the correct parents. Visit <a href="https://b1.church/">B1.church</a> to learn more.
 
+## Self-hosting and offline arrivals
+
+See [the kiosk deployment guide](SELFHOST.md) for a LAN installation, local SQLite tests and staffed arrivals during an outage.
+
 ## Preview
 
 <div style="display: flex;gap: 10px;">

@@ -3,7 +3,7 @@ import { searchSmith, startKiosk, DEMO_EMAIL, DEMO_PASSWORD } from "./helpers/ki
 import { apiLogin, DEMO } from "./helpers/api";
 
 // Issue #1300: a scheduled check-in window that is closed must say so, not "room is full".
-const BASE = "http://127.0.0.1:8084";
+const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
 
 async function setSchedule(request: APIRequestContext, jwt: string, dayOfWeek: number | null) {
   const headers = { Authorization: "Bearer " + jwt };
