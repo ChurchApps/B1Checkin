@@ -19,7 +19,7 @@ To display your church’s own privacy policy, export its plain text as `EXPO_PU
 
 For a separate output directory, use `./scripts/selfhost.sh --output-dir /path/to/kiosk` and set `DIST_DIR=/path/to/kiosk` when launching the server. Serve only a dedicated export directory.
 
-The build embeds these public addresses. Supply no keys or credentials. HTTP is accepted only on loopback for testing. Rebuild and restart after changing any address. The build clears Metro's cache so the previous kiosk's endpoints cannot carry over. Self-host mode skips application Sentry initialization, Firebase event reporting and Expo update checks. Keep the kiosk on its own trusted web origin.
+The build embeds these public addresses. Supply no keys or credentials. HTTP is accepted only on loopback for testing. Rebuild and restart after changing any address. The build isolates Metro's cache so the previous kiosk's endpoints cannot carry over. Self-host mode skips application Sentry initialization, Firebase event reporting and Expo update checks. Keep the kiosk on its own trusted web origin.
 
 Point an HTTPS reverse proxy at `127.0.0.1:8096`. Configure your API to accept the kiosk origin. For example, a Caddy site can use
 
