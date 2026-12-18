@@ -60,7 +60,7 @@ function Login(_props: Props) {
           triggerShake();
           return;
         }
-        SessionHelper.save(userJwt, email, churches).then(() => {
+        SessionHelper.save(userJwt, email, churches, data.user.id).then(() => {
           setEmail("");
           setPassword("");
           setMfaToken("");

@@ -34,7 +34,7 @@ const MemberServiceTimes = (props: Props) => {
           <Pressable
             key={ct.value}
             accessibilityRole="button"
-            accessibilityState={{ selected: active }}
+            aria-selected={active}
             onPress={() => selectType(ct.value)}
             style={{
               flex: 1,

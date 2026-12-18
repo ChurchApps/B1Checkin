@@ -3,7 +3,7 @@ import { enableManned, startKiosk } from "./helpers/kiosk";
 import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO } from "./helpers/api";
 
 const AJWT = (jwt: string) => ({ Authorization: "Bearer " + jwt });
-const ATT = "http://127.0.0.1:8084/attendance";
+const ATT = (process.env.API_BASE || "http://127.0.0.1:8084") + "/attendance";
 
 // C-3 + C-4: trusted pickup card, not-authorized override, and page-a-parent (no provider).
 let code = "";

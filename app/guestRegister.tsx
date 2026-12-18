@@ -1,5 +1,6 @@
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import QRCode from "react-native-qrcode-svg";
+import { Platform, Pressable, Text, View } from "react-native";
 import WebView from "react-native-webview";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -45,7 +46,14 @@ const GuestRegister = () => {
           <Button label={t("common.done")} size="md" onPress={done} />
         </View>
       </View>
-      {!!subDomain && (
+      {!!subDomain && (Platform.OS === "web" ? (
+        <View style={{ flex: 1, justifyContent: "center", alignItems: "center", gap: theme.spacing.lg }}>
+          <View style={{ padding: 20, backgroundColor: "#FFFFFF" }}>
+            <QRCode value={GuestRegisterHelper.getUrl(subDomain, CachedData.serviceId)} size={300} />
+          </View>
+          <Text style={{ ...theme.type.bodyLg, color: theme.colors.textPrimary }}>{t("lookup.qrGuest")}</Text>
+        </View>
+      ) : (
         <WebView
           source={{ uri: GuestRegisterHelper.getUrl(subDomain, CachedData.serviceId) }}
           style={{ flex: 1 }}
@@ -56,7 +64,7 @@ const GuestRegister = () => {
           injectedJavaScript={ACTIVITY_SCRIPT}
           onMessage={resetTimer}
         />
-      )}
+      ))}
     </View>
   );
 };

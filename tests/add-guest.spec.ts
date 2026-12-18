@@ -4,7 +4,7 @@ import { apiLogin, deletePerson } from "./helpers/api";
 
 // ChurchAppsSupport#1554: a volunteer adding a guest to a household can record the guest's email.
 
-const BASE = "http://127.0.0.1:8084";
+const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
 const FIRST = "Zebulun";
 const LAST = "Guestemail";
 

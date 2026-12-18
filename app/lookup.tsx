@@ -1,6 +1,6 @@
 import React from "react";
 import { useFocusEffect, useRouter } from "expo-router";
-import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
+import { FlatList, Platform, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { MaterialIcons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
@@ -8,6 +8,7 @@ import QRCode from "react-native-qrcode-svg";
 import { RouteProp } from "@react-navigation/native";
 import { ScreenList } from "../src/screenList";
 import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, GuestRegisterHelper, PersonInterface, screenNavigationProps, VisitHelper } from "../src/helpers";
+import WaitingList from "../src/components/WaitingList";
 import Header from "../src/components/Header";
 import IdleScreen from "../src/components/IdleScreen";
 import { useCheckinTheme } from "../src/context/CheckinThemeContext";
@@ -174,6 +175,15 @@ const Lookup = (props: Props) => {
         .catch(() => { setShowQR(false); });
     }
   }, []);
+
+  // Let the standard search run with the restored digits after React commits
+  // them. This also retries a previous lookup of the same phone suffix.
+  const [resumePhone, setResumePhone] = React.useState(false);
+  React.useEffect(() => {
+    if (!resumePhone) return;
+    setResumePhone(false);
+    handleSearch();
+  }, [resumePhone]);
 
   const formatPhoneDisplay = (digits: string) => {
     if (digits.length <= 4) return digits;
@@ -365,6 +375,12 @@ const Lookup = (props: Props) => {
         header={<Header navigation={props.navigation} prominentLogo={true} />}
         onUserActivity={resetTimer}
         overlay={<IdleScreen visible={isIdle} onDismiss={dismiss} />}>
+        {manned && !isIdle && <WaitingList phone={searchMode === "phone" ? phone : ""} failed={searchFailed} lookup={digits => {
+          resetSearch();
+          setSearchMode("phone");
+          setPhone(digits);
+          setResumePhone(true);
+        }} />}
         {hasSearched ? results : searchBody}
       </Screen>
       <Sheet visible={qrVisible} onClose={() => setQrVisible(false)} maxWidth={340}>
@@ -379,7 +395,7 @@ const Lookup = (props: Props) => {
           )}
           <Text style={{ fontSize: 16, fontFamily: theme.fonts.medium, color: theme.colors.textPrimary, textAlign: "center" }}>{t("lookup.qrGuest")}</Text>
           <Button
-            label={t("lookup.registerHere")}
+            label={Platform.OS === "web" ? t("arrivals.enlarge") : t("lookup.registerHere")}
             icon="edit"
             onPress={() => {
               setQrVisible(false);

@@ -1,8 +1,10 @@
+import { selfHosted } from "./SelfHost";
 import { Platform } from "react-native";
 import analytics from "@react-native-firebase/analytics";
 
 export class FirebaseHelper {
   static async addAnalyticsEvent(eventName: string, dataBody: any) {
+    if (selfHosted) return;
     if (Platform.OS === "web") return;
     try {
       await analytics().logEvent(eventName, dataBody);
@@ -13,6 +15,7 @@ export class FirebaseHelper {
   }
 
   static async addOpenScreenEvent(screenName: string) {
+    if (selfHosted) return;
     if (Platform.OS === "web") return;
     try {
       await analytics().logScreenView({ screen_name: screenName, screen_class: screenName });

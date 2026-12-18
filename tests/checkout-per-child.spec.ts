@@ -3,7 +3,7 @@ import { enableManned, startKiosk } from "./helpers/kiosk";
 import { apiLogin, deleteVisitsForPeople, DEMO } from "./helpers/api";
 
 const AJWT = (jwt: string) => ({ Authorization: "Bearer " + jwt });
-const ATT = "http://127.0.0.1:8084/attendance";
+const ATT = (process.env.API_BASE || "http://127.0.0.1:8084") + "/attendance";
 const [olivia, noah] = DEMO.davisKids;
 let code = "";
 

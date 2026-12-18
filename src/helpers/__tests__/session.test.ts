@@ -1,9 +1,11 @@
+import { arrivals, arrivalCounts } from "../Arrivals";
+import { CachedData } from "../CachedData";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 import { SessionHelper } from "../SessionHelper";
 import { ApiHelper } from "../ApiHelper";
 
-jest.mock("../ApiHelper", () => ({ ApiHelper: { postAnonymous: jest.fn() } }));
+jest.mock("../ApiHelper", () => ({ ApiHelper: { postAnonymous: jest.fn(), getConfig: jest.fn(() => ({ url: "local", jwt: "active" })), isJwtExpired: jest.fn(() => false), clearPermissions: jest.fn() } }));
 
 const church = { church: { id: "1", name: "Demo" }, apis: [{ keyName: "MembershipApi", jwt: "church.jwt", permissions: [] }, { keyName: "AttendanceApi", jwt: "attendance.jwt", permissions: [{ contentType: "Attendance", action: "Checkin" }] }] };
 const withAttendance = (id: string, action: string) => ({ church: { id, name: id }, apis: [{ keyName: "AttendanceApi", jwt: "a.jwt", permissions: [{ contentType: "Attendance", action }] }] });
@@ -69,4 +71,34 @@ describe("SessionHelper", () => {
     expect(await AsyncStorage.getItem("@Email")).toBeNull();
     expect(SessionHelper.churches).toEqual([]);
   });
+});
+
+test("staff recovery is scoped to the signed-in user, API, church and service and is cleared on logout", async () => {
+  await SessionHelper.save("user.jwt", "staff@b1.church", [church], "staff-1");
+  CachedData.userChurch = church;
+  CachedData.stationMode = "self";
+  expect(SessionHelper.arrivalScope("first")).toBe("");
+  CachedData.stationMode = "manned";
+  const first = SessionHelper.arrivalScope("first");
+  const second = SessionHelper.arrivalScope("second");
+  await arrivals(first, "0123");
+  await arrivals(second, "4567");
+  expect(await arrivalCounts([first, second])).toEqual(new Map([[first, 1], [second, 1]]));
+  (ApiHelper.isJwtExpired as jest.Mock).mockReturnValueOnce(true);
+  expect(SessionHelper.arrivalScope("first")).toBe("");
+  CachedData.userChurch = withAttendance("different", "Checkin");
+  expect(await arrivals(SessionHelper.arrivalScope("first"))).toEqual([]);
+  CachedData.userChurch = church;
+  await SessionHelper.save("other.jwt", "other@b1.church", [church], "staff-2");
+  const other = SessionHelper.arrivalScope("first");
+  expect(await arrivals(other)).toEqual([]);
+  await arrivals(other, "1234");
+  await SessionHelper.clear();
+  expect(await arrivals(other)).toEqual([]);
+  expect(await arrivalCounts([first])).toEqual(new Map([[first, 1]]));
+  expect(CachedData.stationMode).toBe("self");
+  expect(SessionHelper.arrivalScope("first")).toBe("");
+  await SessionHelper.save("user.jwt", "staff@b1.church", [church], "staff-1");
+  await SessionHelper.clear();
+  expect(await arrivalCounts([first, second])).toEqual(new Map());
 });

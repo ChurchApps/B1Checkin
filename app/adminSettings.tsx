@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Pressable, Switch, Text, View } from "react-native";
+import { Platform, Pressable, Switch, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -68,27 +68,24 @@ const AdminSettings = (props: Props) => {
     AsyncStorage.setItem("@StartOnScanner", value ? "true" : "false").catch(() => {});
   };
 
-  const handleLogout = () => {
-    Alert.alert(
-      t("header.secretMenuTitle"),
-      t("header.logoutConfirm"),
-      [
-        { text: t("common.cancel"), style: "cancel" },
-        {
-          text: t("common.logout"),
-          style: "destructive",
-          onPress: async () => {
-            await SessionHelper.clear();
-            await AsyncStorage.multiRemove(["@SelectedChurchId", "@ChurchAppearance", "@KioskPIN", "@KioskLocked"]);
-            CachedData.userChurch = null;
-            CachedData.churchAppearance = null;
-            CachedData.kioskPin = "";
-            CachedData.kioskLocked = false;
-            router.replace("/login");
-          }
-        }
-      ]
-    );
+  const [confirmLogout, setConfirmLogout] = React.useState(false);
+  const [loggingOut, setLoggingOut] = React.useState(false);
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await SessionHelper.clear();
+      await AsyncStorage.multiRemove(["@SelectedChurchId", "@ChurchAppearance", "@KioskPIN", "@KioskLocked"]);
+    } finally {
+      CachedData.churchAppearance = null;
+      CachedData.kioskPin = "";
+      CachedData.kioskLocked = false;
+      if (Platform.OS === "web") window.location.replace("/");
+      else {
+        router.dismissAll();
+        router.replace("/login");
+      }
+    }
   };
 
   const menuItems: { icon: IconName; label: string; onPress: () => void; destructive?: boolean }[] = [
@@ -141,11 +138,19 @@ const AdminSettings = (props: Props) => {
           title={t("common.logout")}
           left={getIconCircle("logout", true)}
           right={<MaterialIcons name="chevron-right" size={28} color={theme.colors.danger} />}
-          onPress={handleLogout}
+          onPress={() => setConfirmLogout(true)}
         />
         <Text style={{ textAlign: "center", fontSize: 13, fontFamily: theme.fonts.regular, color: theme.colors.textMuted, marginTop: theme.spacing.xl }}>{getVersion()}</Text>
       </Screen>
 
+      <Sheet visible={confirmLogout} dismissible={!loggingOut} onClose={() => setConfirmLogout(false)}>
+        <View style={{ gap: theme.spacing.md }}>
+          <Text style={{ ...theme.type.h1, color: theme.colors.textPrimary }}>{t("header.logoutConfirm")}</Text>
+          <Text style={{ ...theme.type.body, color: theme.colors.textSecondary }}>{t("arrivals.signOut")}</Text>
+          <Button label={t("common.logout")} variant="danger" loading={loggingOut} onPress={handleLogout} testID="confirm-logout" />
+          <Button label={t("common.cancel")} variant="ghost" disabled={loggingOut} onPress={() => setConfirmLogout(false)} />
+        </View>
+      </Sheet>
       <PinEntryModal
         visible={showChangePinModal}
         mode={CachedData.kioskPin ? "change" : "setup"}

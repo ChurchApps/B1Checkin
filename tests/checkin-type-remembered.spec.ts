@@ -30,5 +30,5 @@ test("the type chip starts on Volunteer after a volunteer visit, and Guest is no
 
   await page.getByRole("button", { name: /Mary Smith/ }).click();
   await expect(page.getByRole("button", { name: /Member/ })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("button", { name: /Guest/ })).not.toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: /Guest/ }).and(page.locator("[aria-selected]"))).toHaveAttribute("aria-selected", "false");
 });
