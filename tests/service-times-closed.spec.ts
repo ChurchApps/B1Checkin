@@ -1,5 +1,5 @@
 import { APIRequestContext, expect, test } from "@playwright/test";
-import { searchSmith, startKiosk, DEMO_EMAIL, DEMO_PASSWORD } from "./helpers/kiosk";
+import { searchSmith, setupPin, startKiosk, DEMO_EMAIL, DEMO_PASSWORD } from "./helpers/kiosk";
 import { apiLogin, DEMO } from "./helpers/api";
 
 // Issue #1300: a scheduled check-in window that is closed must say so, not "room is full".
@@ -36,6 +36,7 @@ test.describe("closed service times", () => {
     await page.getByPlaceholder("Password").fill(DEMO_PASSWORD);
     await page.getByRole("button", { name: "Login" }).click();
     await page.getByRole("button", { name: /Grace Community Church/i }).click({ timeout: 30000 });
+    await setupPin(page);
     await page.getByRole("button", { name: /Sunday Morning Service/i }).click({ timeout: 30000 });
     await expect(page.getByText(/Check-in for this service opens \w{3} 8:30\sAM\./)).toBeVisible({ timeout: 30000 });
   });

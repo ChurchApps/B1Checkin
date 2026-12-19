@@ -1,3 +1,4 @@
+import { openSettings } from "./helpers/kiosk";
 import { expect, test } from "@playwright/test";
 import { apiLogin, deleteVisitsForPeople, DEMO } from "./helpers/api";
 import { confirmDuplicateIfPresent, searchSmith, startKiosk, WELCOME_TITLE } from "./helpers/kiosk";
@@ -21,11 +22,12 @@ test("start on scanner is off by default and returns to the camera after a check
   await startKiosk(page);
   await expect(page.getByText(SCAN_SUBTITLE)).toHaveCount(0);
 
-  const logo = page.getByTestId("header-logo").last();
-  for (let i = 0; i < 7; i++) await logo.click();
+  await openSettings(page);
   await expect(page.getByText("Admin Settings")).toBeVisible({ timeout: 15000 });
   await page.getByText("Start on scanner").click();
   await page.getByRole("button", { name: "Back to Kiosk" }).click();
+  await expect(page.getByText(SCAN_SUBTITLE).last()).toBeVisible();
+  await page.getByRole("button", { name: "back", exact: true }).last().click();
   await expect(page.getByText(WELCOME_TITLE).last()).toBeVisible({ timeout: 15000 });
 
   await searchSmith(page);

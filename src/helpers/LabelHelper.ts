@@ -302,7 +302,7 @@ export class LabelHelper {
     } catch (error) {
       PrinterLog.add(`getAllLabels error: ${error instanceof Error ? error.message : String(error)}`);
       console.error("Error getting labels:", error);
-      return [];
+      throw error;
     }
   }
 }

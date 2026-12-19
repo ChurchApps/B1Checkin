@@ -1,5 +1,6 @@
+import { recordActivity, usePrivacyTimer } from "../../hooks/usePrivacyTimer";
 import React from "react";
-import { ImageBackground, ScrollView, StyleProp, View, ViewStyle } from "react-native";
+import { ImageBackground, Modal, Pressable, Text, ScrollView, StyleProp, View, ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCheckinTheme } from "../../context/CheckinThemeContext";
 import { useAppTheme } from "../../theme";
@@ -18,6 +19,8 @@ interface Props {
 
 export const Screen: React.FC<Props> = ({ children, header, footer, overlay, scroll, maxWidth = true, padded = true, onUserActivity, contentStyle }) => {
   const theme = useAppTheme();
+  const remaining = usePrivacyTimer();
+  const activity = () => { recordActivity(); onUserActivity?.(); };
   const { theme: checkinTheme } = useCheckinTheme();
   const insets = useSafeAreaInsets();
 
@@ -52,13 +55,22 @@ export const Screen: React.FC<Props> = ({ children, header, footer, overlay, scr
         </View>
       )}
       {overlay}
+      {remaining > 0 && <Modal transparent visible onRequestClose={activity}>
+        <Pressable accessibilityRole="button" onPress={activity} style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.overlay }}>
+          <View style={{ padding: 32, backgroundColor: theme.colors.surface, borderRadius: 20, gap: 16 }}>
+            <Text style={theme.type.h2}>Still here?</Text>
+            <Text style={theme.type.bodyLg}>Clearing family details in {remaining} seconds.</Text>
+            <Text style={{ ...theme.type.bodyLg, color: theme.colors.primary }}>Tap to continue</Text>
+          </View>
+        </Pressable>
+      </Modal>}
     </>
   );
 
   if (checkinTheme.backgroundImage) {
     return (
       <ImageBackground source={{ uri: checkinTheme.backgroundImage }} style={{ flex: 1 }} resizeMode="cover">
-        <View style={{ flex: 1, backgroundColor: "rgba(246, 247, 249, 0.88)" }} onTouchStart={onUserActivity}>
+        <View style={{ flex: 1, backgroundColor: "rgba(246, 247, 249, 0.88)" }} onTouchStart={activity}>
           {body}
         </View>
       </ImageBackground>
@@ -66,7 +78,7 @@ export const Screen: React.FC<Props> = ({ children, header, footer, overlay, scr
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.colors.canvas }} onTouchStart={onUserActivity}>
+    <View style={{ flex: 1, backgroundColor: theme.colors.canvas }} onTouchStart={activity}>
       {body}
     </View>
   );

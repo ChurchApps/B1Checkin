@@ -46,7 +46,7 @@ function SelectChurch() {
       await AsyncStorage.setItem("@SelectedChurchId", userChurch.church?.id?.toString() || "");
       CachedData.churchAppearance = await ApiHelper.getAnonymous("/settings/public/" + (userChurch.church?.id || ""), "MembershipApi");
       await AsyncStorage.setItem("@ChurchAppearance", JSON.stringify(CachedData.churchAppearance));
-      router.replace("/services");
+      router.replace(CachedData.kioskPin ? "/services" : "/setPin");
     } catch {
       setSelectingId(null);
       Utils.snackBar(t("services.loadError"), "error");

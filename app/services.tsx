@@ -87,7 +87,7 @@ const Services = (props: Props) => {
       .then(([times, links, groups, settings, templates]) => {
         const serviceTimes = ServiceTimeHelper.sortByTime(times);
         const allClosed = serviceTimes.length > 0 && serviceTimes.every(st => st.checkinOpen === false);
-        if (allClosed) {
+        if (allClosed && CachedData.stationMode !== "checkout") {
           const opens = ServiceTimeHelper.getOpensLabel(serviceTimes, i18n.language);
           setNotOpen(opens ? t("services.checkinOpensAt", { time: opens }) : t("services.checkinNotOpen"));
           setSelectingId(null);
@@ -101,7 +101,7 @@ const Services = (props: Props) => {
         CachedData.gradePromotionDate = settings?.gradePromotionDate ?? null;
         CachedData.checkinAnnouncement = AnnouncementHelper.normalize(settings?.checkinAnnouncement);
         CachedData.labelTemplates = templates;
-        router.navigate("/lookup");
+        router.replace(CachedData.home);
         setSelectingId(null);
       })
       .catch(error => {

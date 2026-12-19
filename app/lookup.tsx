@@ -79,8 +79,10 @@ const Lookup = (props: Props) => {
     : "/people/search?term=" + encodeURIComponent(lastName.trim());
 
   const loadHouseholdMembers = async (lookedUp: PersonInterface) => {
+    const version = CachedData.familyVersion;
     const members: PersonInterface[] = await ApiHelper.get("/people/household/" + CachedData.householdId, "MembershipApi");
     // Inactive people stay (they may be returning); deceased never show.
+    if (version !== CachedData.familyVersion) return;
     CachedData.householdMembers = (Array.isArray(members) ? members : []).filter(m => m.membershipStatus !== "Deceased");
     // The household list carries role and birth date, which search results may not.
     CachedData.checkedInById = VisitHelper.getCheckedInById(CachedData.householdMembers.find(m => m.id === lookedUp.id) || lookedUp);
@@ -91,7 +93,10 @@ const Lookup = (props: Props) => {
     CachedData.existingVisits = [];
     const peopleIds: number[] = ArrayHelper.getUniqueValues(CachedData.householdMembers, "id");
     const url = "/visits/checkin?serviceId=" + CachedData.serviceId + "&peopleIds=" + encodeURIComponent(peopleIds.join(",")) + "&include=visitSessions";
-    CachedData.existingVisits = await ApiHelper.get(url, "AttendanceApi");
+    const version = CachedData.familyVersion;
+    const existing = await ApiHelper.get(url, "AttendanceApi");
+    if (version !== CachedData.familyVersion) return;
+    CachedData.existingVisits = existing;
     CachedData.pendingVisits = [...CachedData.existingVisits];
     setLoadingPersonId(null);
     router.navigate("/household");
@@ -168,7 +173,7 @@ const Lookup = (props: Props) => {
   React.useEffect(() => {
     FirebaseHelper.addOpenScreenEvent("Lookup");
     // Runs on mount only, so Back from the scanner lands on the keypad instead of reopening the camera.
-    if (CachedData.startOnScanner) router.navigate("/scan");
+    if (CachedData.stationMode !== "checkout" && CachedData.startOnScanner) router.navigate("/scan");
     if (CachedData.userChurch?.church?.id) {
       ApiHelper.getAnonymous("/settings/public/" + CachedData.userChurch.church.id, "MembershipApi")
         .then((settings: any) => { setShowQR(settings?.enableQRGuestRegistration === "true"); })

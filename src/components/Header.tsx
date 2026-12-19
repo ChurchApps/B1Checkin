@@ -1,8 +1,8 @@
 import React from "react";
-import { Image, Pressable, StatusBar, Text, View } from "react-native";
+import { Platform, Image, Pressable, StatusBar, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CachedData, screenNavigationProps } from "../helpers";
-import { router } from "expo-router";
+import { router, useFocusEffect, usePathname } from "expo-router";
 import PinEntryModal from "./PinEntryModal";
 import { useAppTheme } from "../theme";
 import * as PrinterHelper from "printer-helper";
@@ -25,7 +25,7 @@ const Header = (props: Props) => {
   const pendingAdminAction = React.useRef<"settings" | "printers">("settings");
 
   const handlePrinterTap = () => {
-    if (CachedData.kioskLocked && CachedData.kioskPin) {
+    if (CachedData.kioskPin) {
       pendingAdminAction.current = "printers";
       setShowPinModal(true);
     } else {
@@ -48,9 +48,9 @@ const Header = (props: Props) => {
     const newTapCount = logoTapCount + 1;
     setLogoTapCount(newTapCount);
 
-    if (newTapCount >= 7) {
+    if (newTapCount >= 7 && CachedData.userChurch) {
       setLogoTapCount(0);
-      if (CachedData.kioskLocked && CachedData.kioskPin) {
+      if (CachedData.kioskPin) {
         pendingAdminAction.current = "settings";
         setShowPinModal(true);
       } else {
@@ -63,14 +63,36 @@ const Header = (props: Props) => {
     }
   };
 
+  const path = usePathname();
+  useFocusEffect(React.useCallback(() => {
+    const ip = CachedData.printer?.ipAddress;
+    if (Platform.OS === "web" || !ip || path !== CachedData.home) return;
+    let active = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const probe = async () => {
+      try {
+        const devices = await PrinterHelper.scan();
+        if (active) setStatus(devices.split(",").some(d => d.split("~")[2] === ip) ? "Detected" : "Not detected");
+      } catch {
+        if (active) setStatus("Scan failed");
+      }
+      if (active) timer = setTimeout(probe, 60000);
+    };
+    probe();
+    return () => { active = false; clearTimeout(timer); };
+  }, [path]));
+
   const init = () => {
     try {
       PrinterHelper.checkInit(CachedData.printer?.ipAddress || "", CachedData.printer?.model || "", CachedData.printer?.brand || "");
       const subscription = PrinterHelper.addStatusListener((event) => {
-        if (event.status.indexOf("ready") > -1) CachedData.printer.ipAddress = "ready";
         setStatus(event.status);
       });
-      return () => subscription.remove();
+      const error = PrinterHelper.addErrorListener(() => setStatus("Error"));
+      const printed = PrinterHelper.addEventLogger(e => {
+        if (e.eventType === "Print" && e.message.startsWith("Success")) setStatus("Ready");
+      });
+      return () => { subscription.remove(); error.remove(); printed.remove(); };
     } catch {
       // PrinterHelper not available on this platform
     }
@@ -85,7 +107,7 @@ const Header = (props: Props) => {
 
   const getPrinterDotColor = () => {
     const s = status.toLowerCase();
-    if (s.indexOf("ready") > -1) return theme.colors.success;
+    if (s === "ready" || s === "detected") return theme.colors.success;
     if (s.indexOf("error") > -1 || s.indexOf("fail") > -1) return theme.colors.danger;
     return theme.colors.gold;
   };
@@ -100,6 +122,16 @@ const Header = (props: Props) => {
       onCancel={() => setShowPinModal(false)}
     />
   );
+
+  const indicator = CachedData.serviceId && !props.title ? (
+    <Pressable accessibilityRole="button" accessibilityLabel="printer status" onPress={handlePrinterTap}
+      style={{ position: "absolute", right: 8, bottom: 4, minHeight: 44, justifyContent: "center", alignItems: "center", paddingHorizontal: 8, borderRadius: 10, backgroundColor: theme.colors.surface }}>
+      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: getPrinterDotColor() }} />
+      <Text style={{ fontSize: 12, color: theme.colors.textSecondary }}>
+        {Platform.OS === "web" ? "Web · no print" : !CachedData.printer?.ipAddress ? "No printer" : status === "Ready" ? "Last print OK" : status === "Error" ? "Print error" : ["Detected", "Not detected", "Scan failed"].includes(status) ? status : "Configured"}
+      </Text>
+    </Pressable>
+  ) : null;
 
   if (props.prominentLogo) {
     return (
@@ -122,14 +154,7 @@ const Header = (props: Props) => {
             }}>
             <Image source={getLogoUrl()} style={{ width: 232, height: 40, resizeMode: "contain" }} />
           </Pressable>
-          {!!CachedData.printer?.ipAddress && (
-            <Pressable
-              accessibilityLabel="printer status"
-              onPress={handlePrinterTap}
-              style={{ position: "absolute", right: 0, bottom: 0, width: 56, height: 56, alignItems: "center", justifyContent: "center" }}>
-              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: getPrinterDotColor() }} />
-            </Pressable>
-          )}
+          {indicator}
         </View>
         {pinModal}
       </View>
@@ -150,6 +175,7 @@ const Header = (props: Props) => {
           <Pressable testID="header-logo" onPress={handleLogoTap} style={{ alignItems: "center", justifyContent: "center", height: 64, paddingHorizontal: theme.spacing.lg }}>
             <Image source={getLogoUrl()} style={{ width: 160, height: 36, resizeMode: "contain" }} />
           </Pressable>
+          {indicator}
           {!!props.title && <Text style={{ position: "absolute", right: theme.spacing.lg, color: theme.colors.textMuted, fontSize: 15, fontFamily: theme.fonts.medium }}>{props.title}</Text>}
         </View>
       </View>

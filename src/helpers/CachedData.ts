@@ -2,6 +2,20 @@ import { VisitInterface, LoginUserChurchInterface, PersonInterface, ServiceTimeI
 import { AppearanceInterface, AvailablePrinter } from "./Interfaces";
 
 export class CachedData {
+  static familyVersion = 0;
+  static clearFamily() {
+    this.familyVersion++;
+    this.householdId = "";
+    this.householdMembers = [];
+    this.pendingVisits = [];
+    this.existingVisits = [];
+    this.checkinTypes = {};
+    this.checkedInById = "";
+  }
+
+  static device?: { id: string; name: string };
+  static get home() { return this.stationMode === "checkout" ? "/checkout" as const : "/lookup" as const; }
+  static camera: "front" | "back" = "front";
   static pendingVisits: VisitInterface[] = [];
   static existingVisits: VisitInterface[] = [];
 
@@ -24,7 +38,7 @@ export class CachedData {
   static kioskLocked: boolean = false;
 
   static labelTemplates: LabelTemplateInterface[] = [];
-  static stationMode: "self" | "manned" = "self";
+  static stationMode: "self" | "manned" | "checkout" = "self";
   // Tablet setting: the lookup screen opens on the camera scanner and returns to it after each check-in.
   static startOnScanner: boolean = false;
 

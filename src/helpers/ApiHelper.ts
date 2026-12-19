@@ -10,6 +10,7 @@ export class ApiHelper {
   static requestTimeoutMs = 30000;
 
   static isJwtExpired(jwt: string): boolean {
+    if (/^b1s_[a-f0-9]{8}\.[a-f0-9]{48}$/.test(jwt)) return false;
     try {
       const parts = jwt.split(".");
       if (parts.length !== 3) return true;

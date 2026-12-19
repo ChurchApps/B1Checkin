@@ -1,3 +1,4 @@
+import { recordActivity } from "../../hooks/usePrivacyTimer";
 import React, { forwardRef, useState } from "react";
 import { StyleProp, Text, TextInput, TextInputProps, View, ViewStyle } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
@@ -37,6 +38,7 @@ export const TextField = forwardRef<TextInput, Props>(({ label, error, leadingIc
         <TextInput
           ref={ref}
           {...inputProps}
+          onChange={e => { recordActivity(); inputProps.onChange?.(e); }}
           style={[{ flex: 1, fontSize: size === "lg" ? 20 : 17, fontFamily: theme.fonts.regular, color: theme.colors.textPrimary, paddingVertical: 0 }, style]}
           placeholderTextColor={theme.colors.textMuted}
           onFocus={e => {
