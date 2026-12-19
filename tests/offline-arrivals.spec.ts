@@ -1,3 +1,4 @@
+import { openSettings } from "./helpers/kiosk";
 import { apiLogin, deleteVisitsForPeople, DEMO } from "./helpers/api";
 import { expect, test } from "@playwright/test";
 import { DEMO_EMAIL, DEMO_PASSWORD, enableManned, searchSmith, startKiosk } from "./helpers/kiosk";
@@ -95,7 +96,7 @@ test("restart offers count-only recovery after authentication and logout deletes
   await page.getByRole("button", { name: /1 waiting/ }).click();
   await expect(page.getByText(/••• 0427/)).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).click();
-  for (let i = 0; i < 7; i++) await page.getByTestId("header-logo").last().click();
+  await openSettings(page);
   await page.getByRole("button", { name: "Logout" }).click();
   await page.getByTestId("confirm-logout").click();
   await expect(page.getByPlaceholder("Email")).toBeVisible();

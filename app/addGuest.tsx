@@ -51,6 +51,11 @@ const AddGuest = (props: Props) => {
     if (person === null) {
       const contactInfo = email.trim() ? { email: email.trim() } : {};
       person = { householdId: CachedData.householdId, name: { display: fullName, first: firstname, last: lastname }, contactInfo };
+      if (CachedData.device) {
+        const saved = await ApiHelper.post("/people/stationGuest", { first: firstname, last: lastname, householdId: CachedData.householdId, email: email.trim() }, "MembershipApi");
+        if (!saved?.id) throw new Error("Guest not saved");
+        return { ...person, id: saved.id };
+      }
       const data = await ApiHelper.post("/people", [person], "MembershipApi");
       if (data && data.length > 0) person.id = data[0].id;
     }

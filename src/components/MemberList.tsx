@@ -82,7 +82,7 @@ const MemberList = (props: Props) => {
               {getCondensedGroupChips(person)}
             </View>
           </View>
-          {CachedData.stationMode === "manned" && (
+          {CachedData.stationMode === "manned" && !CachedData.device && (
             <Pressable accessibilityRole="button" accessibilityLabel="edit" hitSlop={8} onPress={() => setEditPersonId(person.id || null)}>
               <MaterialIcons name="edit" size={26} color={theme.colors.textMuted} />
             </Pressable>

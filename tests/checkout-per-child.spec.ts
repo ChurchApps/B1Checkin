@@ -62,11 +62,19 @@ test("manned check-out lists each child checked and sends only the checked visit
   await expect(oliviaBox).toBeChecked();
   await expect(noahBox).not.toBeChecked();
 
+  let submitted = 0;
+  page.on("request", r => { if (r.url().includes("/visits/checkout") && r.method() === "POST") submitted++; });
   const post = page.waitForRequest(r => r.url().includes("/visits/checkout") && r.method() === "POST");
   await page.getByRole("button", { name: "Emily Davis" }).click();
+  expect(submitted).toBe(0);
+  await page.getByRole("button", { name: "Confirm checkout" }).evaluate(element => {
+    (element as HTMLElement).click();
+    (element as HTMLElement).click();
+  });
   expect((await post).postDataJSON().visitIds).toHaveLength(1);
   await expect(page.getByText("Checked out successfully")).toBeVisible();
 
+  expect(submitted).toBe(1);
   // Noah stays checked in; only Olivia is checked out.
   const { attendance } = await apiLogin(request);
   const active = await (await request.get(ATT + "/visits/active?peopleIds=" + olivia + "," + noah, { headers: AJWT(attendance) })).json();

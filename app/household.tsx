@@ -55,6 +55,7 @@ const Household = (props: Props) => {
       )}
       <Button
         label={selectionCount > 0 ? t("household.checkinCount", { count: selectionCount }) : t("household.checkin")}
+        icon="check-circle"
         size="xl"
         fullWidth
         disabled={selectionCount === 0}

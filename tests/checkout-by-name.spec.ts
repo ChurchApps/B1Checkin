@@ -38,6 +38,7 @@ test("checkout by last name finds the family's active check-ins and records the 
   await expect(page.getByText("Olivia Davis", { exact: true })).toBeVisible();
   await expect(page.getByText("Noah Davis", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Emily Davis" }).click();
+  await page.getByRole("button", { name: "Confirm checkout" }).click();
   await expect(page.getByText("Checked out successfully")).toBeVisible();
 
   const { attendance } = await apiLogin(request);

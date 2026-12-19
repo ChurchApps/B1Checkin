@@ -1,11 +1,11 @@
+import { openSettings } from "./helpers/kiosk";
 import { startKiosk } from "./helpers/kiosk";
 import { expect, test } from "@playwright/test";
 
 // Web has no printer hardware, so the scan always finds nothing: the case the IP entry is for.
 test("a printer can be entered by IP address and model when the scan finds nothing", async ({ page }) => {
   await startKiosk(page);
-  const logo = page.getByTestId("header-logo").last();
-  for (let i = 0; i < 7; i++) await logo.click();
+  await openSettings(page);
   await page.getByText("Change Printer").click();
   await expect(page.getByText("No printers found on this network")).toBeVisible({ timeout: 60000 });
 

@@ -4,6 +4,7 @@ import { CachedData } from "./CachedData";
 import { ApiHelper } from "./ApiHelper";
 import { LoginResponseInterface, LoginUserChurchInterface } from "./Interfaces";
 
+const DEVICE_KEY = "stationCredentials";
 const JWT_KEY = "userJwt";
 // ponytail: store builds on runtime 2.1.0 predate expo-secure-store; a hard import crashes them at launch. Drop once runtimeVersion is bumped.
 let SecureStore: typeof import("expo-secure-store") | null = null;
@@ -29,11 +30,52 @@ export class SessionHelper {
   }
 
   static async save(userJwt: string, email: string, churches: LoginUserChurchInterface[], staffId = "") {
+    await (await secure())?.deleteItemAsync(DEVICE_KEY);
     this.staffId = staffId;
     this.churches = churches;
     await (await secure())?.setItemAsync(JWT_KEY, userJwt);
     await AsyncStorage.multiRemove(["@Password", "@UserChurches"]);
     await AsyncStorage.multiSet([["@Login", "true"], ["@Email", email]]);
+  }
+
+  // Exchange the operator session for a revocable station identity. Never store
+  // a device credential in AsyncStorage or browser local storage.
+  static async enroll(name: string) {
+    const store = await secure();
+    const church = CachedData.userChurch?.church;
+    const api = ApiHelper.getConfig("MembershipApi")?.url;
+    if (!church?.id || !api) throw new Error("Select a church first");
+    const registration = await ApiHelper.post("/apiKeys/stations", { name, mode: CachedData.stationMode }, "MembershipApi");
+    if (!registration?.key || !registration.id) throw new Error("Registration failed");
+    if (store) {
+      await store.deleteItemAsync(JWT_KEY);
+      await store.setItemAsync(DEVICE_KEY, JSON.stringify({ api, church, key: registration.key, id: registration.id }));
+    }
+    await AsyncStorage.multiRemove(LEFTOVER);
+    this.useDevice(church, registration.key, registration);
+  }
+
+  private static useDevice(church: NonNullable<LoginUserChurchInterface["church"]>, key: string, device: { id: string; name: string; mode: typeof CachedData.stationMode }) {
+    ApiHelper.clearPermissions();
+    ApiHelper.setDefaultPermissions(key);
+    CachedData.device = { id: device.id, name: device.name };
+    CachedData.stationMode = device.mode;
+    CachedData.userChurch = { church };
+    this.staffId = device.id;
+    this.churches = [CachedData.userChurch];
+    CachedData.clearFamily();
+  }
+
+  static async refreshDevice(current = () => true) {
+    const device = CachedData.device;
+    if (!device) return false;
+    const info = await ApiHelper.get("/apiKeys/station", "MembershipApi");
+    if (!current() || CachedData.device !== device) return false;
+    if (info?.id !== device.id || info.churchId !== CachedData.userChurch?.church?.id) throw new Error("Station unavailable");
+    const changed = info.mode !== CachedData.stationMode;
+    CachedData.stationMode = info.mode;
+    CachedData.device.name = info.name;
+    return changed;
   }
 
   static async clear() {
@@ -43,9 +85,9 @@ export class SessionHelper {
     this.churches = [];
     ApiHelper.clearPermissions();
     CachedData.stationMode = "self";
-    CachedData.householdMembers = [];
-    CachedData.existingVisits = [];
-    CachedData.pendingVisits = [];
+    CachedData.clearFamily();
+    CachedData.device = undefined;
+    CachedData.serviceId = "";
     CachedData.userChurch = null;
     if (api && id) {
       await forgetArrivals(api, id).catch(() => {
@@ -54,11 +96,29 @@ export class SessionHelper {
       });
     }
     await (await secure())?.deleteItemAsync(JWT_KEY);
+    await (await secure())?.deleteItemAsync(DEVICE_KEY);
     await AsyncStorage.multiRemove([...LEFTOVER, "@StationMode"]);
   }
 
   static async restore(): Promise<LoginUserChurchInterface[] | null> {
-    const jwt = await (await secure())?.getItemAsync(JWT_KEY);
+    const store = await secure();
+    const raw = await store?.getItemAsync(DEVICE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved.api !== ApiHelper.getConfig("MembershipApi")?.url) return null;
+      ApiHelper.setDefaultPermissions(saved.key);
+      try {
+        const info = await ApiHelper.get("/apiKeys/station", "MembershipApi");
+        if (info?.id !== saved.id || info.churchId !== saved.church.id) throw new Error("Station unavailable");
+        this.useDevice(saved.church, saved.key, info);
+        return this.churches;
+      } catch (e) {
+        ApiHelper.clearPermissions();
+        if (/HTTP 40[13]/.test(String(e))) await store?.deleteItemAsync(DEVICE_KEY);
+        return null;
+      }
+    }
+    const jwt = await store?.getItemAsync(JWT_KEY);
     if (jwt) {
       const churches = await this.loginWithJwt(jwt);
       if (churches) return churches;

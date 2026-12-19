@@ -7,7 +7,7 @@ import Animated, { LinearTransition } from "react-native-reanimated";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
-import { ArrayHelper, CachedData, EligibilityHelper, EnvironmentHelper, FirebaseHelper, GroupInterface, VisitHelper, VisitSessionHelper } from "../src/helpers";
+import { ApiHelper, ArrayHelper, CachedData, EligibilityHelper, EnvironmentHelper, FirebaseHelper, GroupInterface, VisitHelper, VisitSessionHelper } from "../src/helpers";
 import type { Eligibility } from "../src/helpers";
 import { useAppTheme } from "../src/theme";
 import { Avatar, Badge, Button, EmptyState, Screen, Sheet } from "../src/components/ui";
@@ -23,6 +23,18 @@ const SelectGroup = (props: any) => {
   const serviceTimes = React.useMemo(() => {
     try { return JSON.parse(String(params.serviceTime ?? "{}")); } catch { return {}; }
   }, [params.serviceTime]);
+
+  const [availability, setAvailability] = React.useState<Record<string, { full: boolean; closed: boolean }>>({});
+  React.useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      const rooms = await ApiHelper.get("/visits/availability?serviceId=" + encodeURIComponent(CachedData.serviceId), "AttendanceApi").catch(() => null);
+      if (active) setAvailability(Array.isArray(rooms) ? Object.fromEntries(rooms.map(r => [r.id, r])) : {});
+    };
+    refresh();
+    const timer = setInterval(refresh, 30000);
+    return () => { active = false; clearInterval(timer); };
+  }, []);
 
   const [selectedCategory, setSelectedCategory] = React.useState(-1);
   const [groupTree, setGroupTree] = React.useState<GroupCategoryInterface[]>([]);
@@ -101,7 +113,7 @@ const SelectGroup = (props: any) => {
   const onGroupPress = (g: GroupInterface) => {
     const id = g.id || "";
     const name = g.name || "";
-    if (g.checkinClosed) { setConfirmGroup({ id, name, reason: "closed" }); return; }
+    if (availability[id]?.closed ?? g.checkinClosed) { setConfirmGroup({ id, name, reason: "closed" }); return; }
     if (getEligibility(g) === "ineligible") { setConfirmGroup({ id, name, reason: "age" }); return; }
     handleGroupTap(id, name);
   };
@@ -111,7 +123,8 @@ const SelectGroup = (props: any) => {
   const getGroupRow = (g: GroupInterface) => {
     const isCurrent = !!g.id && (flashGroupId ? flashGroupId === g.id : currentGroupId === g.id);
     const eligibility = getEligibility(g);
-    const closed = !!g.checkinClosed;
+    const room = availability[g.id || ""];
+    const closed = room?.closed ?? !!g.checkinClosed;
     const dimmed = !isCurrent && (closed || eligibility === "ineligible");
     const eligibleTint = eligibility === "eligible" && !isCurrent;
     return (
@@ -137,8 +150,9 @@ const SelectGroup = (props: any) => {
         </View>
         <View style={{ flex: 1, gap: 4 }}>
           <Text numberOfLines={1} style={{ fontSize: 18, fontFamily: theme.fonts.regular, color: theme.colors.textPrimary }}>{g.name}</Text>
-          {(eligibility !== "unknown" || closed) && (
+          {(eligibility !== "unknown" || closed || room) && (
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {!closed && room && <Badge label={room.full ? "Full" : "Open"} tone={room.full ? "danger" : "success"} />}
               {closed && <Badge label={t("selectGroup.closed")} tone="danger" icon="do-not-disturb-on" />}
               {!closed && eligibility === "eligible" && <Badge label={t("selectGroup.eligible")} tone="success" icon="check-circle" />}
               {!closed && eligibility === "ineligible" && <Badge label={t("selectGroup.outsideRange")} tone="warning" icon="warning-amber" />}

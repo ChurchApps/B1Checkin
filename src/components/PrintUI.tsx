@@ -1,87 +1,93 @@
 import React from "react";
-import { Dimensions, View } from "react-native";
+import { Dimensions, Platform, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
-import ViewShot, { captureRef } from "react-native-view-shot";
+import ViewShot, { captureRef, releaseCapture } from "react-native-view-shot";
 import * as PrinterHelper from "printer-helper";
+import { sendLabels } from "../helpers/printJob";
+import { useAppTheme } from "../theme";
+import { Button, Sheet } from "./ui";
 
 interface Props {
-  htmlLabels: string[],
-  onPrintComplete: () => void,
-  onLog?: (message: string) => void
+  htmlLabels: string[];
+  onPrintComplete: () => void;
+  onSkip: () => void;
+  onLog?: (message: string) => void;
 }
 
-// Frozen at import on purpose — this math defines the captured label bitmap size.
-const labelWidth = Dimensions.get("window").width * 0.9;
-const labelHeight = Dimensions.get("window").width * 0.9 / 3.5 * 1.1;
+const width = Dimensions.get("window").width * 0.9;
+const height = width / 3.5 * 1.1;
+const ready = `
+  Promise.all([document.fonts.ready, ...Array.from(document.images, img => img.decode())])
+    .then(() => requestAnimationFrame(() => requestAnimationFrame(() => window.ReactNativeWebView.postMessage("ready"))))
+    .catch(() => window.ReactNativeWebView.postMessage("failed"));
+  true;`;
 
-const PrintUI = (props: Props) => {
-  const log = (message: string) => props.onLog?.(message);
-  const shotRef = React.useRef(null);
-  const [html, setHtml] = React.useState("");
-
-  const [printIndex, setPrintIndex] = React.useState(-1);
-  const [uris, setUris] = React.useState<string[]>([]);
-  const [firstTag, setFirstTag] = React.useState(true);
-  const timeoutIds = React.useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  React.useEffect(() => { resetPrint(); }, []);
-  React.useEffect(() => { setPrintIndex((props.htmlLabels.length === 0) ? -1 : 0); }, [props.htmlLabels]);
-  React.useEffect(() => { if (printIndex < props.htmlLabels.length) loadNextLabel(); }, [printIndex]);
-  React.useEffect(() => {
-    if (html) {
-      if (firstTag) timeout(1500).then(handleHtmlLoaded);
-      else timeout(300).then(handleHtmlLoaded);
-    }
-  }, [html]);
-
-  React.useEffect(() => {
-    return () => { timeoutIds.current.forEach(id => clearTimeout(id)); };
-  }, []);
-
-  const timeout = (ms: number) => new Promise(resolve => {
-    const id = setTimeout(() => { resolve(null); }, ms);
-    timeoutIds.current.push(id);
-  });
-
-  const resetPrint = () => { setPrintIndex(-1); setUris([]); };
-
-  const handleCaptureComplete = (uri: string) => {
-    const urisCopy = [...uris];
-    urisCopy.push(uri);
-
-    if (printIndex < props.htmlLabels.length - 1) {
-      setPrintIndex(printIndex + 1);
-      setUris(urisCopy);
-    } else {
-      log(`Sending ${urisCopy.length} label(s) to native printUris`);
-      PrinterHelper.printUris(urisCopy.toString());
-      resetPrint();
-      props.onPrintComplete();
-    }
-  };
-
-  const handleHtmlLoaded = async () => {
-    if (firstTag) setFirstTag(false);
-    captureRef(shotRef, { format: "jpg", quality: 1 })
-      .then(async result => {
-        log(`Captured label ${printIndex + 1}: ${result}`);
-        await timeout(500);
-        handleCaptureComplete(result);
-      })
-      .catch(error => {
-        log(`Capture error: ${error?.message ?? String(error)}`);
-        console.error("Error capturing print view:", error);
-      });
-  };
-
-  const loadNextLabel = () => { setHtml(props.htmlLabels[printIndex]); };
-
-  return (
-    <View style={{ flex: 1, opacity: 1 }}>
-      <ViewShot ref={shotRef} style={{ width: labelWidth, height: labelHeight }}>
-        <WebView source={{ html: html }} style={{ width: labelWidth, height: labelHeight }} />
-      </ViewShot>
+export function PrintRecovery({ retry, skip }: { retry: () => void; skip: () => void }) {
+  const theme = useAppTheme();
+  return <Sheet visible dismissible={false}>
+    <View style={{ gap: theme.spacing.md }}>
+      <Text style={{ ...theme.type.h2 }}>Labels need attention</Text>
+      <Text style={theme.type.bodyLg}>{Platform.OS === "web" ? "Printing requires a native station. Ask a volunteer for help." : "Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again."}</Text>
+      {Platform.OS !== "web" && <Button label="Retry printing" onPress={retry} />}
+      <Button label="Continue without printing" variant="outline" onPress={skip} />
     </View>
-  );
-};
-export default PrintUI;
+  </Sheet>;
+}
+
+function Batch({ htmlLabels, onLog, onPrintComplete, fail }: Omit<Props, "onSkip"> & { fail: () => void }) {
+  const [index, setIndex] = React.useState(0);
+  const shot = React.useRef(null);
+  const uris = React.useRef<string[]>([]);
+  const active = React.useRef(true);
+  const stop = React.useRef<() => void>(() => {});
+  const capturing = React.useRef(-1);
+  const error = (message: string) => {
+    if (!active.current) return;
+    active.current = false;
+    onLog?.("Print failed: " + message);
+    fail();
+  };
+  React.useEffect(() => {
+    active.current = true;
+    return () => {
+      active.current = false;
+      stop.current();
+      uris.current.splice(0).forEach(uri => releaseCapture(uri));
+    };
+  }, []);
+  const sent = index === htmlLabels.length;
+  React.useEffect(() => {
+    if (sent) return;
+    const timer = setTimeout(() => error("Label rendering timed out"), 15000);
+    return () => clearTimeout(timer);
+  }, [index, sent]);
+
+  const capture = async (message: string) => {
+    if (!active.current || capturing.current >= index) return;
+    if (message !== "ready") return error("Label resources unavailable");
+    capturing.current = index;
+    try {
+      const uri = await captureRef(shot, { format: "jpg", quality: 1 });
+      if (!active.current) return releaseCapture(uri);
+      uris.current.push(uri);
+      setIndex(index + 1);
+      if (index + 1 === htmlLabels.length) {
+        onLog?.("Sending " + uris.current.length + " labels");
+        stop.current = sendLabels(PrinterHelper, uris.current, onPrintComplete, error);
+      }
+    } catch (e) { error(String(e)); }
+  };
+  if (sent) return null;
+  return <View pointerEvents="none" style={{ position: "absolute", opacity: 0.01 }}>
+    <ViewShot ref={shot} style={{ width, height }}>
+      <WebView key={index} source={{ html: htmlLabels[index] }} injectedJavaScript={ready}
+        onMessage={event => capture(event.nativeEvent.data)} onError={() => error("WebView load failed")} />
+    </ViewShot>
+  </View>;
+}
+
+export default function PrintUI({ onSkip, ...props }: Props) {
+  const [failed, setFailed] = React.useState(Platform.OS === "web");
+  return failed ? <PrintRecovery retry={() => setFailed(false)} skip={onSkip} />
+    : <Batch {...props} fail={() => setFailed(true)} />;
+}

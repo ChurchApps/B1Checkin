@@ -38,6 +38,7 @@ export async function startKiosk(page: Page) {
     throw lastError;
   }
 
+  await setupPin(page);
   await page.getByRole("button", { name: /Sunday Morning Service/i }).click({ timeout: 30000 });
   await expect(page.getByText(WELCOME_TITLE)).toBeVisible({ timeout: 30000 });
 }
@@ -53,12 +54,26 @@ export async function confirmDuplicateIfPresent(page: Page) {
   await again.waitFor({ state: "visible", timeout: 2500 }).then(() => again.click()).catch(() => {});
 }
 
-export async function enableManned(page: Page) {
+export async function setupPin(page: Page) {
+  for (const name of ["Continue", "Confirm your PIN"]) {
+    await tapDigits(page, "2468");
+    await page.getByRole("button", { name, exact: true }).click();
+  }
+}
+
+export async function openSettings(page: Page) {
   // Activity keep-alive keeps multiple headers mounted; tap the last logo (7-tap counter is per-instance).
   const logo = page.getByTestId("header-logo").last();
   for (let i = 0; i < 7; i++) await logo.click();
+  await expect(page.getByText("Enter Admin PIN")).toBeVisible();
+  for (const digit of "2468") await page.getByRole("button", { name: digit, exact: true }).last().click();
+  await page.getByRole("button", { name: "OK", exact: true }).click();
   await expect(page.getByText("Admin Settings")).toBeVisible({ timeout: 15000 });
-  await page.getByText("Manned station mode").click();
+}
+
+export async function enableManned(page: Page) {
+  await openSettings(page);
+  await page.getByRole("radio", { name: "Assisted Check-in" }).click();
   await page.getByRole("button", { name: "Back to Kiosk" }).click();
   await expect(page.getByRole("button", { name: "Check Out" })).toBeVisible({ timeout: 15000 });
 }

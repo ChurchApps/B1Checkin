@@ -108,9 +108,10 @@ export default function Splash() {
     try {
       const [selectedChurchId, churchAppearance, savedPrinter, kioskPin, kioskLocked, stationMode, startOnScanner] = await AsyncStorage.multiGet(["@SelectedChurchId", "@ChurchAppearance", "@Printer", "@KioskPIN", "@KioskLocked", "@StationMode", "@StartOnScanner"]);
 
-      if (stationMode[1] === "manned") {
-        CachedData.stationMode = "manned";
+      if (stationMode[1] === "manned" || stationMode[1] === "checkout") {
+        CachedData.stationMode = stationMode[1];
       }
+      CachedData.camera = (await AsyncStorage.getItem("@Camera")) === "back" ? "back" : "front";
       CachedData.startOnScanner = startOnScanner[1] === "true";
 
       if (savedPrinter[1]) {
@@ -153,7 +154,7 @@ export default function Splash() {
           }
 
           loadTheme(previousChurch.church.id);
-          safeNavigate("/services");
+          safeNavigate(CachedData.kioskPin ? "/services" : "/setPin");
           return;
         }
       }

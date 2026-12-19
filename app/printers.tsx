@@ -191,7 +191,7 @@ const Printers = (props: Props) => {
     else {
       PrinterLog.add(`--- Test print: ${selectedPrinter.brand} ${selectedPrinter.model} @ ${selectedPrinter.ipAddress} ---`);
       saveSelectedPrinter();
-      setHtmlLabels(["<b>Hello World</b>"]);
+      setHtmlLabels(["<h1>B1 Check-in · Test label</h1><p>Check alignment and legibility. TEST 2345</p>"]);
     }
   };
 
@@ -210,7 +210,7 @@ const Printers = (props: Props) => {
 
   const getLabelView = () => {
     if (htmlLabels?.length > 0) {
-      return (<PrintUI htmlLabels={htmlLabels} onLog={PrinterLog.add} onPrintComplete={() => { setHtmlLabels([]); }} />);
+      return (<PrintUI onSkip={() => setHtmlLabels([])} htmlLabels={htmlLabels} onLog={PrinterLog.add} onPrintComplete={() => { setHtmlLabels([]); }} />);
     }
     return <></>;
   };

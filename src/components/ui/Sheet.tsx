@@ -1,3 +1,4 @@
+import { recordActivity } from "../../hooks/usePrivacyTimer";
 import React from "react";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -16,7 +17,7 @@ export const Sheet: React.FC<Props> = ({ visible, onClose, dismissible = true, m
 
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent onRequestClose={() => dismissible && onClose?.()}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+      <KeyboardAvoidingView onTouchStart={recordActivity} behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <Pressable
           style={{ flex: 1, backgroundColor: theme.colors.overlay, alignItems: "center", justifyContent: "center", padding: theme.spacing.xl }}
           onPress={() => dismissible && onClose?.()}>

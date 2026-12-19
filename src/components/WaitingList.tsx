@@ -36,10 +36,8 @@ export default function WaitingList({ phone, failed, lookup }: Props) {
         const current = await arrivals(scope);
         if (!active) return;
         setRows(current);
-        if (current.length || failed || open) {
-          const result = await ApiHelper.getAnonymous("/settings/public/" + church, "MembershipApi").catch(() => null);
-          if (active) setReachable(!!result && typeof result === "object");
-        } else setReachable(undefined);
+        const result = await ApiHelper.getAnonymous("/settings/public/" + church, "MembershipApi").catch(() => null);
+        if (active) setReachable(!!result && typeof result === "object");
       } catch {
         if (active) setError(true);
       }

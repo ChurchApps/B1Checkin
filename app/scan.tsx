@@ -95,14 +95,14 @@ const Scan = (props: Props) => {
         {busy && printing}
         {/* Stay mounted while busy so a failed code isn't re-read the moment the camera returns. */}
         <View style={{ flex: 1, display: busy ? "none" : "flex" }}>
-          <CodeScanner onCode={lookupCode} disabled={busy || htmlLabels.length > 0} />
+          <CodeScanner initialFacing={CachedData.camera} onCode={lookupCode} disabled={busy || htmlLabels.length > 0} />
         </View>
         {!!error && (
           <Text style={{ fontSize: 16, fontFamily: theme.fonts.medium, color: theme.colors.danger, textAlign: "center", marginTop: theme.spacing.md }}>{error}</Text>
         )}
       </Screen>
       {htmlLabels.length > 0 && (
-        <PrintUI htmlLabels={htmlLabels} onLog={PrinterLog.add} onPrintComplete={handlePrintComplete} />
+        <PrintUI onSkip={finish} htmlLabels={htmlLabels} onLog={PrinterLog.add} onPrintComplete={handlePrintComplete} />
       )}
     </>
   );

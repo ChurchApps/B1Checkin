@@ -5,7 +5,7 @@ import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO } from "./helpers/
 const AJWT = (jwt: string) => ({ Authorization: "Bearer " + jwt });
 const ATT = (process.env.API_BASE || "http://127.0.0.1:8084") + "/attendance";
 
-// C-3 + C-4: trusted pickup card, not-authorized override, and page-a-parent (no provider).
+// C-3 + C-4: trusted pickup card, not-authorized override.
 let code = "";
 let visitId = "";
 
@@ -22,7 +22,7 @@ test.afterEach(async ({ request }) => {
   await deleteVisitsForPeople(request, attendance, DEMO.serviceId, [DEMO.michael]);
 });
 
-test("checkout shows trusted people, pages a parent, and blocks a not-authorized pickup", async ({ page, request }) => {
+test("checkout shows trusted people and blocks a not-authorized pickup", async ({ page, request }) => {
   await startKiosk(page);
   await enableManned(page);
   await page.getByRole("button", { name: "Check Out" }).click();
@@ -35,12 +35,7 @@ test("checkout shows trusted people, pages a parent, and blocks a not-authorized
   await expect(page.getByText("Trusted").first()).toBeVisible();
   await expect(page.getByText(/Rick Sanders/)).toHaveCount(0);
 
-  // Page-a-parent surfaces a per-recipient result (or the friendly no-provider message
-  // when texting is unconfigured — the demo's provider is present but non-functional).
-  await page.getByRole("button", { name: "Page parent" }).click();
-  await page.getByRole("button", { name: /Please come to/ }).click();
-  await expect(page.getByText(/Sent to \d+ phone|No SMS provider configured/)).toBeVisible({ timeout: 15000 });
-  await page.getByRole("button", { name: "OK" }).click();
+  await expect(page.getByRole("button", { name: "Page parent" })).toHaveCount(0);
 
   // Not-authorized guard: typing the flagged name triggers a blocking override.
   await page.getByRole("button", { name: "Other" }).click();
@@ -50,6 +45,7 @@ test("checkout shows trusted people, pages a parent, and blocks a not-authorized
   await expect(page.getByText("Not authorized for pickup", { exact: true })).toBeVisible();
   await expect(page.getByText(/Rick Sanders is flagged as not authorized/)).toBeVisible();
   await page.getByRole("button", { name: "Override", exact: true }).click();
+  await page.getByRole("button", { name: "Confirm checkout" }).click();
 
   // Override records the checkout with a greppable "OVERRIDE:" actor (API readback).
   const { attendance } = await apiLogin(request);

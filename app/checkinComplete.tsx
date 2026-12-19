@@ -6,7 +6,7 @@ import * as Haptics from "expo-haptics";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming, ZoomIn } from "react-native-reanimated";
 import { router } from "expo-router";
 import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, LabelHelper, PersonInterface, PrinterLog, screenNavigationProps, VisitHelper } from "../src/helpers";
-import PrintUI from "../src/components/PrintUI";
+import PrintUI, { PrintRecovery } from "../src/components/PrintUI";
 import ConfettiCelebration from "../src/components/ConfettiCelebration";
 import Header from "../src/components/Header";
 import { useAppTheme } from "../src/theme";
@@ -34,7 +34,7 @@ const CheckinComplete = (props: Props) => {
   const theme = useAppTheme();
   const [htmlLabels, setHtmlLabels] = React.useState<string[]>([]);
   const [milestones, setMilestones] = React.useState<{ personId: string; streak: number }[]>([]);
-  const [printStatus, setPrintStatus] = React.useState<"idle" | "printing" | "done">(CachedData.printer?.ipAddress ? "printing" : "idle");
+  const [printStatus, setPrintStatus] = React.useState<"idle" | "printing" | "done" | "failed">(CachedData.printer?.ipAddress ? "printing" : "idle");
   const [confirmed, setConfirmed] = React.useState(false);
   const [checkinFailed, setCheckinFailed] = React.useState(false);
   const [gateError, setGateError] = React.useState<GateViolation[] | null>(null);
@@ -56,13 +56,20 @@ const CheckinComplete = (props: Props) => {
     return people;
   });
 
+  const printCode = React.useRef("");
+  const started = React.useRef(false);
   const loadData = () => {
+    if (started.current) return;
+    started.current = true;
     PrinterLog.attachNativeListeners();
     FirebaseHelper.addOpenScreenEvent("CheckinCompleteScreen");
     doCheckin(false);
   };
 
+  const inFlight = React.useRef(false);
   const doCheckin = async (acknowledgeWarnings: boolean) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setGateError(null);
     setGateWarning(null);
     try {
@@ -73,6 +80,7 @@ const CheckinComplete = (props: Props) => {
       if (CachedData.printer?.ipAddress) await print(securityCode);
       else startOver(milestonesRef.current.length > 0);
     } catch (error) {
+      inFlight.current = false;
       const gate = parseGate(error);
       if (gate?.status === 409 && gate.body?.warning) { setGateWarning(gate.body.groups || []); return; }
       if (gate?.status === 409) { setGateError(gate.body?.groups || []); return; }
@@ -83,10 +91,7 @@ const CheckinComplete = (props: Props) => {
   };
 
   const startOver = (hasMilestone?: boolean) => {
-    CachedData.existingVisits = [];
-    CachedData.pendingVisits = [];
-    CachedData.checkinTypes = {};
-    CachedData.checkedInById = "";
+    CachedData.clearFamily();
     setHtmlLabels([]);
     redirectToLookup(hasMilestone);
   };
@@ -115,7 +120,9 @@ const CheckinComplete = (props: Props) => {
     redirectTimerRef.current = setTimeout(goToLookup, delay);
   };
 
-  const print = async (securityCode?: string) => {
+  const print = async (securityCode: string) => {
+    printCode.current = securityCode;
+    setPrintStatus("printing");
     try {
       PrinterLog.add(`--- Family check-in print: ${CachedData.printer?.brand} ${CachedData.printer?.model} @ ${CachedData.printer?.ipAddress} ---`);
       const labels = await LabelHelper.getAllLabels(securityCode);
@@ -128,8 +135,7 @@ const CheckinComplete = (props: Props) => {
     } catch (error) {
       PrinterLog.add(`Family print error: ${error instanceof Error ? error.message : String(error)}`);
       console.error("Error printing labels:", error);
-      setCheckinFailed(true);
-      startOver();
+      setPrintStatus("failed");
     }
   };
 
@@ -172,8 +178,10 @@ const CheckinComplete = (props: Props) => {
     };
   }, []);
 
+  const skipPrint = () => { setPrintStatus("idle"); startOver(); };
   const getLabelView = () => {
-    if (htmlLabels?.length > 0) return (<PrintUI htmlLabels={htmlLabels} onLog={PrinterLog.add} onPrintComplete={handlePrintComplete} />);
+    if (printStatus === "failed") return <PrintRecovery retry={() => print(printCode.current)} skip={skipPrint} />;
+    if (htmlLabels?.length > 0) return (<PrintUI onSkip={skipPrint} htmlLabels={htmlLabels} onLog={PrinterLog.add} onPrintComplete={handlePrintComplete} />);
     else return <></>;
   };
 
@@ -202,7 +210,7 @@ const CheckinComplete = (props: Props) => {
   };
 
   const getPrintStatusLine = () => {
-    if (printStatus === "idle") return null;
+    if (printStatus === "idle" || printStatus === "failed") return null;
     return (
       <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.sm, marginTop: theme.spacing.lg }}>
         <MaterialIcons name={printStatus === "done" ? "check-circle-outline" : "print"} size={22} color={printStatus === "done" ? theme.colors.success : theme.colors.textMuted} />
@@ -274,12 +282,6 @@ const CheckinComplete = (props: Props) => {
             <Text style={{ ...theme.type.bodyLg, color: theme.colors.textMuted, textAlign: "center" }}>{t("checkinComplete.haveAGreatService")}</Text>
             {getAvatarRow()}
             {getPrintStatusLine()}
-            {checkinFailed && (
-              <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.sm, backgroundColor: theme.colors.warningBg, borderRadius: theme.radius.md, padding: theme.spacing.md, marginTop: theme.spacing.sm }}>
-                <MaterialIcons name="warning-amber" size={20} color={theme.colors.warning} />
-                <Text style={{ fontSize: 15, fontFamily: theme.fonts.medium, color: theme.colors.warning, flexShrink: 1 }}>{t("checkinComplete.checkinError")}</Text>
-              </View>
-            )}
             {getLabelView()}
           </View>
           {returnDelay > 0 && (

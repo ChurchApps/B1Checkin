@@ -6,12 +6,13 @@ import { useAppTheme } from "../theme";
 import { Avatar, Button, EmptyState, ListRow, NumberPad, SkeletonList, TextField } from "./ui";
 
 interface Props {
+  onReset?: () => void;
   onSelect: (person: PersonInterface) => void;
   loadingPersonId?: string | null;
 }
 
 // Phone / last-name search from the lookup screen, trimmed down for the check-out screen.
-export const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId }) => {
+export const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId, onReset }) => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const { height: windowHeight } = useWindowDimensions();
@@ -26,7 +27,11 @@ export const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId }) 
   const keyHeight = windowHeight < 1000 ? 56 : 72;
   const canSearch = searchMode === "phone" ? phone.length >= 4 : lastName.trim().length >= 2;
 
+  const generation = React.useRef(0);
   const resetSearch = () => {
+    generation.current++;
+    onReset?.();
+    setIsLoading(false);
     setHasSearched(false);
     setSearchFailed(false);
     setPeople([]);
@@ -39,6 +44,7 @@ export const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId }) 
 
   const handleSearch = () => {
     if (!canSearch) return;
+    const token = ++generation.current;
     setHasSearched(true);
     setIsLoading(true);
     setSearchFailed(false);
@@ -46,9 +52,9 @@ export const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId }) 
       ? "/people/search/phone?number=" + (phone.length > 4 ? phone : phone.slice(-4))
       : "/people/search?term=" + encodeURIComponent(lastName.trim());
     ApiHelper.get(url, "MembershipApi")
-      .then(data => setPeople(Array.isArray(data) ? data : []))
-      .catch(() => setSearchFailed(true))
-      .finally(() => setIsLoading(false));
+      .then(data => { if (token === generation.current) setPeople(Array.isArray(data) ? data : []); })
+      .catch(() => { if (token === generation.current) setSearchFailed(true); })
+      .finally(() => { if (token === generation.current) setIsLoading(false); });
   };
 
   const getResultsBody = () => {
