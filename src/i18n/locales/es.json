@@ -37,6 +37,7 @@
     "checkoutFailed": "No se pudo registrar la salida. Por favor intente de nuevo.",
     "codeNotFound": "Ningún registro activo coincide con ese código. Por favor intente de nuevo.",
     "confirm": "Registrar salida",
+    "doNotRelease": "No entregar a",
     "lookupError": "No se pudo buscar ese código. Por favor intente de nuevo.",
     "other": "Otra persona",
     "otherNamePlaceholder": "Ingrese el nombre",
@@ -178,6 +179,7 @@
     "title": "Establecer PIN de Admin"
   },
   "splash": {
+    "cantConnect": "No se puede conectar. Reintentando...",
     "checkingUpdates": "Verificando actualizaciones...",
     "downloadingUpdate": "Descargando actualización...",
     "initializing": "Inicializando...",

@@ -37,6 +37,7 @@
     "checkoutFailed": "Auschecken nicht möglich. Bitte versuchen Sie es erneut.",
     "codeNotFound": "Kein aktiver Check-in passt zu diesem Code. Bitte versuchen Sie es erneut.",
     "confirm": "Auschecken",
+    "doNotRelease": "Nicht herausgeben an",
     "lookupError": "Code konnte nicht gefunden werden. Bitte versuchen Sie es erneut.",
     "other": "Andere Person",
     "otherNamePlaceholder": "Namen eingeben",
@@ -178,6 +179,7 @@
     "title": "Admin-PIN festlegen"
   },
   "splash": {
+    "cantConnect": "Keine Verbindung. Neuer Versuch...",
     "checkingUpdates": "Suche nach Updates...",
     "downloadingUpdate": "Lade Update herunter...",
     "initializing": "Wird initialisiert...",

@@ -37,6 +37,7 @@
     "checkoutFailed": "Impossible d'enregistrer le départ. Veuillez réessayer.",
     "codeNotFound": "Aucun enregistrement actif ne correspond à ce code. Veuillez réessayer.",
     "confirm": "Enregistrer le départ",
+    "doNotRelease": "Ne pas remettre à",
     "lookupError": "Impossible de rechercher ce code. Veuillez réessayer.",
     "other": "Autre personne",
     "otherNamePlaceholder": "Saisir le nom",
@@ -178,6 +179,7 @@
     "title": "Définir le PIN admin"
   },
   "splash": {
+    "cantConnect": "Connexion impossible. Nouvelle tentative...",
     "checkingUpdates": "Vérification des mises à jour...",
     "downloadingUpdate": "Téléchargement de la mise à jour...",
     "initializing": "Initialisation...",

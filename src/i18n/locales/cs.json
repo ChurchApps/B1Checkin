@@ -37,6 +37,7 @@
     "checkoutFailed": "Nepodařilo se odhlásit. Zkuste to prosím znovu.",
     "codeNotFound": "Tomuto kódu neodpovídá žádné aktivní přihlášení. Zkuste to prosím znovu.",
     "confirm": "Odhlásit",
+    "doNotRelease": "Nevydávat těmto osobám",
     "lookupError": "Kód se nepodařilo vyhledat. Zkuste to prosím znovu.",
     "other": "Jiná osoba",
     "otherNamePlaceholder": "Zadejte jméno",
@@ -178,6 +179,7 @@
     "title": "Nastavit administrátorský PIN"
   },
   "splash": {
+    "cantConnect": "Nelze se připojit. Zkouším to znovu...",
     "checkingUpdates": "Kontrola aktualizací...",
     "downloadingUpdate": "Stahování aktualizace...",
     "initializing": "Inicializace...",

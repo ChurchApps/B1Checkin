@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
 import { ApiHelper, CachedData, PersonInterface, screenNavigationProps } from "../src/helpers";
+import { findHouseholdGuest } from "../src/helpers/GuestMatchHelper";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import { useAppTheme } from "../src/theme";
@@ -34,9 +35,12 @@ const AddGuest = (props: Props) => {
     setSubmitFailed(false);
     getOrCreatePerson(first, last)
       .then(person => {
-        person.isGuest = true;
-        if (person.id) CachedData.checkinTypes[person.id] = "guest";
-        CachedData.householdMembers.push(person);
+        const listed = CachedData.householdMembers.some(m => m.id === person.id);
+        if (person.membershipStatus !== "Member") {
+          person.isGuest = true;
+          if (person.id) CachedData.checkinTypes[person.id] = "guest";
+        }
+        if (!listed) CachedData.householdMembers.push(person);
         router.push("/household");
       })
       .catch(() => {
@@ -47,7 +51,7 @@ const AddGuest = (props: Props) => {
 
   const getOrCreatePerson = async (firstname: string, lastname: string) => {
     const fullName = firstname + " " + lastname;
-    let person: PersonInterface | null = await searchForGuest(fullName);
+    let person: PersonInterface | null = await searchForGuest(firstname, lastname);
     if (person === null) {
       const contactInfo = email.trim() ? { email: email.trim() } : {};
       person = { householdId: CachedData.householdId, name: { display: fullName, first: firstname, last: lastname }, contactInfo };
@@ -62,12 +66,12 @@ const AddGuest = (props: Props) => {
     return person;
   };
 
-  const searchForGuest = async (fullName: string) => {
-    let result: PersonInterface | null = null;
-    const url = "/people/search?term=" + encodeURIComponent(fullName);
-    const people: PersonInterface[] = await ApiHelper.get(url, "MembershipApi");
-    people.forEach(p => { if (p.membershipStatus !== "Member") result = p; });
-    return result ?? null;
+  // Read the household again so a guest saved by an earlier attempt is not added twice.
+  const searchForGuest = async (firstname: string, lastname: string) => {
+    if (!CachedData.householdId) return null;
+    const people: PersonInterface[] = await ApiHelper.get("/people/household/" + CachedData.householdId, "MembershipApi");
+    if (!Array.isArray(people)) throw new Error("Invalid household response");
+    return findHouseholdGuest(firstname, lastname, CachedData.householdId, people);
   };
 
   const footer = (

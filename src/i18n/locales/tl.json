@@ -37,6 +37,7 @@
     "checkoutFailed": "Hindi ma-check out. Pakisubukan muli.",
     "codeNotFound": "Walang aktibong check-in na tumutugma sa code na iyon. Pakisubukan muli.",
     "confirm": "Mag-Check Out",
+    "doNotRelease": "Huwag ibigay ang bata kay",
     "lookupError": "Hindi mahanap ang code na iyon. Pakisubukan muli.",
     "other": "Ibang tao",
     "otherNamePlaceholder": "Ilagay ang pangalan",
@@ -178,6 +179,7 @@
     "title": "Itakda ang Admin PIN"
   },
   "splash": {
+    "cantConnect": "Hindi makakonekta. Sinusubukang muli...",
     "checkingUpdates": "Sinusuri ang mga update...",
     "downloadingUpdate": "Dina-download ang update...",
     "initializing": "Nagsisimula...",

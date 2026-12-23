@@ -82,6 +82,7 @@
     "checkoutFailed": "Couldn't check out. Please try again.",
     "codeNotFound": "No active check-ins match that code. Please try again.",
     "confirm": "Check Out",
+    "doNotRelease": "Do not release to",
     "lookupError": "Couldn't look up that code. Please try again.",
     "noProvider": "No SMS provider configured — set one up in B1Admin Texting settings.",
     "notAuthorizedMessage": "{{name}} is flagged as not authorized for pickup. Follow your child-safety procedure.",
@@ -284,6 +285,7 @@
     "title": "Set Admin PIN"
   },
   "splash": {
+    "cantConnect": "Can't connect. Retrying...",
     "checkingUpdates": "Checking for updates...",
     "downloadingUpdate": "Downloading update...",
     "initializing": "Initializing...",

@@ -37,6 +37,7 @@
     "checkoutFailed": "无法签退，请重试。",
     "codeNotFound": "没有与该代码匹配的有效签到，请重试。",
     "confirm": "签退",
+    "doNotRelease": "禁止交接给以下人员",
     "lookupError": "无法查找该代码，请重试。",
     "other": "其他人",
     "otherNamePlaceholder": "输入姓名",
@@ -178,6 +179,7 @@
     "title": "设置管理员PIN"
   },
   "splash": {
+    "cantConnect": "无法连接，正在重试...",
     "checkingUpdates": "检查更新中...",
     "downloadingUpdate": "下载更新中...",
     "initializing": "初始化中...",

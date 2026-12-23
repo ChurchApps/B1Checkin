@@ -34,6 +34,7 @@ const Checkout = (props: Props) => {
   const dedicated = CachedData.stationMode === "checkout";
   const keyHeight = windowHeight < 1000 ? 52 : 64;
   const trusted = pickupPeople.filter(p => p.status === "trusted");
+  const barred = pickupPeople.filter(p => p.status === "notAuthorized");
   const selectedVisits = visits.filter(v => selectedPersonIds.includes(v.personId || ""));
   const selectedVisitIds = selectedVisits.map(v => v.id!);
   const noneSelected = selectedVisitIds.length === 0;
@@ -183,6 +184,20 @@ const Checkout = (props: Props) => {
         );
       })}
       {noneSelected && <Text style={{ fontSize: 16, fontFamily: theme.fonts.medium, color: theme.colors.danger, marginTop: theme.spacing.sm }}>{t("checkout.selectChild")}</Text>}
+      {barred.length > 0 && (
+        <View testID="checkout-do-not-release" style={{ gap: theme.spacing.md, padding: theme.spacing.lg, marginTop: theme.spacing.lg, borderRadius: theme.radius.lg, backgroundColor: theme.colors.dangerBg }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.sm }}>
+            <MaterialIcons name="gpp-bad" size={24} color={theme.colors.danger} />
+            <Text style={{ flex: 1, fontSize: 18, fontFamily: theme.fonts.semibold, color: theme.colors.danger }}>{t("checkout.doNotRelease")}</Text>
+          </View>
+          {barred.map((p, i) => (
+            <View key={p.id || i} style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md }}>
+              <Avatar name={p.name} photoUri={p.photoUrl || undefined} size={48} />
+              <Text style={{ flex: 1, fontSize: 18, fontFamily: theme.fonts.medium, color: theme.colors.textPrimary }}>{[p.name, p.relationship].filter(Boolean).join(" · ")}</Text>
+            </View>
+          ))}
+        </View>
+      )}
       <Text style={{ ...theme.type.h2, color: theme.colors.textPrimary, marginTop: theme.spacing.xl, marginBottom: theme.spacing.lg }}>{t("checkout.whoPickingUp")}</Text>
       {submitting
         ? <ActivityIndicator size="large" color={theme.colors.primary} style={{ marginTop: theme.spacing.xl }} />

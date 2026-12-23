@@ -37,6 +37,7 @@
     "checkoutFailed": "Det gick inte att checka ut. Försök igen.",
     "codeNotFound": "Ingen aktiv incheckning matchar koden. Försök igen.",
     "confirm": "Checka ut",
+    "doNotRelease": "Lämna inte ut till",
     "lookupError": "Det gick inte att slå upp koden. Försök igen.",
     "other": "Annan person",
     "otherNamePlaceholder": "Ange namn",
@@ -178,6 +179,7 @@
     "title": "Ställ in admin-PIN"
   },
   "splash": {
+    "cantConnect": "Kan inte ansluta. Försöker igen...",
     "checkingUpdates": "Söker efter uppdateringar...",
     "downloadingUpdate": "Laddar ner uppdatering...",
     "initializing": "Initierar...",

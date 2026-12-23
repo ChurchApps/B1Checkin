@@ -37,6 +37,7 @@
     "checkoutFailed": "Kunne ikke sjekke ut. Vennligst prøv igjen.",
     "codeNotFound": "Ingen aktive innsjekkinger samsvarer med koden. Vennligst prøv igjen.",
     "confirm": "Sjekk ut",
+    "doNotRelease": "Skal ikke utleveres til",
     "lookupError": "Kunne ikke slå opp koden. Vennligst prøv igjen.",
     "other": "Annen person",
     "otherNamePlaceholder": "Skriv inn navn",
@@ -178,6 +179,7 @@
     "title": "Sett admin-PIN"
   },
   "splash": {
+    "cantConnect": "Kan ikke koble til. Prøver på nytt...",
     "checkingUpdates": "Sjekker for oppdateringer...",
     "downloadingUpdate": "Laster ned oppdatering...",
     "initializing": "Initialiserer...",

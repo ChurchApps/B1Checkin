@@ -52,6 +52,7 @@
     "checkoutFailed": "Kwehlulekile kuphuma. Sicela uzame futsi.",
     "codeNotFound": "Akukho kubhalisa lokusebentako lokuhambelana naleliskhodi. Sicela uzame futsi.",
     "confirm": "Phuma",
+    "doNotRelease": "Ungamniketi umntfwana",
     "lookupError": "Kwehlulekile kufuna leliskhodi. Sicela uzame futsi.",
     "noProvider": "Akukho sikhungo se-SMS lesihlelwe — sihlele ku-B1Admin ngaphansi kwetilungiselelo teTexting.",
     "notAuthorizedMessage": "{{name}} umakiwe njengalongavunyelwe kutsatfwa. Landzela inchubo yakho yekuphepha kwebantfwana.",
@@ -234,6 +235,7 @@
     "title": "Hlela i-PIN Yemphatsi"
   },
   "splash": {
+    "cantConnect": "Ayikwati kuchumana. Iyazama futsi...",
     "checkingUpdates": "Kuhlolwa tibuyeketo...",
     "downloadingUpdate": "Kulanda sibuyeketo...",
     "initializing": "Kucalwa...",

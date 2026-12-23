@@ -37,6 +37,7 @@
     "checkoutFailed": "Não foi possível fazer check-out. Por favor, tente novamente.",
     "codeNotFound": "Nenhum check-in ativo corresponde a esse código. Por favor, tente novamente.",
     "confirm": "Fazer Check-out",
+    "doNotRelease": "Não entregar a",
     "lookupError": "Não foi possível localizar esse código. Por favor, tente novamente.",
     "other": "Outra pessoa",
     "otherNamePlaceholder": "Digite o nome",
@@ -178,6 +179,7 @@
     "title": "Definir PIN de Admin"
   },
   "splash": {
+    "cantConnect": "Não foi possível conectar. Tentando novamente...",
     "checkingUpdates": "Verificando atualizações...",
     "downloadingUpdate": "Baixando atualização...",
     "initializing": "Inicializando...",

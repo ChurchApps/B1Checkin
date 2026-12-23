@@ -37,6 +37,7 @@
     "checkoutFailed": "Impossibile effettuare il check-out. Riprova.",
     "codeNotFound": "Nessun check-in attivo corrisponde a questo codice. Riprova.",
     "confirm": "Check-out",
+    "doNotRelease": "Non affidare a",
     "lookupError": "Impossibile cercare questo codice. Riprova.",
     "other": "Altra persona",
     "otherNamePlaceholder": "Inserisci il nome",
@@ -178,6 +179,7 @@
     "title": "Imposta PIN Admin"
   },
   "splash": {
+    "cantConnect": "Impossibile connettersi. Nuovo tentativo...",
     "checkingUpdates": "Verifica aggiornamenti...",
     "downloadingUpdate": "Download aggiornamento...",
     "initializing": "Inizializzazione...",

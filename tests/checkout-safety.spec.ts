@@ -30,10 +30,12 @@ test("checkout shows trusted people and blocks a not-authorized pickup", async (
   // Fill the code field directly — the on-screen digit keys collide with the kept-alive lookup keypad.
   await page.getByPlaceholder("____").fill(code);
 
-  // Trusted person appears with a badge; the not-authorized person never renders as a card.
+  // Trusted person appears with a badge; the not-authorized person is listed as a warning, never as a card.
   await expect(page.getByText(/Grandma Edna/)).toBeVisible({ timeout: 30000 });
   await expect(page.getByText("Trusted").first()).toBeVisible();
-  await expect(page.getByText(/Rick Sanders/)).toHaveCount(0);
+  await expect(page.getByTestId("checkout-do-not-release")).toContainText("Do not release to");
+  await expect(page.getByTestId("checkout-do-not-release")).toContainText("Rick Sanders");
+  await expect(page.getByRole("button", { name: /Rick Sanders/ })).toHaveCount(0);
 
   await expect(page.getByRole("button", { name: "Page parent" })).toHaveCount(0);
 
