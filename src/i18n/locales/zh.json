@@ -21,7 +21,9 @@
     "lastName": "姓氏",
     "lastNamePlaceholder": "输入姓氏",
     "subtitle": "输入访客信息以将其添加到您的家庭",
-    "title": "添加访客"
+    "title": "添加访客",
+    "email": "电子邮箱",
+    "emailPlaceholder": "输入电子邮箱（选填）"
   },
   "admin": {
     "backToKiosk": "返回自助终端",
@@ -32,7 +34,9 @@
     "mannedModeHint": "添加志愿者签退和资料编辑功能",
     "setPin": "设置管理员PIN",
     "subtitle": "管理自助终端设备设置",
-    "title": "管理员设置"
+    "title": "管理员设置",
+    "startOnScanner": "从扫码开始",
+    "startOnScannerHint": "打开摄像头扫描代码，并在每次签到后返回扫码界面"
   },
   "checkinComplete": {
     "allSet": "全部完成！",
@@ -42,7 +46,14 @@
     "labelsPrinted": "名牌已打印",
     "milestoneWeeks": "连续周！",
     "printingLabels": "正在打印您的名牌…",
-    "returning": "正在返回首页…"
+    "returning": "正在返回首页…",
+    "gateChangeRooms": "更换房间",
+    "gateFull": "房间已满或已关闭",
+    "gateNeedsVolunteer": "还需要一名志愿者",
+    "gateTitle": "暂时无法签到",
+    "warnConfirm": "仍要签到",
+    "warnMessage": "{{rooms}} 的志愿者比例不足。仍要签到吗？",
+    "warnTitle": "志愿者比例提醒"
   },
   "checkout": {
     "backToCode": "改为输入代码",
@@ -80,12 +91,12 @@
     "back": "返回",
     "cancel": "取消",
     "continue": "继续",
-    "done": "Done",
+    "done": "完成",
     "login": "登录",
     "logout": "退出登录",
     "ok": "确定",
     "retry": "重试",
-    "save": "Save",
+    "save": "保存",
     "search": "搜索"
   },
   "diagnostics": {
@@ -136,7 +147,13 @@
     "duplicateTitle": "已签到",
     "emptyTitle": "未找到家庭成员",
     "subtitle": "选择今天签到的人员",
-    "title": "今天谁来签到？"
+    "title": "今天谁来签到？",
+    "announcementTitle": "公告",
+    "type": {
+      "guest": "访客",
+      "member": "成员",
+      "volunteer": "志愿者"
+    }
   },
   "idle": {
     "tapToCheckin": "轻触屏幕开始签到"
@@ -151,7 +168,10 @@
     "privacyPolicy": "隐私政策",
     "title": "签到系统",
     "validEmail": "请输入有效的电子邮箱",
-    "welcomeBack": "欢迎回来"
+    "welcomeBack": "欢迎回来",
+    "mfaCode": "验证码或备用码",
+    "mfaInstructions": "请输入身份验证器应用中的 6 位验证码，或您的一个备用码。",
+    "mfaInvalid": "该验证码无效，请重试。"
   },
   "lookup": {
     "backToKeypad": "返回数字键盘",
@@ -164,7 +184,7 @@
     "noMatchTitle": "未找到匹配项",
     "qrGuest": "扫描以注册为访客",
     "registerGuest": "注册为访客",
-    "registerHere": "Register here",
+    "registerHere": "在此登记",
     "resultsFound_one": "{{count}}个结果",
     "resultsFound_other": "{{count}}个结果",
     "searchByName": "按姓名搜索",
@@ -172,12 +192,15 @@
     "searching": "搜索中...",
     "usePhone": "使用电话号码",
     "welcomeSubtitle": "通过电话号码或姓名搜索，找到您的家人",
-    "welcomeTitle": "欢迎！让我们为您签到吧。"
+    "welcomeTitle": "欢迎！让我们为您签到吧。",
+    "scanCode": "扫描代码"
   },
   "members": {
     "error": "错误",
     "selectGroup": "选择小组",
-    "unknown": "未知"
+    "unknown": "未知",
+    "closedOpens": "已关闭 · {{time}} 开放",
+    "checkedInClosed": "{{group}} · 已签到"
   },
   "pinEntry": {
     "attemptsRemaining": "剩余{{count}}次尝试",
@@ -213,7 +236,12 @@
     "scanning": "扫描打印机中...",
     "subtitle": "选择用于打印名牌和标签的打印机",
     "testPrint": "测试打印",
-    "title": "选择打印机"
+    "title": "选择打印机",
+    "enterIp": "输入 IP 地址",
+    "enterIpHint": "如果扫描找不到打印机，请输入其地址",
+    "ipAddress": "IP 地址",
+    "model": "打印机型号",
+    "usePrinter": "使用此打印机"
   },
   "selectChurch": {
     "emptySubtitle": "您的账户无权访问任何教会。",
@@ -228,7 +256,13 @@
     "noGroups": "此时段没有可用的小组",
     "none": "无",
     "subtitle": "为{{serviceName}}选择小组",
-    "title": "选择小组"
+    "title": "选择小组",
+    "checkInAnyway": "仍要签到",
+    "closed": "已关闭",
+    "confirmClosed": "{{name}} 已关闭签到，仍要签到吗？",
+    "confirmOutsideRange": "{{name}} 不在 {{group}} 的年龄范围内，仍要签到吗？",
+    "eligible": "符合条件",
+    "outsideRange": "不在年龄范围内"
   },
   "services": {
     "checkinNotOpen": "此聚会现在未开放签到。",
@@ -236,7 +270,8 @@
     "emptyTitle": "尚未设置服务",
     "loadError": "无法加载服务。",
     "subtitle": "选择要签到的服务",
-    "title": "选择服务"
+    "title": "选择服务",
+    "checkinOpensAt": "此聚会的签到将于 {{time}} 开放。"
   },
   "setPin": {
     "confirmPin": "确认您的PIN",
@@ -280,5 +315,46 @@
     "done": "完成",
     "find": "查找",
     "select": "选择"
+  },
+  "arrivals": {
+    "resume": "继续等候名单（{{count}}）",
+    "expires": "{{time}} 过期",
+    "signOut": "退出登录会清除此站点上所有聚会的等候名单。请先完成所有待处理的签到。",
+    "enlarge": "显示更大的二维码",
+    "notice": "此自助终端会连接教会的服务器，用于查找成员、签到和接回孩子。设备设置保存在本机。可选的由同工管理的等候名单会在本设备上加密保存电话尾号，最长使用两小时。登录前，请向教会管理员索取完整的隐私政策。",
+    "unconfirmed": "签到未确认",
+    "confirming": "正在确认签到…",
+    "verify": "请让孩子留在您身边。重试前，请同工核实出席情况。",
+    "back": "返回查找",
+    "offline": "离线",
+    "online": "已连接",
+    "failed": "查找失败",
+    "title": "到达名单",
+    "heading": "等候签到",
+    "instructions": "请让孩子与监护人在一起。此名单仅在本机保存电话号码后四位，保留两小时，不会为任何人签到。",
+    "placeholder": "电话号码后四位",
+    "add": "加入等候名单",
+    "storage": "无法更新名单。请检查设备存储空间，或改用纸质名单。",
+    "review": "恢复连接后，请逐一查找每个家庭。提交前核实家庭成员和签到状态，确认后移除该条目。",
+    "lookup": "查找",
+    "remove": "移除",
+    "close": "关闭",
+    "waiting": "{{count}} 个等候中"
+  },
+  "labels": {
+    "ageMonths": "{{count}} 个月"
+  },
+  "scan": {
+    "codeNotFound": "没有与该代码匹配的有效签到。请先在手机上签到。",
+    "flipCamera": "切换摄像头",
+    "grantPermission": "允许使用摄像头",
+    "lookupError": "无法查找该代码，请重试。",
+    "noPrinter": "您已签到！此站点未设置打印机。",
+    "nothingToPrint": "您已签到！无需标签。",
+    "permissionMessage": "扫描签到代码需要使用摄像头。",
+    "printed": "标签已发送到打印机",
+    "printing": "正在打印您的标签...",
+    "subtitle": "将手机上的二维码对准摄像头",
+    "title": "扫描代码"
   }
 }

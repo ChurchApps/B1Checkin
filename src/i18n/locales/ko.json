@@ -21,7 +21,9 @@
     "lastName": "성",
     "lastNamePlaceholder": "성을 입력하세요",
     "subtitle": "가족에 추가할 게스트 정보를 입력하세요",
-    "title": "게스트 추가"
+    "title": "게스트 추가",
+    "email": "이메일",
+    "emailPlaceholder": "이메일 입력(선택 사항)"
   },
   "admin": {
     "backToKiosk": "키오스크로 돌아가기",
@@ -32,7 +34,9 @@
     "mannedModeHint": "자원봉사자 체크아웃 및 프로필 편집을 추가합니다",
     "setPin": "관리자 PIN 설정",
     "subtitle": "키오스크 장치 설정을 관리하세요",
-    "title": "관리자 설정"
+    "title": "관리자 설정",
+    "startOnScanner": "스캐너로 시작",
+    "startOnScannerHint": "카메라를 열어 코드를 스캔하고, 체크인할 때마다 카메라로 돌아갑니다"
   },
   "checkinComplete": {
     "allSet": "모두 완료되었습니다!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "명찰이 출력되었습니다",
     "milestoneWeeks": "연속 주!",
     "printingLabels": "명찰을 출력하고 있습니다…",
-    "returning": "처음 화면으로 돌아갑니다…"
+    "returning": "처음 화면으로 돌아갑니다…",
+    "gateChangeRooms": "방 변경",
+    "gateFull": "방이 가득 찼거나 닫혀 있습니다",
+    "gateNeedsVolunteer": "봉사자가 한 명 더 필요합니다",
+    "gateTitle": "아직 체크인할 수 없습니다",
+    "warnConfirm": "그래도 체크인",
+    "warnMessage": "{{rooms}}: 봉사자 비율이 부족합니다. 그래도 체크인하시겠습니까?",
+    "warnTitle": "봉사자 비율 경고"
   },
   "checkout": {
     "backToCode": "코드로 입력",
@@ -80,12 +91,12 @@
     "back": "뒤로",
     "cancel": "취소",
     "continue": "계속",
-    "done": "Done",
+    "done": "완료",
     "login": "로그인",
     "logout": "로그아웃",
     "ok": "확인",
     "retry": "다시 시도",
-    "save": "Save",
+    "save": "저장",
     "search": "검색"
   },
   "diagnostics": {
@@ -136,7 +147,13 @@
     "duplicateTitle": "이미 체크인됨",
     "emptyTitle": "가족 구성원을 찾을 수 없습니다",
     "subtitle": "오늘 체크인할 사람을 선택하세요",
-    "title": "누가 체크인하나요?"
+    "title": "누가 체크인하나요?",
+    "announcementTitle": "공지",
+    "type": {
+      "guest": "게스트",
+      "member": "교인",
+      "volunteer": "봉사자"
+    }
   },
   "idle": {
     "tapToCheckin": "터치하여 체크인하세요"
@@ -151,7 +168,10 @@
     "privacyPolicy": "개인정보 보호정책",
     "title": "체크인 시스템",
     "validEmail": "유효한 이메일을 입력해주세요",
-    "welcomeBack": "다시 오신 것을 환영합니다"
+    "welcomeBack": "다시 오신 것을 환영합니다",
+    "mfaCode": "코드 또는 백업 코드",
+    "mfaInstructions": "인증 앱의 6자리 코드 또는 백업 코드 중 하나를 입력하세요.",
+    "mfaInvalid": "코드가 올바르지 않습니다. 다시 시도해주세요."
   },
   "lookup": {
     "backToKeypad": "키패드로 돌아가기",
@@ -164,7 +184,7 @@
     "noMatchTitle": "일치하는 항목 없음",
     "qrGuest": "게스트로 등록하려면 스캔하세요",
     "registerGuest": "게스트로 등록",
-    "registerHere": "Register here",
+    "registerHere": "여기에서 등록하세요",
     "resultsFound_one": "{{count}}건의 결과",
     "resultsFound_other": "{{count}}건의 결과",
     "searchByName": "이름으로 검색",
@@ -172,12 +192,15 @@
     "searching": "검색 중...",
     "usePhone": "전화번호 사용",
     "welcomeSubtitle": "전화번호 또는 이름으로 가족을 찾아보세요",
-    "welcomeTitle": "환영합니다! 체크인을 시작할게요."
+    "welcomeTitle": "환영합니다! 체크인을 시작할게요.",
+    "scanCode": "코드 스캔"
   },
   "members": {
     "error": "오류",
     "selectGroup": "그룹 선택",
-    "unknown": "알 수 없음"
+    "unknown": "알 수 없음",
+    "closedOpens": "마감 · {{time}} 시작",
+    "checkedInClosed": "{{group}} · 체크인됨"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}}회 시도 남음",
@@ -213,7 +236,12 @@
     "scanning": "프린터 검색 중...",
     "subtitle": "명찰 및 라벨 인쇄용 프린터를 선택하세요",
     "testPrint": "테스트 인쇄",
-    "title": "프린터 선택"
+    "title": "프린터 선택",
+    "enterIp": "IP 주소 입력",
+    "enterIpHint": "검색으로 프린터를 찾을 수 없으면 주소를 입력하세요",
+    "ipAddress": "IP 주소",
+    "model": "프린터 모델",
+    "usePrinter": "이 프린터 사용"
   },
   "selectChurch": {
     "emptySubtitle": "계정에 접근 가능한 교회가 없습니다.",
@@ -228,7 +256,13 @@
     "noGroups": "이 시간에는 이용 가능한 그룹이 없습니다",
     "none": "없음",
     "subtitle": "{{serviceName}}의 그룹을 선택하세요",
-    "title": "그룹 선택"
+    "title": "그룹 선택",
+    "checkInAnyway": "그래도 체크인",
+    "closed": "마감",
+    "confirmClosed": "{{name}}: 체크인이 마감되었습니다. 그래도 체크인하시겠습니까?",
+    "confirmOutsideRange": "{{name}}: {{group}}의 연령 범위를 벗어납니다. 그래도 체크인하시겠습니까?",
+    "eligible": "가능",
+    "outsideRange": "연령 범위 벗어남"
   },
   "services": {
     "checkinNotOpen": "지금은 이 예배의 체크인이 열려 있지 않습니다.",
@@ -236,7 +270,8 @@
     "emptyTitle": "아직 설정된 예배가 없습니다",
     "loadError": "예배를 불러올 수 없습니다.",
     "subtitle": "체크인할 예배를 선택하세요",
-    "title": "예배 선택"
+    "title": "예배 선택",
+    "checkinOpensAt": "이 예배의 체크인은 {{time}}에 시작됩니다."
   },
   "setPin": {
     "confirmPin": "PIN을 확인하세요",
@@ -280,5 +315,46 @@
     "done": "완료",
     "find": "찾기",
     "select": "선택"
+  },
+  "arrivals": {
+    "resume": "대기 명단 이어서 보기 ({{count}})",
+    "expires": "{{time}}에 만료",
+    "signOut": "로그아웃하면 이 스테이션의 모든 예배 대기 명단이 지워집니다. 먼저 진행 중인 체크인을 완료하세요.",
+    "enlarge": "더 큰 QR 코드 보기",
+    "notice": "이 키오스크는 교인 조회, 체크인, 인계를 위해 교회 서버에 연결됩니다. 기기 설정은 기기에 저장됩니다. 봉사자가 운영하는 선택 기능인 대기 명단은 암호화된 전화번호 끝자리를 이 기기에 최대 두 시간 동안 저장합니다. 로그인하기 전에 교회 관리자에게 전체 개인정보 처리방침을 요청하세요.",
+    "unconfirmed": "체크인 확인 안 됨",
+    "confirming": "체크인 확인 중…",
+    "verify": "자녀를 데리고 계세요. 다시 시도하기 전에 담당자에게 출석 확인을 요청하세요.",
+    "back": "조회로 돌아가기",
+    "offline": "오프라인",
+    "online": "연결됨",
+    "failed": "조회 실패",
+    "title": "도착 명단",
+    "heading": "체크인 대기 중",
+    "instructions": "자녀는 보호자와 함께 있어야 합니다. 이 명단은 마지막 네 자리만 두 시간 동안 기기에 저장합니다. 체크인은 처리하지 않습니다.",
+    "placeholder": "전화번호 마지막 네 자리",
+    "add": "대기 명단에 추가",
+    "storage": "명단을 업데이트하지 못했습니다. 기기 저장 공간을 확인하거나 종이 명단을 사용하세요.",
+    "review": "연결되면 각 가족을 조회하세요. 제출하기 전에 가족과 체크인 상태를 확인하세요. 확인이 끝나면 항목을 삭제하세요.",
+    "lookup": "조회",
+    "remove": "삭제",
+    "close": "닫기",
+    "waiting": "{{count}}건 대기 중"
+  },
+  "labels": {
+    "ageMonths": "{{count}}개월"
+  },
+  "scan": {
+    "codeNotFound": "해당 코드와 일치하는 활성 체크인이 없습니다. 먼저 휴대폰에서 체크인하세요.",
+    "flipCamera": "카메라 전환",
+    "grantPermission": "카메라 허용",
+    "lookupError": "해당 코드를 조회하지 못했습니다. 다시 시도해주세요.",
+    "noPrinter": "체크인되었습니다! 이 스테이션에는 설정된 프린터가 없습니다.",
+    "nothingToPrint": "체크인되었습니다! 라벨이 필요하지 않습니다.",
+    "permissionMessage": "체크인 코드를 스캔하려면 카메라 접근 권한이 필요합니다.",
+    "printed": "라벨을 프린터로 보냈습니다",
+    "printing": "라벨을 출력하는 중...",
+    "subtitle": "휴대폰의 QR 코드를 카메라에 대세요",
+    "title": "코드 스캔"
   }
 }

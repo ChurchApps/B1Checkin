@@ -21,7 +21,9 @@
     "lastName": "Nom de famille",
     "lastNamePlaceholder": "Entrez le nom de famille",
     "subtitle": "Entrez les informations de l'invité pour l'ajouter à votre famille",
-    "title": "Ajouter un invité"
+    "title": "Ajouter un invité",
+    "email": "E-mail",
+    "emailPlaceholder": "Saisissez l'e-mail (facultatif)"
   },
   "admin": {
     "backToKiosk": "Retour au kiosque",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Ajoute le départ par un bénévole et la modification du profil",
     "setPin": "Définir le PIN admin",
     "subtitle": "Gérez les paramètres du kiosque",
-    "title": "Paramètres admin"
+    "title": "Paramètres admin",
+    "startOnScanner": "Démarrer sur le scanner",
+    "startOnScannerHint": "Ouvre la caméra pour scanner un code et y revient après chaque enregistrement"
   },
   "checkinComplete": {
     "allSet": "C'est tout bon !",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Badges imprimés",
     "milestoneWeeks": "Semaines d'affilée !",
     "printingLabels": "Impression de vos badges…",
-    "returning": "Retour à l'accueil…"
+    "returning": "Retour à l'accueil…",
+    "gateChangeRooms": "Changer de salle",
+    "gateFull": "la salle est pleine ou fermée",
+    "gateNeedsVolunteer": "a besoin d'un bénévole de plus",
+    "gateTitle": "Enregistrement impossible pour l'instant",
+    "warnConfirm": "Enregistrer quand même",
+    "warnMessage": "{{rooms}} : le ratio de bénévoles n'est pas atteint. Enregistrer quand même ?",
+    "warnTitle": "Avertissement sur le ratio de bénévoles"
   },
   "checkout": {
     "backToCode": "Saisir le code",
@@ -80,12 +91,12 @@
     "back": "Retour",
     "cancel": "Annuler",
     "continue": "Continuer",
-    "done": "Done",
+    "done": "Terminé",
     "login": "Connexion",
     "logout": "Déconnexion",
     "ok": "OK",
     "retry": "Réessayer",
-    "save": "Save",
+    "save": "Enregistrer",
     "search": "Rechercher"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Date de naissance",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "AAAA-MM-JJ",
     "email": "E-mail",
     "loadFailed": "Impossible de charger cette personne. Veuillez réessayer.",
     "mobilePhone": "Téléphone mobile",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Déjà enregistré",
     "emptyTitle": "Aucun membre de la famille trouvé",
     "subtitle": "Choisissez qui s'enregistre aujourd'hui",
-    "title": "Qui s'enregistre ?"
+    "title": "Qui s'enregistre ?",
+    "announcementTitle": "Annonce",
+    "type": {
+      "guest": "Invité",
+      "member": "Membre",
+      "volunteer": "Bénévole"
+    }
   },
   "idle": {
     "tapToCheckin": "Touchez l'écran pour vous enregistrer"
@@ -151,7 +168,10 @@
     "privacyPolicy": "politique de confidentialité",
     "title": "Système d'enregistrement",
     "validEmail": "Veuillez entrer un courriel valide",
-    "welcomeBack": "Bienvenue"
+    "welcomeBack": "Bienvenue",
+    "mfaCode": "Code ou code de secours",
+    "mfaInstructions": "Saisissez le code à 6 chiffres de votre application d'authentification ou l'un de vos codes de secours.",
+    "mfaInvalid": "Ce code n'a pas fonctionné. Veuillez réessayer."
   },
   "lookup": {
     "backToKeypad": "Retour au clavier",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Aucun résultat trouvé",
     "qrGuest": "Scannez pour vous inscrire en tant qu'invité",
     "registerGuest": "S'inscrire en tant qu'invité",
-    "registerHere": "Register here",
+    "registerHere": "Inscrivez-vous ici",
     "resultsFound_one": "{{count}} résultat",
     "resultsFound_other": "{{count}} résultats",
     "searchByName": "Rechercher par nom",
@@ -172,12 +192,15 @@
     "searching": "Recherche en cours...",
     "usePhone": "Utiliser le numéro de téléphone",
     "welcomeSubtitle": "Recherchez par numéro de téléphone ou par nom pour trouver votre famille",
-    "welcomeTitle": "Bienvenue ! Enregistrons votre famille."
+    "welcomeTitle": "Bienvenue ! Enregistrons votre famille.",
+    "scanCode": "Scanner le code"
   },
   "members": {
     "error": "Erreur",
     "selectGroup": "Sélectionner un groupe",
-    "unknown": "Inconnu"
+    "unknown": "Inconnu",
+    "closedOpens": "Fermé · ouvre {{time}}",
+    "checkedInClosed": "{{group}} · Enregistré"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} tentatives restantes",
@@ -213,7 +236,12 @@
     "scanning": "Recherche d'imprimantes...",
     "subtitle": "Choisissez une imprimante pour imprimer les badges et étiquettes",
     "testPrint": "Test d'impression",
-    "title": "Sélectionner une imprimante"
+    "title": "Sélectionner une imprimante",
+    "enterIp": "Saisir l'adresse IP",
+    "enterIpHint": "Saisissez l'adresse de l'imprimante si la recherche ne la trouve pas",
+    "ipAddress": "Adresse IP",
+    "model": "Modèle d'imprimante",
+    "usePrinter": "Utiliser cette imprimante"
   },
   "selectChurch": {
     "emptySubtitle": "Votre compte n'a accès à aucune église.",
@@ -228,7 +256,13 @@
     "noGroups": "Aucun groupe disponible pour cet horaire",
     "none": "Aucun",
     "subtitle": "Choisissez un groupe pour {{serviceName}}",
-    "title": "Sélectionner un groupe"
+    "title": "Sélectionner un groupe",
+    "checkInAnyway": "Enregistrer quand même",
+    "closed": "Fermé",
+    "confirmClosed": "{{name}} est fermé à l'enregistrement. Enregistrer quand même ?",
+    "confirmOutsideRange": "{{name}} est hors de la tranche d'âge de {{group}}. Enregistrer quand même ?",
+    "eligible": "Admissible",
+    "outsideRange": "Hors de la tranche d'âge"
   },
   "services": {
     "checkinNotOpen": "L'enregistrement pour ce service n'est pas ouvert pour le moment.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Aucun service configuré pour le moment",
     "loadError": "Impossible de charger les services.",
     "subtitle": "Choisissez le service pour l'enregistrement",
-    "title": "Sélectionner un service"
+    "title": "Sélectionner un service",
+    "checkinOpensAt": "L'enregistrement pour ce culte ouvre {{time}}."
   },
   "setPin": {
     "confirmPin": "Confirmez votre PIN",
@@ -280,5 +315,46 @@
     "done": "Terminé",
     "find": "Trouver",
     "select": "Choisir"
+  },
+  "arrivals": {
+    "resume": "Reprendre la liste d'attente ({{count}})",
+    "expires": "Expire à {{time}}",
+    "signOut": "La déconnexion efface vos listes d'attente sur ce poste pour tous les cultes. Terminez d'abord les enregistrements en attente.",
+    "enlarge": "Afficher un QR code plus grand",
+    "notice": "Cette borne se connecte au serveur de votre église pour la recherche de membres, l'enregistrement et la récupération des enfants. Les réglages de l'appareil sont stockés localement. La liste d'attente facultative, gérée par le personnel, conserve sur cet appareil les derniers chiffres chiffrés des numéros de téléphone pendant deux heures d'utilisation au maximum. Avant de vous connecter, demandez à l'administrateur de votre église sa politique de confidentialité complète.",
+    "unconfirmed": "Enregistrement non confirmé",
+    "confirming": "Confirmation de l'enregistrement…",
+    "verify": "Gardez les enfants avec vous. Demandez au personnel de vérifier la présence avant de réessayer.",
+    "back": "Retour à la recherche",
+    "offline": "Hors ligne",
+    "online": "Connecté",
+    "failed": "Échec de la recherche",
+    "title": "Liste des arrivées",
+    "heading": "En attente d'enregistrement",
+    "instructions": "Laissez les enfants avec leurs responsables. Cette liste ne conserve localement que les quatre derniers chiffres pendant deux heures. Elle n'enregistre personne.",
+    "placeholder": "Quatre derniers chiffres du téléphone",
+    "add": "Ajouter à la liste d'attente",
+    "storage": "Impossible de mettre à jour la liste. Vérifiez le stockage de l'appareil ou utilisez une liste papier.",
+    "review": "Recherchez chaque famille une fois la connexion rétablie. Vérifiez le foyer et l'état de l'enregistrement avant de valider. Retirez l'entrée après confirmation.",
+    "lookup": "Rechercher",
+    "remove": "Retirer",
+    "close": "Fermer",
+    "waiting": "{{count}} en attente"
+  },
+  "labels": {
+    "ageMonths": "{{count}} mois"
+  },
+  "scan": {
+    "codeNotFound": "Aucun enregistrement actif ne correspond à ce code. Enregistrez-vous d'abord sur votre téléphone.",
+    "flipCamera": "Changer de caméra",
+    "grantPermission": "Autoriser la caméra",
+    "lookupError": "Impossible de rechercher ce code. Veuillez réessayer.",
+    "noPrinter": "Vous êtes enregistré ! Aucune imprimante n'est configurée sur ce poste.",
+    "nothingToPrint": "Vous êtes enregistré ! Aucune étiquette nécessaire.",
+    "permissionMessage": "L'accès à la caméra est nécessaire pour scanner les codes d'enregistrement.",
+    "printed": "Étiquettes envoyées à l'imprimante",
+    "printing": "Impression de vos étiquettes...",
+    "subtitle": "Présentez le QR code de votre téléphone devant la caméra",
+    "title": "Scanner le code"
   }
 }

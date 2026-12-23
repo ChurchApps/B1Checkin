@@ -21,7 +21,9 @@
     "lastName": "Apelyido",
     "lastNamePlaceholder": "Ilagay ang apelyido",
     "subtitle": "Ilagay ang impormasyon ng bisita upang maidagdag sa inyong sambahayan",
-    "title": "Magdagdag ng Bisita"
+    "title": "Magdagdag ng Bisita",
+    "email": "Email",
+    "emailPlaceholder": "Ilagay ang email (opsyonal)"
   },
   "admin": {
     "backToKiosk": "Bumalik sa Kiosk",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Nagdaragdag ng check-out ng boluntaryo at pag-edit ng profile",
     "setPin": "Itakda ang Admin PIN",
     "subtitle": "Pamahalaan ang mga setting ng kiosk device",
-    "title": "Mga Setting ng Admin"
+    "title": "Mga Setting ng Admin",
+    "startOnScanner": "Magsimula sa scanner",
+    "startOnScannerHint": "Binubuksan ang camera para mag-scan ng code, at bumabalik dito pagkatapos ng bawat check-in"
   },
   "checkinComplete": {
     "allSet": "Ayos na ang lahat!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Na-print na ang mga name tag",
     "milestoneWeeks": "Sunod-sunod na Linggo!",
     "printingLabels": "Pini-print ang inyong mga name tag…",
-    "returning": "Bumabalik sa simula…"
+    "returning": "Bumabalik sa simula…",
+    "gateChangeRooms": "Magpalit ng Silid",
+    "gateFull": "puno o sarado ang silid",
+    "gateNeedsVolunteer": "kailangan ng isa pang volunteer",
+    "gateTitle": "Hindi pa makapag-check in",
+    "warnConfirm": "Mag-check In Pa Rin",
+    "warnMessage": "Kulang ang volunteer ng {{rooms}} para sa dami ng bata. Mag-check in pa rin?",
+    "warnTitle": "Babala sa bilang ng volunteer"
   },
   "checkout": {
     "backToCode": "Ilagay na lang ang code",
@@ -80,12 +91,12 @@
     "back": "Bumalik",
     "cancel": "Kanselahin",
     "continue": "Magpatuloy",
-    "done": "Done",
+    "done": "Tapos na",
     "login": "Mag-login",
     "logout": "Mag-logout",
     "ok": "OK",
     "retry": "Subukan muli",
-    "save": "Save",
+    "save": "I-save",
     "search": "Maghanap"
   },
   "diagnostics": {
@@ -136,7 +147,13 @@
     "duplicateTitle": "Naka-Check In Na",
     "emptyTitle": "Walang nahanap na miyembro ng sambahayan",
     "subtitle": "Piliin kung sino ang mag-check in ngayong araw",
-    "title": "Sino ang magche-check in?"
+    "title": "Sino ang magche-check in?",
+    "announcementTitle": "Anunsyo",
+    "type": {
+      "guest": "Bisita",
+      "member": "Miyembro",
+      "volunteer": "Volunteer"
+    }
   },
   "idle": {
     "tapToCheckin": "I-tap para mag-check in"
@@ -151,7 +168,10 @@
     "privacyPolicy": "patakaran sa privacy",
     "title": "Sistema ng Check-in",
     "validEmail": "Pakiusap na maglagay ng wastong email",
-    "welcomeBack": "Maligayang Pagbabalik"
+    "welcomeBack": "Maligayang Pagbabalik",
+    "mfaCode": "Code o backup code",
+    "mfaInstructions": "Ilagay ang 6 na digit na code mula sa iyong authenticator app, o isa sa iyong mga backup code.",
+    "mfaInvalid": "Hindi gumana ang code na iyon. Pakisubukan muli."
   },
   "lookup": {
     "backToKeypad": "Bumalik sa keypad",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Walang Nahanap na Tugma",
     "qrGuest": "Mag-scan upang magparehistro bilang bisita",
     "registerGuest": "Magparehistro bilang bisita",
-    "registerHere": "Register here",
+    "registerHere": "Magparehistro dito",
     "resultsFound_one": "{{count}} resulta",
     "resultsFound_other": "{{count}} na resulta",
     "searchByName": "Maghanap gamit ang pangalan",
@@ -172,12 +192,15 @@
     "searching": "Naghahanap...",
     "usePhone": "Gamitin ang numero ng telepono",
     "welcomeSubtitle": "Maghanap gamit ang numero ng telepono o pangalan upang mahanap ang inyong pamilya",
-    "welcomeTitle": "Maligayang pagdating! I-check in na natin kayo."
+    "welcomeTitle": "Maligayang pagdating! I-check in na natin kayo.",
+    "scanCode": "I-scan ang code"
   },
   "members": {
     "error": "Kamalian",
     "selectGroup": "Pumili ng Grupo",
-    "unknown": "Hindi Alam"
+    "unknown": "Hindi Alam",
+    "closedOpens": "Sarado · magbubukas {{time}}",
+    "checkedInClosed": "{{group}} · Naka-check in"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} pagkakataon na lang",
@@ -213,7 +236,12 @@
     "scanning": "Nagha-scan ng mga printer...",
     "subtitle": "Pumili ng printer para sa pag-print ng mga name tag at label",
     "testPrint": "Test Print",
-    "title": "Pumili ng Printer"
+    "title": "Pumili ng Printer",
+    "enterIp": "Ilagay ang IP address",
+    "enterIpHint": "I-type ang address ng printer kung hindi ito mahanap ng scan",
+    "ipAddress": "IP address",
+    "model": "Modelo ng printer",
+    "usePrinter": "Gamitin ang Printer na Ito"
   },
   "selectChurch": {
     "emptySubtitle": "Walang access ang inyong account sa anumang simbahan.",
@@ -228,7 +256,13 @@
     "noGroups": "Walang available na grupo para sa oras na ito",
     "none": "Wala",
     "subtitle": "Pumili ng grupo para sa {{serviceName}}",
-    "title": "Pumili ng Grupo"
+    "title": "Pumili ng Grupo",
+    "checkInAnyway": "Mag-check In Pa Rin",
+    "closed": "Sarado",
+    "confirmClosed": "Sarado ang {{name}} para sa check-in — mag-check in pa rin?",
+    "confirmOutsideRange": "Wala si {{name}} sa saklaw ng edad ng {{group}} — mag-check in pa rin?",
+    "eligible": "Kwalipikado",
+    "outsideRange": "Wala sa saklaw ng edad"
   },
   "services": {
     "checkinNotOpen": "Hindi pa bukas ang check-in para sa serbisyong ito ngayon.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Wala pang naka-set up na serbisyo",
     "loadError": "Hindi ma-load ang mga serbisyo.",
     "subtitle": "Piliin kung aling serbisyo ang para sa check-in",
-    "title": "Pumili ng Serbisyo"
+    "title": "Pumili ng Serbisyo",
+    "checkinOpensAt": "Magbubukas ang check-in para sa serbisyong ito {{time}}."
   },
   "setPin": {
     "confirmPin": "Kumpirmahin ang iyong PIN",
@@ -280,5 +315,46 @@
     "done": "Tapos",
     "find": "Hanapin",
     "select": "Pumili"
+  },
+  "arrivals": {
+    "resume": "Ipagpatuloy ang listahan ng naghihintay ({{count}})",
+    "expires": "Mag-e-expire nang {{time}}",
+    "signOut": "Kapag nag-sign out, mabubura ang mga listahan ng naghihintay sa istasyong ito para sa lahat ng serbisyo. Tapusin muna ang mga nakabinbing check-in.",
+    "enlarge": "Ipakita ang mas malaking QR code",
+    "notice": "Kumokonekta ang kiosk na ito sa server ng iyong simbahan para sa paghahanap ng miyembro, check-in at pagsundo. Naka-save sa device ang mga setting nito. Ang opsyonal na listahan ng naghihintay na pinangangasiwaan ng staff ay nag-iimbak ng naka-encrypt na huling mga numero ng telepono sa device na ito nang hanggang dalawang oras ng paggamit. Bago mag-sign in, hingin sa administrator ng iyong simbahan ang kumpletong patakaran sa privacy.",
+    "unconfirmed": "Hindi pa kumpirmado ang check-in",
+    "confirming": "Kinukumpirma ang check-in…",
+    "verify": "Panatilihing kasama mo ang mga bata. Hilingin sa staff na tiyakin ang attendance bago subukan muli.",
+    "back": "Bumalik sa paghahanap",
+    "offline": "Walang koneksyon",
+    "online": "Nakakonekta",
+    "failed": "Nabigo ang paghahanap",
+    "title": "Listahan ng mga dumating",
+    "heading": "Naghihintay ng check-in",
+    "instructions": "Panatilihin ang mga bata sa kanilang tagapag-alaga. Huling apat na numero lang ang iniimbak ng listahang ito sa device nang dalawang oras. Hindi ito nagche-check in ng sinuman.",
+    "placeholder": "Huling apat na numero ng telepono",
+    "add": "Idagdag sa listahan ng naghihintay",
+    "storage": "Hindi ma-update ang listahan. Suriin ang storage ng device o gumamit ng listahan sa papel.",
+    "review": "Hanapin ang bawat pamilya kapag may koneksyon na. Tiyakin ang sambahayan at katayuan ng check-in bago isumite. Alisin ang entry pagkatapos makumpirma.",
+    "lookup": "Hanapin",
+    "remove": "Alisin",
+    "close": "Isara",
+    "waiting": "{{count}} ang naghihintay"
+  },
+  "labels": {
+    "ageMonths": "{{count}} buwan"
+  },
+  "scan": {
+    "codeNotFound": "Walang aktibong check-in na tumutugma sa code na iyon. Mag-check in muna sa iyong telepono.",
+    "flipCamera": "Ilipat ang camera",
+    "grantPermission": "Payagan ang Camera",
+    "lookupError": "Hindi mahanap ang code na iyon. Pakisubukan muli.",
+    "noPrinter": "Naka-check in ka na! Walang printer na naka-set up sa istasyong ito.",
+    "nothingToPrint": "Naka-check in ka na! Hindi kailangan ng label.",
+    "permissionMessage": "Kailangan ng access sa camera para ma-scan ang mga check-in code.",
+    "printed": "Naipadala na ang mga label sa printer",
+    "printing": "Pini-print ang iyong mga label...",
+    "subtitle": "Itapat sa camera ang QR code sa iyong telepono",
+    "title": "I-scan ang Code"
   }
 }

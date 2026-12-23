@@ -21,7 +21,9 @@
     "lastName": "Sobrenome",
     "lastNamePlaceholder": "Digite o sobrenome",
     "subtitle": "Insira as informações do visitante para adicioná-lo à sua família",
-    "title": "Adicionar Visitante"
+    "title": "Adicionar Visitante",
+    "email": "E-mail",
+    "emailPlaceholder": "Digite o e-mail (opcional)"
   },
   "admin": {
     "backToKiosk": "Voltar ao Quiosque",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Adiciona check-out por voluntário e edição de perfil",
     "setPin": "Definir PIN de Admin",
     "subtitle": "Gerencie as configurações do dispositivo quiosque",
-    "title": "Configurações de Admin"
+    "title": "Configurações de Admin",
+    "startOnScanner": "Iniciar no leitor",
+    "startOnScannerHint": "Abre a câmera para ler um código e volta a ela após cada check-in"
   },
   "checkinComplete": {
     "allSet": "Tudo pronto!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Crachás impressos",
     "milestoneWeeks": "Semanas seguidas!",
     "printingLabels": "Imprimindo seus crachás…",
-    "returning": "Voltando ao início…"
+    "returning": "Voltando ao início…",
+    "gateChangeRooms": "Trocar salas",
+    "gateFull": "a sala está cheia ou fechada",
+    "gateNeedsVolunteer": "precisa de mais um voluntário",
+    "gateTitle": "Ainda não é possível fazer o check-in",
+    "warnConfirm": "Fazer check-in mesmo assim",
+    "warnMessage": "{{rooms}} está abaixo da proporção de voluntários. Fazer check-in mesmo assim?",
+    "warnTitle": "Aviso de proporção de voluntários"
   },
   "checkout": {
     "backToCode": "Digitar o código",
@@ -80,12 +91,12 @@
     "back": "Voltar",
     "cancel": "Cancelar",
     "continue": "Continuar",
-    "done": "Done",
+    "done": "Concluído",
     "login": "Entrar",
     "logout": "Sair",
     "ok": "OK",
     "retry": "Tentar novamente",
-    "save": "Save",
+    "save": "Salvar",
     "search": "Buscar"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Data de nascimento",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "AAAA-MM-DD",
     "email": "E-mail",
     "loadFailed": "Não foi possível carregar esta pessoa. Por favor, tente novamente.",
     "mobilePhone": "Telefone celular",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Check-in Já Realizado",
     "emptyTitle": "Nenhum membro da família encontrado",
     "subtitle": "Escolha quem está fazendo check-in hoje",
-    "title": "Quem vai fazer check-in?"
+    "title": "Quem vai fazer check-in?",
+    "announcementTitle": "Aviso",
+    "type": {
+      "guest": "Visitante",
+      "member": "Membro",
+      "volunteer": "Voluntário"
+    }
   },
   "idle": {
     "tapToCheckin": "Toque para fazer check-in"
@@ -151,7 +168,10 @@
     "privacyPolicy": "política de privacidade",
     "title": "Sistema de Check-in",
     "validEmail": "Por favor, insira um e-mail válido",
-    "welcomeBack": "Bem-vindo de Volta"
+    "welcomeBack": "Bem-vindo de Volta",
+    "mfaCode": "Código ou código de backup",
+    "mfaInstructions": "Digite o código de 6 dígitos do seu aplicativo autenticador ou um dos seus códigos de backup.",
+    "mfaInvalid": "Esse código não funcionou. Tente novamente."
   },
   "lookup": {
     "backToKeypad": "Voltar ao teclado",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Nenhum Resultado Encontrado",
     "qrGuest": "Escaneie para se registrar como visitante",
     "registerGuest": "Registrar como visitante",
-    "registerHere": "Register here",
+    "registerHere": "Cadastre-se aqui",
     "resultsFound_one": "{{count}} resultado",
     "resultsFound_other": "{{count}} resultados",
     "searchByName": "Buscar por nome",
@@ -172,12 +192,15 @@
     "searching": "Buscando...",
     "usePhone": "Usar número de telefone",
     "welcomeSubtitle": "Busque por número de telefone ou nome para encontrar sua família",
-    "welcomeTitle": "Bem-vindos! Vamos fazer seu check-in."
+    "welcomeTitle": "Bem-vindos! Vamos fazer seu check-in.",
+    "scanCode": "Ler código"
   },
   "members": {
     "error": "Erro",
     "selectGroup": "Selecionar Grupo",
-    "unknown": "Desconhecido"
+    "unknown": "Desconhecido",
+    "closedOpens": "Fechado · abre {{time}}",
+    "checkedInClosed": "{{group}} · Check-in feito"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} tentativas restantes",
@@ -213,7 +236,12 @@
     "scanning": "Procurando impressoras...",
     "subtitle": "Escolha uma impressora para imprimir etiquetas e crachás",
     "testPrint": "Impressão de Teste",
-    "title": "Selecione uma Impressora"
+    "title": "Selecione uma Impressora",
+    "enterIp": "Digitar endereço IP",
+    "enterIpHint": "Digite o endereço da impressora se a busca não a encontrar",
+    "ipAddress": "Endereço IP",
+    "model": "Modelo da impressora",
+    "usePrinter": "Usar esta impressora"
   },
   "selectChurch": {
     "emptySubtitle": "Sua conta não tem acesso a nenhuma igreja.",
@@ -228,7 +256,13 @@
     "noGroups": "Nenhum grupo disponível para este horário",
     "none": "Nenhum",
     "subtitle": "Escolha um grupo para {{serviceName}}",
-    "title": "Selecione um Grupo"
+    "title": "Selecione um Grupo",
+    "checkInAnyway": "Fazer check-in mesmo assim",
+    "closed": "Fechado",
+    "confirmClosed": "{{name}} está fechado para check-in. Fazer check-in mesmo assim?",
+    "confirmOutsideRange": "{{name}} está fora da faixa etária de {{group}}. Fazer check-in mesmo assim?",
+    "eligible": "Elegível",
+    "outsideRange": "Fora da faixa etária"
   },
   "services": {
     "checkinNotOpen": "O check-in deste culto não está aberto agora.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Nenhum culto configurado ainda",
     "loadError": "Não foi possível carregar os cultos.",
     "subtitle": "Escolha para qual culto deseja fazer check-in",
-    "title": "Selecione um Culto"
+    "title": "Selecione um Culto",
+    "checkinOpensAt": "O check-in para este culto abre {{time}}."
   },
   "setPin": {
     "confirmPin": "Confirme seu PIN",
@@ -280,5 +315,46 @@
     "done": "Concluído",
     "find": "Buscar",
     "select": "Selecionar"
+  },
+  "arrivals": {
+    "resume": "Retomar lista de espera ({{count}})",
+    "expires": "Expira às {{time}}",
+    "signOut": "Sair apaga suas listas de espera nesta estação para todos os cultos. Conclua primeiro os check-ins pendentes.",
+    "enlarge": "Mostrar QR code maior",
+    "notice": "Este quiosque se conecta ao servidor da sua igreja para busca de membros, check-in e retirada. As configurações do dispositivo são salvas localmente. A lista de espera opcional, operada pela equipe, armazena neste dispositivo os últimos dígitos criptografados do telefone por até duas horas de uso. Antes de entrar, peça ao administrador da sua igreja a política de privacidade completa.",
+    "unconfirmed": "Check-in não confirmado",
+    "confirming": "Confirmando check-in…",
+    "verify": "Mantenha as crianças com você. Peça à equipe para verificar a presença antes de tentar novamente.",
+    "back": "Voltar à busca",
+    "offline": "Sem conexão",
+    "online": "Conectado",
+    "failed": "A busca falhou",
+    "title": "Lista de chegadas",
+    "heading": "Aguardando check-in",
+    "instructions": "Mantenha as crianças com seus responsáveis. Esta lista salva localmente apenas os quatro últimos dígitos por duas horas. Ela não faz o check-in de ninguém.",
+    "placeholder": "Quatro últimos dígitos do telefone",
+    "add": "Adicionar à lista de espera",
+    "storage": "Não foi possível atualizar a lista. Verifique o armazenamento do dispositivo ou use uma lista em papel.",
+    "review": "Busque cada família quando houver conexão. Verifique o grupo familiar e a situação do check-in antes de enviar. Remova a entrada após a confirmação.",
+    "lookup": "Buscar",
+    "remove": "Remover",
+    "close": "Fechar",
+    "waiting": "{{count}} aguardando"
+  },
+  "labels": {
+    "ageMonths": "{{count}} m"
+  },
+  "scan": {
+    "codeNotFound": "Nenhum check-in ativo corresponde a esse código. Faça primeiro o check-in no seu celular.",
+    "flipCamera": "Trocar câmera",
+    "grantPermission": "Permitir câmera",
+    "lookupError": "Não foi possível buscar esse código. Tente novamente.",
+    "noPrinter": "Check-in feito! Não há impressora configurada nesta estação.",
+    "nothingToPrint": "Check-in feito! Não são necessárias etiquetas.",
+    "permissionMessage": "É necessário acesso à câmera para ler os códigos de check-in.",
+    "printed": "Etiquetas enviadas para a impressora",
+    "printing": "Imprimindo suas etiquetas...",
+    "subtitle": "Aproxime da câmera o QR code do seu celular",
+    "title": "Ler código"
   }
 }

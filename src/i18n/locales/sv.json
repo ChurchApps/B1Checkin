@@ -21,7 +21,9 @@
     "lastName": "Efternamn",
     "lastNamePlaceholder": "Ange efternamn",
     "subtitle": "Ange gästinformation för att lägga till dem i ditt hushåll",
-    "title": "Lägg till gäst"
+    "title": "Lägg till gäst",
+    "email": "E-post",
+    "emailPlaceholder": "Ange e-post (valfritt)"
   },
   "admin": {
     "backToKiosk": "Tillbaka till kiosken",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Lägger till utcheckning av volontär och profilredigering",
     "setPin": "Ställ in admin-PIN",
     "subtitle": "Hantera inställningar för kioskenheten",
-    "title": "Admininställningar"
+    "title": "Admininställningar",
+    "startOnScanner": "Starta med skannern",
+    "startOnScannerHint": "Öppnar kameran för att skanna en kod och återgår till den efter varje incheckning"
   },
   "checkinComplete": {
     "allSet": "Allt är klart!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Namnbrickorna har skrivits ut",
     "milestoneWeeks": "Veckor i rad!",
     "printingLabels": "Skriver ut era namnbrickor…",
-    "returning": "Återgår till start…"
+    "returning": "Återgår till start…",
+    "gateChangeRooms": "Byt rum",
+    "gateFull": "rummet är fullt eller stängt",
+    "gateNeedsVolunteer": "behöver en volontär till",
+    "gateTitle": "Det går inte att checka in än",
+    "warnConfirm": "Checka in ändå",
+    "warnMessage": "{{rooms}} har för få volontärer per barn. Checka in ändå?",
+    "warnTitle": "Varning om bemanning"
   },
   "checkout": {
     "backToCode": "Ange kod i stället",
@@ -80,12 +91,12 @@
     "back": "Tillbaka",
     "cancel": "Avbryt",
     "continue": "Fortsätt",
-    "done": "Done",
+    "done": "Klar",
     "login": "Logga in",
     "logout": "Logga ut",
     "ok": "OK",
     "retry": "Försök igen",
-    "save": "Save",
+    "save": "Spara",
     "search": "Sök"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Födelsedatum",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "ÅÅÅÅ-MM-DD",
     "email": "E-post",
     "loadFailed": "Det gick inte att läsa in den här personen. Försök igen.",
     "mobilePhone": "Mobiltelefon",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Redan incheckad",
     "emptyTitle": "Inga hushållsmedlemmar hittades",
     "subtitle": "Välj vilka som checkar in idag",
-    "title": "Vilka checkar in?"
+    "title": "Vilka checkar in?",
+    "announcementTitle": "Meddelande",
+    "type": {
+      "guest": "Gäst",
+      "member": "Medlem",
+      "volunteer": "Volontär"
+    }
   },
   "idle": {
     "tapToCheckin": "Tryck för att checka in"
@@ -151,7 +168,10 @@
     "privacyPolicy": "integritetspolicyn",
     "title": "Incheckningssystem",
     "validEmail": "Ange en giltig e-postadress",
-    "welcomeBack": "Välkommen tillbaka"
+    "welcomeBack": "Välkommen tillbaka",
+    "mfaCode": "Kod eller reservkod",
+    "mfaInstructions": "Ange den sexsiffriga koden från din autentiseringsapp eller en av dina reservkoder.",
+    "mfaInvalid": "Koden fungerade inte. Försök igen."
   },
   "lookup": {
     "backToKeypad": "Tillbaka till knappsatsen",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Inga träffar hittades",
     "qrGuest": "Skanna för att registrera dig som gäst",
     "registerGuest": "Registrera som gäst",
-    "registerHere": "Register here",
+    "registerHere": "Registrera dig här",
     "resultsFound_one": "{{count}} träff",
     "resultsFound_other": "{{count}} träffar",
     "searchByName": "Sök med namn",
@@ -172,12 +192,15 @@
     "searching": "Söker...",
     "usePhone": "Använd telefonnummer",
     "welcomeSubtitle": "Sök med telefonnummer eller namn för att hitta din familj",
-    "welcomeTitle": "Välkommen! Nu checkar vi in er."
+    "welcomeTitle": "Välkommen! Nu checkar vi in er.",
+    "scanCode": "Skanna kod"
   },
   "members": {
     "error": "Fel",
     "selectGroup": "Välj grupp",
-    "unknown": "Okänd"
+    "unknown": "Okänd",
+    "closedOpens": "Stängd · öppnar {{time}}",
+    "checkedInClosed": "{{group}} · Incheckad"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} försök kvar",
@@ -213,7 +236,12 @@
     "scanning": "Söker efter skrivare...",
     "subtitle": "Välj en skrivare för att skriva ut namnbrickor och etiketter",
     "testPrint": "Testutskrift",
-    "title": "Välj en skrivare"
+    "title": "Välj en skrivare",
+    "enterIp": "Ange IP-adress",
+    "enterIpHint": "Skriv skrivarens adress om sökningen inte hittar den",
+    "ipAddress": "IP-adress",
+    "model": "Skrivarmodell",
+    "usePrinter": "Använd den här skrivaren"
   },
   "selectChurch": {
     "emptySubtitle": "Ditt konto har inte åtkomst till någon församling.",
@@ -228,7 +256,13 @@
     "noGroups": "Inga grupper tillgängliga för den här tiden",
     "none": "Ingen",
     "subtitle": "Välj en grupp för {{serviceName}}",
-    "title": "Välj en grupp"
+    "title": "Välj en grupp",
+    "checkInAnyway": "Checka in ändå",
+    "closed": "Stängd",
+    "confirmClosed": "{{name}} är stängd för incheckning – checka in ändå?",
+    "confirmOutsideRange": "{{name}} är utanför åldersgruppen för {{group}} – checka in ändå?",
+    "eligible": "Behörig",
+    "outsideRange": "Utanför åldersgruppen"
   },
   "services": {
     "checkinNotOpen": "Incheckningen för den här gudstjänsten är inte öppen just nu.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Inga gudstjänster har skapats ännu",
     "loadError": "Det gick inte att ladda gudstjänsterna.",
     "subtitle": "Välj vilken gudstjänst du vill checka in för",
-    "title": "Välj en gudstjänst"
+    "title": "Välj en gudstjänst",
+    "checkinOpensAt": "Incheckningen för den här gudstjänsten öppnar {{time}}."
   },
   "setPin": {
     "confirmPin": "Bekräfta din PIN-kod",
@@ -280,5 +315,46 @@
     "done": "Klart",
     "find": "Hitta",
     "select": "Välj"
+  },
+  "arrivals": {
+    "resume": "Fortsätt väntelistan ({{count}})",
+    "expires": "Går ut kl. {{time}}",
+    "signOut": "När du loggar ut rensas väntelistorna på den här stationen för alla gudstjänster. Slutför väntande incheckningar först.",
+    "enlarge": "Visa större QR-kod",
+    "notice": "Den här kiosken ansluter till församlingens server för medlemssökning, incheckning och hämtning. Enhetsinställningar sparas lokalt. Den valfria, bemannade väntelistan sparar krypterade slutsiffror från telefonnummer på enheten i upp till två timmars användning. Be församlingens administratör om den fullständiga integritetspolicyn innan du loggar in.",
+    "unconfirmed": "Incheckningen är inte bekräftad",
+    "confirming": "Bekräftar incheckning…",
+    "verify": "Ha barnen hos dig. Be personalen kontrollera närvaron innan du försöker igen.",
+    "back": "Tillbaka till sökningen",
+    "offline": "Offline",
+    "online": "Ansluten",
+    "failed": "Sökningen misslyckades",
+    "title": "Ankomstlista",
+    "heading": "Väntar på incheckning",
+    "instructions": "Låt barnen vara kvar hos sina vårdnadshavare. Listan sparar bara de fyra sista siffrorna lokalt i två timmar. Den checkar inte in någon.",
+    "placeholder": "Telefonnumrets fyra sista siffror",
+    "add": "Lägg till på väntelistan",
+    "storage": "Det gick inte att uppdatera listan. Kontrollera enhetens lagring eller använd en papperslista.",
+    "review": "Sök upp varje familj när du är ansluten. Kontrollera hushållet och incheckningsstatusen innan du skickar. Ta bort posten efter bekräftelsen.",
+    "lookup": "Sök upp",
+    "remove": "Ta bort",
+    "close": "Stäng",
+    "waiting": "{{count}} väntar"
+  },
+  "labels": {
+    "ageMonths": "{{count}} mån"
+  },
+  "scan": {
+    "codeNotFound": "Ingen aktiv incheckning matchar koden. Checka in på telefonen först.",
+    "flipCamera": "Byt kamera",
+    "grantPermission": "Tillåt kamera",
+    "lookupError": "Det gick inte att slå upp koden. Försök igen.",
+    "noPrinter": "Du är incheckad! Ingen skrivare är konfigurerad på den här stationen.",
+    "nothingToPrint": "Du är incheckad! Inga etiketter behövs.",
+    "permissionMessage": "Kameraåtkomst krävs för att skanna incheckningskoder.",
+    "printed": "Etiketter skickade till skrivaren",
+    "printing": "Skriver ut dina etiketter...",
+    "subtitle": "Håll upp telefonens QR-kod mot kameran",
+    "title": "Skanna kod"
   }
 }
