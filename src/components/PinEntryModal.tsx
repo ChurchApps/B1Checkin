@@ -235,7 +235,7 @@ const PinEntryModal = (props: PinEntryModalProps) => {
     <Sheet visible={visible} onClose={onCancel} dismissible={dismissible} maxWidth={400}>
       <Animated.View style={{ transform: [{ translateX: shakeAnim }], alignItems: "center" }}>
         {dismissible && (
-          <Pressable accessibilityLabel="close" onPress={onCancel} style={{ position: "absolute", top: -theme.spacing.sm, right: -theme.spacing.sm, width: 48, height: 48, alignItems: "center", justifyContent: "center", zIndex: 1 }}>
+          <Pressable accessibilityLabel={t("a11y.close")} onPress={onCancel} style={{ position: "absolute", top: -theme.spacing.sm, right: -theme.spacing.sm, width: 48, height: 48, alignItems: "center", justifyContent: "center", zIndex: 1 }}>
             <MaterialIcons name="close" size={26} color={theme.colors.textMuted} />
           </Pressable>
         )}

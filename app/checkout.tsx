@@ -110,7 +110,7 @@ const Checkout = (props: Props) => {
             {row === KEY_ROWS[KEY_ROWS.length - 1] && (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="backspace"
+                accessibilityLabel={t("a11y.backspace")}
                 onPress={() => handleCode(code.slice(0, -1))}
                 style={{ flex: 1, height: keyHeight, alignItems: "center", justifyContent: "center" }}>
                 <MaterialIcons name="backspace" size={26} color={theme.colors.textSecondary} />
@@ -241,12 +241,12 @@ const Checkout = (props: Props) => {
 
       <Sheet visible={!!pending && !blocked} onClose={cancelReview}>
         <View style={{ gap: theme.spacing.md }}>
-          <Text style={{ ...theme.type.h2, color: theme.colors.textPrimary }}>Confirm pickup</Text>
+          <Text style={{ ...theme.type.h2, color: theme.colors.textPrimary }}>{t("checkout.confirmTitle")}</Text>
           <Text style={{ ...theme.type.bodyLg, color: theme.colors.textPrimary }}>{names}</Text>
           <Text style={{ ...theme.type.bodyLg, color: pending?.override ? theme.colors.danger : theme.colors.textSecondary }}>
-            {pending?.override ? "Override • " : ""}Picking up — {pending?.name}
+            {pending?.override ? t("checkout.override") + " • " : ""}{t("checkout.pickingUp", { name: pending?.name })}
           </Text>
-          <Button label="Confirm checkout" variant={pending?.override ? "danger" : "primary"} onPress={() => pending && checkout((pending.override ? "OVERRIDE: " : "") + pending.name, pending.personId)} />
+          <Button label={t("checkout.confirmCheckout")} variant={pending?.override ? "danger" : "primary"} onPress={() => pending && checkout((pending.override ? "OVERRIDE: " : "") + pending.name, pending.personId)} />
           <Button label={t("common.cancel")} variant="ghost" onPress={cancelReview} />
         </View>
       </Sheet>

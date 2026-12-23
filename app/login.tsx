@@ -146,7 +146,7 @@ function Login(_props: Props) {
                 returnKeyType="done"
                 onSubmitEditing={login}
                 trailing={
-                  <Pressable accessibilityLabel="toggle password visibility" onPress={() => setShowPassword(!showPassword)} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center", marginRight: -theme.spacing.md }}>
+                  <Pressable accessibilityLabel={t("a11y.togglePassword")} onPress={() => setShowPassword(!showPassword)} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center", marginRight: -theme.spacing.md }}>
                     <MaterialIcons name={showPassword ? "visibility-off" : "visibility"} size={22} color={theme.colors.textMuted} />
                   </Pressable>
                 }
