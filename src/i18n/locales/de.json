@@ -36,7 +36,6 @@
     "checkingOut": "Wird ausgecheckt",
     "checkoutFailed": "Auschecken nicht möglich. Bitte versuchen Sie es erneut.",
     "codeNotFound": "Kein aktiver Check-in passt zu diesem Code. Bitte versuchen Sie es erneut.",
-    "doNotRelease": "Nicht herausgeben an",
     "confirm": "Auschecken",
     "lookupError": "Code konnte nicht gefunden werden. Bitte versuchen Sie es erneut.",
     "other": "Andere Person",

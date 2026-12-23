@@ -36,7 +36,6 @@
     "checkingOut": "Sjekker ut",
     "checkoutFailed": "Kunne ikke sjekke ut. Vennligst prøv igjen.",
     "codeNotFound": "Ingen aktive innsjekkinger samsvarer med koden. Vennligst prøv igjen.",
-    "doNotRelease": "Skal ikke utleveres til",
     "confirm": "Sjekk ut",
     "lookupError": "Kunne ikke slå opp koden. Vennligst prøv igjen.",
     "other": "Annen person",

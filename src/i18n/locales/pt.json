@@ -36,7 +36,6 @@
     "checkingOut": "Fazendo check-out",
     "checkoutFailed": "Não foi possível fazer check-out. Por favor, tente novamente.",
     "codeNotFound": "Nenhum check-in ativo corresponde a esse código. Por favor, tente novamente.",
-    "doNotRelease": "Não entregar a",
     "confirm": "Fazer Check-out",
     "lookupError": "Não foi possível localizar esse código. Por favor, tente novamente.",
     "other": "Outra pessoa",

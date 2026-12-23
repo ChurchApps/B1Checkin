@@ -36,7 +36,6 @@
     "checkingOut": "Enregistrement du départ",
     "checkoutFailed": "Impossible d'enregistrer le départ. Veuillez réessayer.",
     "codeNotFound": "Aucun enregistrement actif ne correspond à ce code. Veuillez réessayer.",
-    "doNotRelease": "Ne pas remettre à",
     "confirm": "Enregistrer le départ",
     "lookupError": "Impossible de rechercher ce code. Veuillez réessayer.",
     "other": "Autre personne",

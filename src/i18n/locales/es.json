@@ -36,7 +36,6 @@
     "checkingOut": "Registrando salida",
     "checkoutFailed": "No se pudo registrar la salida. Por favor intente de nuevo.",
     "codeNotFound": "Ningún registro activo coincide con ese código. Por favor intente de nuevo.",
-    "doNotRelease": "No entregar a",
     "confirm": "Registrar salida",
     "lookupError": "No se pudo buscar ese código. Por favor intente de nuevo.",
     "other": "Otra persona",

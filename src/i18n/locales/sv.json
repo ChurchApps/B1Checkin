@@ -36,7 +36,6 @@
     "checkingOut": "Checkar ut",
     "checkoutFailed": "Det gick inte att checka ut. Försök igen.",
     "codeNotFound": "Ingen aktiv incheckning matchar koden. Försök igen.",
-    "doNotRelease": "Lämna inte ut till",
     "confirm": "Checka ut",
     "lookupError": "Det gick inte att slå upp koden. Försök igen.",
     "other": "Annan person",

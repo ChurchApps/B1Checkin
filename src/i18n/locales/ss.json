@@ -51,7 +51,6 @@
     "checkingOut": "Kuphuma",
     "checkoutFailed": "Kwehlulekile kuphuma. Sicela uzame futsi.",
     "codeNotFound": "Akukho kubhalisa lokusebentako lokuhambelana naleliskhodi. Sicela uzame futsi.",
-    "doNotRelease": "Ungamniketi umntfwana",
     "confirm": "Phuma",
     "lookupError": "Kwehlulekile kufuna leliskhodi. Sicela uzame futsi.",
     "noProvider": "Akukho sikhungo se-SMS lesihlelwe — sihlele ku-B1Admin ngaphansi kwetilungiselelo teTexting.",

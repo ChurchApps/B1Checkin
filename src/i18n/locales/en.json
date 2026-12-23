@@ -81,7 +81,6 @@
     "checkingOut": "Checking out",
     "checkoutFailed": "Couldn't check out. Please try again.",
     "codeNotFound": "No active check-ins match that code. Please try again.",
-    "doNotRelease": "Do not release to",
     "confirm": "Check Out",
     "lookupError": "Couldn't look up that code. Please try again.",
     "noProvider": "No SMS provider configured — set one up in B1Admin Texting settings.",

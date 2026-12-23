@@ -36,7 +36,6 @@
     "checkingOut": "체크아웃 중",
     "checkoutFailed": "체크아웃하지 못했습니다. 다시 시도해주세요.",
     "codeNotFound": "해당 코드와 일치하는 활성 체크인이 없습니다. 다시 시도해주세요.",
-    "doNotRelease": "인계 금지 대상",
     "confirm": "체크아웃",
     "lookupError": "해당 코드를 조회하지 못했습니다. 다시 시도해주세요.",
     "other": "기타",
