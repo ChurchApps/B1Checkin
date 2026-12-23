@@ -21,7 +21,9 @@
     "lastName": "Příjmení",
     "lastNamePlaceholder": "Zadejte příjmení",
     "subtitle": "Zadejte informace o hostovi pro přidání do vaší domácnosti",
-    "title": "Přidat hosta"
+    "title": "Přidat hosta",
+    "email": "E-mail",
+    "emailPlaceholder": "Zadejte e-mail (nepovinné)"
   },
   "admin": {
     "backToKiosk": "Zpět na kiosek",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Přidá odhlašování dobrovolníkem a úpravu profilu",
     "setPin": "Nastavit administrátorský PIN",
     "subtitle": "Spravujte nastavení kioskového zařízení",
-    "title": "Nastavení administrátora"
+    "title": "Nastavení administrátora",
+    "startOnScanner": "Začínat skenerem",
+    "startOnScannerHint": "Otevře kameru pro naskenování kódu a po každém přihlášení se k ní vrátí"
   },
   "checkinComplete": {
     "allSet": "Vše je hotovo!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Jmenovky vytištěny",
     "milestoneWeeks": "Týdnů v řadě!",
     "printingLabels": "Tiskneme vaše jmenovky…",
-    "returning": "Návrat na začátek…"
+    "returning": "Návrat na začátek…",
+    "gateChangeRooms": "Změnit místnosti",
+    "gateFull": "místnost je plná nebo zavřená",
+    "gateNeedsVolunteer": "je potřeba další dobrovolník",
+    "gateTitle": "Zatím se nelze přihlásit",
+    "warnConfirm": "Přesto přihlásit",
+    "warnMessage": "{{rooms}}: nedostatečný počet dobrovolníků na počet dětí. Přesto přihlásit?",
+    "warnTitle": "Upozornění na počet dobrovolníků"
   },
   "checkout": {
     "backToCode": "Zadat raději kód",
@@ -80,12 +91,12 @@
     "back": "Zpět",
     "cancel": "Zrušit",
     "continue": "Pokračovat",
-    "done": "Done",
+    "done": "Hotovo",
     "login": "Přihlásit se",
     "logout": "Odhlásit se",
     "ok": "OK",
     "retry": "Zkusit znovu",
-    "save": "Save",
+    "save": "Uložit",
     "search": "Hledat"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Datum narození",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "RRRR-MM-DD",
     "email": "E-mail",
     "loadFailed": "Tuto osobu se nepodařilo načíst. Zkuste to prosím znovu.",
     "mobilePhone": "Mobilní telefon",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Již přihlášen",
     "emptyTitle": "Nebyli nalezeni žádní členové domácnosti",
     "subtitle": "Vyberte, kdo se dnes přihlašuje",
-    "title": "Kdo se přihlašuje?"
+    "title": "Kdo se přihlašuje?",
+    "announcementTitle": "Oznámení",
+    "type": {
+      "guest": "Host",
+      "member": "Člen",
+      "volunteer": "Dobrovolník"
+    }
   },
   "idle": {
     "tapToCheckin": "Klepněte pro přihlášení"
@@ -151,7 +168,10 @@
     "privacyPolicy": "zásady ochrany osobních údajů",
     "title": "Systém přihlášení",
     "validEmail": "Zadejte platnou e-mailovou adresu",
-    "welcomeBack": "Vítejte zpět"
+    "welcomeBack": "Vítejte zpět",
+    "mfaCode": "Kód nebo záložní kód",
+    "mfaInstructions": "Zadejte šestimístný kód z ověřovací aplikace nebo jeden ze záložních kódů.",
+    "mfaInvalid": "Tento kód nefungoval. Zkuste to prosím znovu."
   },
   "lookup": {
     "backToKeypad": "Zpět na klávesnici",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Nebyly nalezeny žádné shody",
     "qrGuest": "Naskenujte pro registraci jako host",
     "registerGuest": "Registrovat se jako host",
-    "registerHere": "Register here",
+    "registerHere": "Zaregistrujte se zde",
     "resultsFound_one": "{{count}} výsledek",
     "resultsFound_other": "{{count}} výsledků",
     "searchByName": "Hledat podle jména",
@@ -172,12 +192,17 @@
     "searching": "Vyhledávání...",
     "usePhone": "Použít telefonní číslo",
     "welcomeSubtitle": "Najděte svou rodinu podle telefonního čísla nebo jména",
-    "welcomeTitle": "Vítejte! Pojďme vás přihlásit."
+    "welcomeTitle": "Vítejte! Pojďme vás přihlásit.",
+    "scanCode": "Naskenovat kód",
+    "resultsFound_few": "{{count}} výsledky",
+    "resultsFound_many": "{{count}} výsledku"
   },
   "members": {
     "error": "Chyba",
     "selectGroup": "Vyberte skupinu",
-    "unknown": "Neznámý"
+    "unknown": "Neznámý",
+    "closedOpens": "Zavřeno · otevírá se {{time}}",
+    "checkedInClosed": "{{group}} · Přihlášeno"
   },
   "pinEntry": {
     "attemptsRemaining": "Zbývá {{count}} pokusů",
@@ -213,7 +238,12 @@
     "scanning": "Vyhledávání tiskáren...",
     "subtitle": "Vyberte tiskárnu pro tisk jmenovek a štítků",
     "testPrint": "Zkušební tisk",
-    "title": "Vyberte tiskárnu"
+    "title": "Vyberte tiskárnu",
+    "enterIp": "Zadat IP adresu",
+    "enterIpHint": "Pokud vyhledávání tiskárnu nenajde, zadejte její adresu",
+    "ipAddress": "IP adresa",
+    "model": "Model tiskárny",
+    "usePrinter": "Použít tuto tiskárnu"
   },
   "selectChurch": {
     "emptySubtitle": "Váš účet nemá přístup k žádnému sboru.",
@@ -228,7 +258,15 @@
     "noGroups": "Pro tento čas nejsou k dispozici žádné skupiny",
     "none": "Žádná",
     "subtitle": "Vyberte skupinu pro {{serviceName}}",
-    "title": "Vyberte skupinu"
+    "title": "Vyberte skupinu",
+    "checkInAnyway": "Přesto přihlásit",
+    "closed": "Zavřeno",
+    "confirmClosed": "{{name}}: přihlašování je zavřené – přesto přihlásit?",
+    "confirmOutsideRange": "{{name}} nespadá do věkového rozmezí skupiny {{group}} – přesto přihlásit?",
+    "eligible": "Vhodné",
+    "outsideRange": "Mimo věkové rozmezí",
+    "groupCount_few": "{{count}} skupiny",
+    "groupCount_many": "{{count}} skupiny"
   },
   "services": {
     "checkinNotOpen": "Odbavení pro tuto bohoslužbu teď není otevřené.",
@@ -236,7 +274,8 @@
     "emptyTitle": "Zatím nejsou nastaveny žádné bohoslužby",
     "loadError": "Bohoslužby se nepodařilo načíst.",
     "subtitle": "Vyberte bohoslužbu, na kterou se chcete přihlásit",
-    "title": "Vyberte bohoslužbu"
+    "title": "Vyberte bohoslužbu",
+    "checkinOpensAt": "Přihlašování na tuto bohoslužbu se otevírá {{time}}."
   },
   "setPin": {
     "confirmPin": "Potvrďte svůj PIN",
@@ -280,5 +319,46 @@
     "done": "Hotovo",
     "find": "Najít",
     "select": "Vybrat"
+  },
+  "arrivals": {
+    "resume": "Pokračovat v čekací listině ({{count}})",
+    "expires": "Platnost vyprší v {{time}}",
+    "signOut": "Odhlášením z účtu se na této stanici vymažou čekací listiny pro všechny bohoslužby. Nejprve dokončete rozpracovaná přihlášení.",
+    "enlarge": "Zobrazit větší QR kód",
+    "notice": "Tento kiosek se připojuje k serveru vašeho sboru kvůli vyhledávání členů, přihlášení a vyzvednutí. Nastavení zařízení se ukládá místně. Volitelná čekací listina s obsluhou ukládá v tomto zařízení šifrované koncové číslice telefonu po dobu nejvýše dvou hodin používání. Před přihlášením požádejte správce svého sboru o úplné zásady ochrany osobních údajů.",
+    "unconfirmed": "Přihlášení není potvrzeno",
+    "confirming": "Potvrzování přihlášení…",
+    "verify": "Děti mějte u sebe. Než to zkusíte znovu, požádejte obsluhu o ověření docházky.",
+    "back": "Zpět na vyhledávání",
+    "offline": "Offline",
+    "online": "Připojeno",
+    "failed": "Vyhledávání se nezdařilo",
+    "title": "Seznam příchozích",
+    "heading": "Čekají na přihlášení",
+    "instructions": "Děti ať zůstanou se svým doprovodem. Tento seznam ukládá místně jen poslední čtyři číslice po dobu dvou hodin. Nikoho nepřihlašuje.",
+    "placeholder": "Poslední čtyři číslice telefonu",
+    "add": "Přidat na čekací listinu",
+    "storage": "Seznam se nepodařilo aktualizovat. Zkontrolujte úložiště zařízení nebo použijte papírový seznam.",
+    "review": "Po připojení vyhledejte každou rodinu. Před odesláním ověřte domácnost a stav přihlášení. Po potvrzení položku odeberte.",
+    "lookup": "Vyhledat",
+    "remove": "Odebrat",
+    "close": "Zavřít",
+    "waiting": "Čeká: {{count}}"
+  },
+  "labels": {
+    "ageMonths": "{{count}} měs."
+  },
+  "scan": {
+    "codeNotFound": "Tomuto kódu neodpovídá žádné aktivní přihlášení. Nejprve se přihlaste v telefonu.",
+    "flipCamera": "Přepnout kameru",
+    "grantPermission": "Povolit kameru",
+    "lookupError": "Kód se nepodařilo vyhledat. Zkuste to prosím znovu.",
+    "noPrinter": "Jste přihlášeni! Na této stanici není nastavena žádná tiskárna.",
+    "nothingToPrint": "Jste přihlášeni! Štítky nejsou potřeba.",
+    "permissionMessage": "Pro skenování přihlašovacích kódů je potřeba přístup ke kameře.",
+    "printed": "Štítky odeslány na tiskárnu",
+    "printing": "Tiskneme vaše štítky...",
+    "subtitle": "Přiložte QR kód z telefonu ke kameře",
+    "title": "Naskenovat kód"
   }
 }

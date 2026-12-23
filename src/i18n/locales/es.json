@@ -21,7 +21,9 @@
     "lastName": "Apellido",
     "lastNamePlaceholder": "Ingrese el apellido",
     "subtitle": "Ingrese la información del invitado para agregarlo a su familia",
-    "title": "Agregar Invitado"
+    "title": "Agregar Invitado",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Ingrese el correo electrónico (opcional)"
   },
   "admin": {
     "backToKiosk": "Volver al Kiosco",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Agrega salida por voluntario y edición de perfil",
     "setPin": "Establecer PIN de Admin",
     "subtitle": "Administre la configuración del dispositivo kiosco",
-    "title": "Configuración de Admin"
+    "title": "Configuración de Admin",
+    "startOnScanner": "Iniciar en el escáner",
+    "startOnScannerHint": "Abre la cámara para escanear un código y vuelve a ella después de cada registro"
   },
   "checkinComplete": {
     "allSet": "¡Todo listo!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Etiquetas de nombre impresas",
     "milestoneWeeks": "¡Semanas seguidas!",
     "printingLabels": "Imprimiendo sus etiquetas de nombre…",
-    "returning": "Volviendo al inicio…"
+    "returning": "Volviendo al inicio…",
+    "gateChangeRooms": "Cambiar salas",
+    "gateFull": "la sala está llena o cerrada",
+    "gateNeedsVolunteer": "necesita otro voluntario",
+    "gateTitle": "Aún no se puede registrar",
+    "warnConfirm": "Registrar de todos modos",
+    "warnMessage": "{{rooms}} está por debajo de la proporción de voluntarios. ¿Registrar de todos modos?",
+    "warnTitle": "Aviso de proporción de voluntarios"
   },
   "checkout": {
     "backToCode": "Ingresar código",
@@ -80,12 +91,12 @@
     "back": "Volver",
     "cancel": "Cancelar",
     "continue": "Continuar",
-    "done": "Done",
+    "done": "Listo",
     "login": "Iniciar Sesión",
     "logout": "Cerrar Sesión",
     "ok": "OK",
     "retry": "Intentar de nuevo",
-    "save": "Save",
+    "save": "Guardar",
     "search": "Buscar"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Fecha de nacimiento",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "AAAA-MM-DD",
     "email": "Correo electrónico",
     "loadFailed": "No se pudo cargar esta persona. Por favor intente de nuevo.",
     "mobilePhone": "Teléfono móvil",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Ya Registrado",
     "emptyTitle": "No se encontraron miembros de la familia",
     "subtitle": "Elija quién se está registrando hoy",
-    "title": "¿Quién se registra?"
+    "title": "¿Quién se registra?",
+    "announcementTitle": "Anuncio",
+    "type": {
+      "guest": "Invitado",
+      "member": "Miembro",
+      "volunteer": "Voluntario"
+    }
   },
   "idle": {
     "tapToCheckin": "Toque para registrarse"
@@ -151,7 +168,10 @@
     "privacyPolicy": "política de privacidad",
     "title": "Sistema de Registro",
     "validEmail": "Por favor ingrese un correo electrónico válido",
-    "welcomeBack": "Bienvenido de Nuevo"
+    "welcomeBack": "Bienvenido de Nuevo",
+    "mfaCode": "Código o código de respaldo",
+    "mfaInstructions": "Ingrese el código de 6 dígitos de su aplicación de autenticación o uno de sus códigos de respaldo.",
+    "mfaInvalid": "Ese código no funcionó. Inténtelo de nuevo."
   },
   "lookup": {
     "backToKeypad": "Volver al teclado",
@@ -164,7 +184,7 @@
     "noMatchTitle": "No se Encontraron Coincidencias",
     "qrGuest": "Escanee para registrarse como invitado",
     "registerGuest": "Registrarse como invitado",
-    "registerHere": "Register here",
+    "registerHere": "Regístrese aquí",
     "resultsFound_one": "{{count}} resultado",
     "resultsFound_other": "{{count}} resultados",
     "searchByName": "Buscar por nombre",
@@ -172,12 +192,15 @@
     "searching": "Buscando...",
     "usePhone": "Usar número de teléfono",
     "welcomeSubtitle": "Busque por número de teléfono o nombre para encontrar a su familia",
-    "welcomeTitle": "¡Bienvenido! Vamos a registrarlo."
+    "welcomeTitle": "¡Bienvenido! Vamos a registrarlo.",
+    "scanCode": "Escanear código"
   },
   "members": {
     "error": "Error",
     "selectGroup": "Seleccionar Grupo",
-    "unknown": "Desconocido"
+    "unknown": "Desconocido",
+    "closedOpens": "Cerrado · abre {{time}}",
+    "checkedInClosed": "{{group}} · Registrado"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} intentos restantes",
@@ -213,7 +236,12 @@
     "scanning": "Buscando impresoras...",
     "subtitle": "Elija una impresora para imprimir etiquetas de nombre",
     "testPrint": "Impresión de Prueba",
-    "title": "Seleccione una Impresora"
+    "title": "Seleccione una Impresora",
+    "enterIp": "Ingresar dirección IP",
+    "enterIpHint": "Escriba la dirección de la impresora si la búsqueda no la encuentra",
+    "ipAddress": "Dirección IP",
+    "model": "Modelo de impresora",
+    "usePrinter": "Usar esta impresora"
   },
   "selectChurch": {
     "emptySubtitle": "Su cuenta no tiene acceso a ninguna iglesia.",
@@ -228,7 +256,13 @@
     "noGroups": "No hay grupos disponibles para este horario",
     "none": "Ninguno",
     "subtitle": "Elija un grupo para {{serviceName}}",
-    "title": "Seleccione un Grupo"
+    "title": "Seleccione un Grupo",
+    "checkInAnyway": "Registrar de todos modos",
+    "closed": "Cerrado",
+    "confirmClosed": "{{name}} está cerrado para el registro. ¿Registrar de todos modos?",
+    "confirmOutsideRange": "{{name}} está fuera del rango de edad de {{group}}. ¿Registrar de todos modos?",
+    "eligible": "Apto",
+    "outsideRange": "Fuera del rango de edad"
   },
   "services": {
     "checkinNotOpen": "El registro para este servicio no está abierto en este momento.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Aún no hay servicios configurados",
     "loadError": "No se pudieron cargar los servicios.",
     "subtitle": "Elija para qué servicio desea registrarse",
-    "title": "Seleccione un Servicio"
+    "title": "Seleccione un Servicio",
+    "checkinOpensAt": "El registro para este servicio abre {{time}}."
   },
   "setPin": {
     "confirmPin": "Confirme su PIN",
@@ -280,5 +315,46 @@
     "done": "Listo",
     "find": "Buscar",
     "select": "Seleccionar"
+  },
+  "arrivals": {
+    "resume": "Continuar lista de espera ({{count}})",
+    "expires": "Vence a las {{time}}",
+    "signOut": "Al cerrar sesión se borran las listas de espera de esta estación para todos los servicios. Complete primero los registros pendientes.",
+    "enlarge": "Mostrar código QR más grande",
+    "notice": "Este quiosco se conecta al servidor de su iglesia para buscar miembros, registrar la entrada y gestionar la recogida. La configuración del dispositivo se guarda localmente. La lista de espera opcional, atendida por el personal, guarda en este dispositivo los últimos dígitos cifrados del teléfono durante un máximo de dos horas de uso. Antes de iniciar sesión, pida al administrador de su iglesia la política de privacidad completa.",
+    "unconfirmed": "Registro sin confirmar",
+    "confirming": "Confirmando registro…",
+    "verify": "Mantenga a los niños con usted. Pida al personal que verifique la asistencia antes de intentarlo de nuevo.",
+    "back": "Volver a la búsqueda",
+    "offline": "Sin conexión",
+    "online": "Conectado",
+    "failed": "La búsqueda falló",
+    "title": "Lista de llegadas",
+    "heading": "En espera de registro",
+    "instructions": "Mantenga a los niños con sus tutores. Esta lista guarda localmente solo los últimos cuatro dígitos durante dos horas. No registra a nadie.",
+    "placeholder": "Últimos cuatro dígitos del teléfono",
+    "add": "Agregar a la lista de espera",
+    "storage": "No se pudo actualizar la lista. Revise el almacenamiento del dispositivo o use una lista en papel.",
+    "review": "Busque a cada familia cuando haya conexión. Verifique el hogar y el estado del registro antes de enviar. Quite la entrada después de la confirmación.",
+    "lookup": "Buscar",
+    "remove": "Quitar",
+    "close": "Cerrar",
+    "waiting": "{{count}} en espera"
+  },
+  "labels": {
+    "ageMonths": "{{count}} m"
+  },
+  "scan": {
+    "codeNotFound": "Ningún registro activo coincide con ese código. Regístrese primero en su teléfono.",
+    "flipCamera": "Cambiar cámara",
+    "grantPermission": "Permitir cámara",
+    "lookupError": "No se pudo buscar ese código. Inténtelo de nuevo.",
+    "noPrinter": "¡Ya está registrado! No hay ninguna impresora configurada en esta estación.",
+    "nothingToPrint": "¡Ya está registrado! No se necesitan etiquetas.",
+    "permissionMessage": "Se necesita acceso a la cámara para escanear los códigos de registro.",
+    "printed": "Etiquetas enviadas a la impresora",
+    "printing": "Imprimiendo sus etiquetas...",
+    "subtitle": "Acerque a la cámara el código QR de su teléfono",
+    "title": "Escanear código"
   }
 }

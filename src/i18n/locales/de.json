@@ -21,7 +21,9 @@
     "lastName": "Nachname",
     "lastNamePlaceholder": "Nachname eingeben",
     "subtitle": "Geben Sie die Gastinformationen ein, um sie zu Ihrem Haushalt hinzuzufügen",
-    "title": "Gast hinzufügen"
+    "title": "Gast hinzufügen",
+    "email": "E-Mail",
+    "emailPlaceholder": "E-Mail eingeben (optional)"
   },
   "admin": {
     "backToKiosk": "Zurück zum Kiosk",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Fügt Check-out durch Mitarbeiter und Profilbearbeitung hinzu",
     "setPin": "Admin-PIN festlegen",
     "subtitle": "Verwalten Sie die Kioskgeräte-Einstellungen",
-    "title": "Admin-Einstellungen"
+    "title": "Admin-Einstellungen",
+    "startOnScanner": "Mit Scanner starten",
+    "startOnScannerHint": "Öffnet die Kamera zum Scannen eines Codes und kehrt nach jedem Check-in dorthin zurück"
   },
   "checkinComplete": {
     "allSet": "Alles erledigt!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Namensschilder gedruckt",
     "milestoneWeeks": "Wochen in Folge!",
     "printingLabels": "Ihre Namensschilder werden gedruckt…",
-    "returning": "Zurück zum Start…"
+    "returning": "Zurück zum Start…",
+    "gateChangeRooms": "Räume ändern",
+    "gateFull": "Raum ist voll oder geschlossen",
+    "gateNeedsVolunteer": "benötigt einen weiteren Mitarbeiter",
+    "gateTitle": "Check-in noch nicht möglich",
+    "warnConfirm": "Trotzdem einchecken",
+    "warnMessage": "{{rooms}} liegt unter dem Betreuungsschlüssel. Trotzdem einchecken?",
+    "warnTitle": "Warnung zum Betreuungsschlüssel"
   },
   "checkout": {
     "backToCode": "Stattdessen Code eingeben",
@@ -80,12 +91,12 @@
     "back": "Zurück",
     "cancel": "Abbrechen",
     "continue": "Weiter",
-    "done": "Done",
+    "done": "Fertig",
     "login": "Anmelden",
     "logout": "Abmelden",
     "ok": "OK",
     "retry": "Erneut versuchen",
-    "save": "Save",
+    "save": "Speichern",
     "search": "Suchen"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Geburtsdatum",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "JJJJ-MM-TT",
     "email": "E-Mail",
     "loadFailed": "Diese Person konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
     "mobilePhone": "Mobiltelefon",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Bereits eingecheckt",
     "emptyTitle": "Keine Haushaltsmitglieder gefunden",
     "subtitle": "Wählen Sie aus, wer heute eincheckt",
-    "title": "Wer checkt ein?"
+    "title": "Wer checkt ein?",
+    "announcementTitle": "Ankündigung",
+    "type": {
+      "guest": "Gast",
+      "member": "Mitglied",
+      "volunteer": "Mitarbeiter"
+    }
   },
   "idle": {
     "tapToCheckin": "Zum Einchecken tippen"
@@ -151,7 +168,10 @@
     "privacyPolicy": "Datenschutzerklärung",
     "title": "Check-in-System",
     "validEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-    "welcomeBack": "Willkommen zurück"
+    "welcomeBack": "Willkommen zurück",
+    "mfaCode": "Code oder Backup-Code",
+    "mfaInstructions": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App oder einen Ihrer Backup-Codes ein.",
+    "mfaInvalid": "Dieser Code hat nicht funktioniert. Bitte versuchen Sie es erneut."
   },
   "lookup": {
     "backToKeypad": "Zurück zum Ziffernfeld",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Keine Übereinstimmungen gefunden",
     "qrGuest": "Scannen, um sich als Gast zu registrieren",
     "registerGuest": "Als Gast registrieren",
-    "registerHere": "Register here",
+    "registerHere": "Hier registrieren",
     "resultsFound_one": "{{count}} Ergebnis",
     "resultsFound_other": "{{count}} Ergebnisse",
     "searchByName": "Nach Namen suchen",
@@ -172,12 +192,15 @@
     "searching": "Suche...",
     "usePhone": "Telefonnummer verwenden",
     "welcomeSubtitle": "Suchen Sie nach Telefonnummer oder Name, um Ihre Familie zu finden",
-    "welcomeTitle": "Willkommen! Wir checken Sie ein."
+    "welcomeTitle": "Willkommen! Wir checken Sie ein.",
+    "scanCode": "Code scannen"
   },
   "members": {
     "error": "Fehler",
     "selectGroup": "Gruppe auswählen",
-    "unknown": "Unbekannt"
+    "unknown": "Unbekannt",
+    "closedOpens": "Geschlossen · öffnet {{time}}",
+    "checkedInClosed": "{{group}} · Eingecheckt"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} Versuche übrig",
@@ -213,7 +236,12 @@
     "scanning": "Suche nach Druckern...",
     "subtitle": "Wählen Sie einen Drucker zum Drucken von Namensschildern und Etiketten",
     "testPrint": "Testdruck",
-    "title": "Drucker auswählen"
+    "title": "Drucker auswählen",
+    "enterIp": "IP-Adresse eingeben",
+    "enterIpHint": "Geben Sie die Adresse des Druckers ein, wenn die Suche ihn nicht findet",
+    "ipAddress": "IP-Adresse",
+    "model": "Druckermodell",
+    "usePrinter": "Diesen Drucker verwenden"
   },
   "selectChurch": {
     "emptySubtitle": "Ihr Konto hat auf keine Gemeinde Zugriff.",
@@ -228,7 +256,13 @@
     "noGroups": "Für diese Zeit sind keine Gruppen verfügbar",
     "none": "Keine",
     "subtitle": "Wählen Sie eine Gruppe für {{serviceName}}",
-    "title": "Gruppe auswählen"
+    "title": "Gruppe auswählen",
+    "checkInAnyway": "Trotzdem einchecken",
+    "closed": "Geschlossen",
+    "confirmClosed": "{{name}} ist für den Check-in geschlossen – trotzdem einchecken?",
+    "confirmOutsideRange": "{{name}} liegt außerhalb der Altersgruppe von {{group}} – trotzdem einchecken?",
+    "eligible": "Geeignet",
+    "outsideRange": "Außerhalb der Altersgruppe"
   },
   "services": {
     "checkinNotOpen": "Der Check-in für diesen Gottesdienst ist gerade nicht geöffnet.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Noch keine Gottesdienste eingerichtet",
     "loadError": "Gottesdienste konnten nicht geladen werden.",
     "subtitle": "Wählen Sie den Gottesdienst für den Check-in",
-    "title": "Gottesdienst auswählen"
+    "title": "Gottesdienst auswählen",
+    "checkinOpensAt": "Der Check-in für diesen Gottesdienst öffnet {{time}}."
   },
   "setPin": {
     "confirmPin": "Bestätigen Sie Ihren PIN",
@@ -280,5 +315,46 @@
     "done": "Fertig",
     "find": "Finden",
     "select": "Auswählen"
+  },
+  "arrivals": {
+    "resume": "Warteliste fortsetzen ({{count}})",
+    "expires": "Läuft um {{time}} ab",
+    "signOut": "Beim Abmelden werden Ihre Wartelisten auf dieser Station für alle Gottesdienste gelöscht. Schließen Sie zuerst alle offenen Check-ins ab.",
+    "enlarge": "Größeren QR-Code anzeigen",
+    "notice": "Dieser Kiosk verbindet sich für Mitgliedersuche, Check-in und Abholung mit dem Server Ihrer Gemeinde. Geräteeinstellungen werden lokal gespeichert. Die optionale, von Mitarbeitern betreute Warteliste speichert verschlüsselte Telefonendziffern für bis zu zwei Stunden Nutzung auf diesem Gerät. Fragen Sie vor der Anmeldung Ihren Gemeindeadministrator nach der vollständigen Datenschutzerklärung.",
+    "unconfirmed": "Check-in nicht bestätigt",
+    "confirming": "Check-in wird bestätigt…",
+    "verify": "Behalten Sie die Kinder bei sich. Bitten Sie einen Mitarbeiter, die Anwesenheit zu prüfen, bevor Sie es erneut versuchen.",
+    "back": "Zurück zur Suche",
+    "offline": "Offline",
+    "online": "Verbunden",
+    "failed": "Suche fehlgeschlagen",
+    "title": "Ankunftsliste",
+    "heading": "Warten auf Check-in",
+    "instructions": "Lassen Sie Kinder bei ihren Erziehungsberechtigten. Diese Liste speichert nur die letzten vier Ziffern zwei Stunden lang lokal. Sie checkt niemanden ein.",
+    "placeholder": "Letzte vier Ziffern der Telefonnummer",
+    "add": "Zur Warteliste hinzufügen",
+    "storage": "Die Liste konnte nicht aktualisiert werden. Prüfen Sie den Gerätespeicher oder verwenden Sie eine Papierliste.",
+    "review": "Suchen Sie jede Familie, sobald die Verbindung steht. Prüfen Sie Haushalt und Check-in-Status vor dem Absenden. Entfernen Sie den Eintrag nach der Bestätigung.",
+    "lookup": "Suchen",
+    "remove": "Entfernen",
+    "close": "Schließen",
+    "waiting": "{{count}} wartend"
+  },
+  "labels": {
+    "ageMonths": "{{count}} Mon."
+  },
+  "scan": {
+    "codeNotFound": "Kein aktiver Check-in passt zu diesem Code. Checken Sie zuerst auf Ihrem Telefon ein.",
+    "flipCamera": "Kamera wechseln",
+    "grantPermission": "Kamera erlauben",
+    "lookupError": "Code konnte nicht gefunden werden. Bitte versuchen Sie es erneut.",
+    "noPrinter": "Sie sind eingecheckt! An dieser Station ist kein Drucker eingerichtet.",
+    "nothingToPrint": "Sie sind eingecheckt! Keine Etiketten nötig.",
+    "permissionMessage": "Zum Scannen von Check-in-Codes wird Kamerazugriff benötigt.",
+    "printed": "Etiketten an den Drucker gesendet",
+    "printing": "Ihre Etiketten werden gedruckt...",
+    "subtitle": "Halten Sie den QR-Code auf Ihrem Telefon vor die Kamera",
+    "title": "Code scannen"
   }
 }

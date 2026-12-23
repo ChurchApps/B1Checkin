@@ -21,7 +21,9 @@
     "lastName": "Sibongo",
     "lastNamePlaceholder": "Faka sibongo",
     "subtitle": "Faka imininingwane yesivakashi kuze usifake emndenini wakho",
-    "title": "Engeta Sivakashi"
+    "title": "Engeta Sivakashi",
+    "email": "I-imeyili",
+    "emailPlaceholder": "Faka i-imeyili (akusiso sibopho)"
   },
   "admin": {
     "backToKiosk": "Buyela ku-Kiosk",
@@ -40,7 +42,9 @@
     "noProvider": "Akukho sikhungo se-SMS lesihlelwe — sihlele ku-B1Admin ngaphansi kwetilungiselelo teTexting.",
     "setPin": "Hlela i-PIN Yemphatsi",
     "subtitle": "Phatsa tilungiselelo tewekiosk yakho",
-    "title": "Tilungiselelo Temphatsi"
+    "title": "Tilungiselelo Temphatsi",
+    "startOnScanner": "Cala ngesikena",
+    "startOnScannerHint": "Ivula ikhamera kute kuskenwe ikhodi, bese ibuyela kuyo emva kwekubhalisa ngakunye"
   },
   "checkinComplete": {
     "allSet": "Konkhe kulungile!",
@@ -103,7 +107,7 @@
     "back": "Emuva",
     "cancel": "Khansela",
     "continue": "Chubeka",
-    "done": "Done",
+    "done": "Kucediwe",
     "login": "Ngena",
     "logout": "Phuma",
     "ok": "Kulungile",
@@ -164,7 +168,8 @@
       "guest": "Sivakashi",
       "member": "Lilunga",
       "volunteer": "Ivolontiya"
-    }
+    },
+    "announcementTitle": "Simemetelo"
   },
   "idle": {
     "tapToCheckin": "Cindzetela kute ubhalise"
@@ -179,7 +184,10 @@
     "privacyPolicy": "inchubomgomo yebumfihlo",
     "title": "Luhlelo Lwekubhalisa",
     "validEmail": "Sicela ufake i-imeyili leliciniso",
-    "welcomeBack": "Uwemukelekile Futsi"
+    "welcomeBack": "Uwemukelekile Futsi",
+    "mfaCode": "Ikhodi nobe ikhodi yekusekela",
+    "mfaInstructions": "Faka ikhodi lenetinombolo letisitfupha levela ku-app yakho yekucinisekisa, nobe lenye yemakhodi akho ekusekela.",
+    "mfaInvalid": "Leyo khodi ayikasebenti. Sicela uzame futsi."
   },
   "lookup": {
     "backToKeypad": "Buyela ekhibhodini",
@@ -192,7 +200,7 @@
     "noMatchTitle": "Akukho Lokufananako Lokutfoliwe",
     "qrGuest": "Skena kute ubhalise njengesivakashi",
     "registerGuest": "Bhalisa njengesivakashi",
-    "registerHere": "Register here",
+    "registerHere": "Bhalisa lapha",
     "resultsFound_one": "{{count}} umphumela",
     "resultsFound_other": "{{count}} imiphumela",
     "scanCode": "Skena likhodi",
@@ -206,7 +214,9 @@
   "members": {
     "error": "Liphutsa",
     "selectGroup": "Khetsa Licembu",
-    "unknown": "Akwatiwa"
+    "unknown": "Akwatiwa",
+    "closedOpens": "Kuvaliwe · kuvulwa {{time}}",
+    "checkedInClosed": "{{group}} · Sekubhalisiwe"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} imizamo lesele",
@@ -242,7 +252,12 @@
     "scanning": "Kuskena tiphrinta...",
     "subtitle": "Khetsa iphrinta yekuphrinta emalebula emabito",
     "testPrint": "Hlola Kuphrinta",
-    "title": "Khetsa Iphrinta"
+    "title": "Khetsa Iphrinta",
+    "enterIp": "Faka likheli le-IP",
+    "enterIpHint": "Bhala likheli lephrinta uma kuskena kungayitfoli",
+    "ipAddress": "Likheli le-IP",
+    "model": "Luhlobo lwephrinta",
+    "usePrinter": "Sebentisa Lephrinta"
   },
   "scan": {
     "codeNotFound": "Akukho kubhalisa lokusebentako lokuhambelana naleliskhodi. Bhalisa efownini yakho kucala.",
@@ -284,7 +299,8 @@
     "emptyTitle": "Akukho tinkonzo letihlelekile kwakamuva",
     "loadError": "Kwehlulekile kulayisha tinkonzo.",
     "subtitle": "Khetsa kutsi ngutinkonzo yiphi lotobhalisela yona",
-    "title": "Khetsa Inkonzo"
+    "title": "Khetsa Inkonzo",
+    "checkinOpensAt": "Kubhalisela lenkonzo kuvulwa {{time}}."
   },
   "setPin": {
     "confirmPin": "Cinisekisa i-PIN yakho",
@@ -328,5 +344,33 @@
     "done": "Kuphelile",
     "find": "Tfola",
     "select": "Khetsa"
+  },
+  "arrivals": {
+    "resume": "Chubeka neluhlu lwalabalindzile ({{count}})",
+    "expires": "Liphelelwa sikhatsi nga-{{time}}",
+    "signOut": "Kuphuma ku-akhawunti kusula luhlu lwalabalindzile kulesikhungo lwato tonkhe tinkonzo. Cedza kucala kubhalisa lokusalindzile.",
+    "enlarge": "Khombisa ikhodi ye-QR lenkhulu",
+    "notice": "Le-kiosk ichumana neseva yelibandla lakho kute kuseshwe emalunga, kubhaliswe futsi kulandvwe bantfwana. Tilungiselelo tedivayisi tigcinwa kuyo ledivayisi. Luhlu lwalabalindzile loluphatfwa tisebenti, lolungasiso sibopho, lugcina tinombolo tekugcina telucingo letifihliwe kuledivayisi sikhatsi lesingeca emahora lamabili. Cela umphatsi welibandla lakho inchubomgomo yebumfihlo lephelele ngaphambi kwekungena.",
+    "unconfirmed": "Kubhalisa akukacinisekiswa",
+    "confirming": "Kucinisekiswa kubhalisa…",
+    "verify": "Gcina bantfwana banawe. Cela tisebenti ticinisekise kuba khona ngaphambi kwekutsi uzame futsi.",
+    "back": "Buyela ekusesheni",
+    "offline": "Akukachunywa",
+    "online": "Kuchunyiwe",
+    "failed": "Kusesha kwehlulekile",
+    "title": "Luhlu lwalabefikile",
+    "heading": "Labalindze kubhaliswa",
+    "instructions": "Gcina bantfwana banebagadzi babo. Loluhlu lugcina kuphela tinombolo letine tekugcina kuledivayisi emahora lamabili. Alubhalisi muntfu.",
+    "placeholder": "Tinombolo letine tekugcina telucingo",
+    "add": "Engeta eluhlwini lwalabalindzile",
+    "storage": "Luhlu alukhoni kubuyeketwa. Hlola indzawo yekugcina yedivayisi nobe usebentise luhlu lweliphepha.",
+    "review": "Sesha umndeni ngamunye nasekuchunyiwe. Cinisekisa umndeni nesimo sekubhalisa ngaphambi kwekutfumela. Susa lokubhaliwe emva kwekucinisekiswa.",
+    "lookup": "Sesha",
+    "remove": "Susa",
+    "close": "Vala",
+    "waiting": "Labalindzile: {{count}}"
+  },
+  "labels": {
+    "ageMonths": "Tinyanga: {{count}}"
   }
 }

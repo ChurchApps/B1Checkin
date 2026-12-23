@@ -21,7 +21,9 @@
     "lastName": "Etternavn",
     "lastNamePlaceholder": "Oppgi etternavn",
     "subtitle": "Oppgi gjesteinformasjon for å legge dem til i husholdningen din",
-    "title": "Legg til gjest"
+    "title": "Legg til gjest",
+    "email": "E-post",
+    "emailPlaceholder": "Skriv inn e-post (valgfritt)"
   },
   "admin": {
     "backToKiosk": "Tilbake til kiosken",
@@ -32,7 +34,9 @@
     "mannedModeHint": "Legger til utsjekking av frivillig og profilredigering",
     "setPin": "Sett admin-PIN",
     "subtitle": "Administrer innstillingene for kioskenheten",
-    "title": "Admin-innstillinger"
+    "title": "Admin-innstillinger",
+    "startOnScanner": "Start med skanneren",
+    "startOnScannerHint": "Åpner kameraet for å skanne en kode, og går tilbake til det etter hver innsjekking"
   },
   "checkinComplete": {
     "allSet": "Alt er klart!",
@@ -42,7 +46,14 @@
     "labelsPrinted": "Navnelapper skrevet ut",
     "milestoneWeeks": "Uker på rad!",
     "printingLabels": "Skriver ut navnelappene dine…",
-    "returning": "Går tilbake til start…"
+    "returning": "Går tilbake til start…",
+    "gateChangeRooms": "Bytt rom",
+    "gateFull": "rommet er fullt eller stengt",
+    "gateNeedsVolunteer": "trenger en frivillig til",
+    "gateTitle": "Kan ikke sjekke inn ennå",
+    "warnConfirm": "Sjekk inn likevel",
+    "warnMessage": "{{rooms}} har for få frivillige per barn. Sjekke inn likevel?",
+    "warnTitle": "Advarsel om bemanning"
   },
   "checkout": {
     "backToCode": "Skriv inn kode i stedet",
@@ -80,12 +91,12 @@
     "back": "Tilbake",
     "cancel": "Avbryt",
     "continue": "Fortsett",
-    "done": "Done",
+    "done": "Ferdig",
     "login": "Logg inn",
     "logout": "Logg ut",
     "ok": "OK",
     "retry": "Prøv igjen",
-    "save": "Save",
+    "save": "Lagre",
     "search": "Søk"
   },
   "diagnostics": {
@@ -113,7 +124,7 @@
   },
   "editPerson": {
     "birthDate": "Fødselsdato",
-    "birthDatePlaceholder": "YYYY-MM-DD",
+    "birthDatePlaceholder": "ÅÅÅÅ-MM-DD",
     "email": "E-post",
     "loadFailed": "Kunne ikke laste denne personen. Vennligst prøv igjen.",
     "mobilePhone": "Mobiltelefon",
@@ -136,7 +147,13 @@
     "duplicateTitle": "Allerede sjekket inn",
     "emptyTitle": "Fant ingen husholdningsmedlemmer",
     "subtitle": "Velg hvem som sjekker inn i dag",
-    "title": "Hvem sjekker inn?"
+    "title": "Hvem sjekker inn?",
+    "announcementTitle": "Kunngjøring",
+    "type": {
+      "guest": "Gjest",
+      "member": "Medlem",
+      "volunteer": "Frivillig"
+    }
   },
   "idle": {
     "tapToCheckin": "Trykk for å sjekke inn"
@@ -151,7 +168,10 @@
     "privacyPolicy": "personvernserklæringen",
     "title": "Innsjekkingssystem",
     "validEmail": "Vennligst oppgi gyldig e-postadresse",
-    "welcomeBack": "Velkommen tilbake"
+    "welcomeBack": "Velkommen tilbake",
+    "mfaCode": "Kode eller reservekode",
+    "mfaInstructions": "Skriv inn den sekssifrede koden fra autentiseringsappen eller en av reservekodene dine.",
+    "mfaInvalid": "Koden virket ikke. Prøv igjen."
   },
   "lookup": {
     "backToKeypad": "Tilbake til tastaturet",
@@ -164,7 +184,7 @@
     "noMatchTitle": "Ingen treff funnet",
     "qrGuest": "Skann for å registrere deg som gjest",
     "registerGuest": "Registrer som gjest",
-    "registerHere": "Register here",
+    "registerHere": "Registrer deg her",
     "resultsFound_one": "{{count}} resultat",
     "resultsFound_other": "{{count}} resultater",
     "searchByName": "Søk etter navn",
@@ -172,12 +192,15 @@
     "searching": "Søker...",
     "usePhone": "Bruk telefonnummer",
     "welcomeSubtitle": "Søk med telefonnummer eller navn for å finne familien din",
-    "welcomeTitle": "Velkommen! La oss sjekke deg inn."
+    "welcomeTitle": "Velkommen! La oss sjekke deg inn.",
+    "scanCode": "Skann kode"
   },
   "members": {
     "error": "Feil",
     "selectGroup": "Velg gruppe",
-    "unknown": "Ukjent"
+    "unknown": "Ukjent",
+    "closedOpens": "Stengt · åpner {{time}}",
+    "checkedInClosed": "{{group}} · Sjekket inn"
   },
   "pinEntry": {
     "attemptsRemaining": "{{count}} forsøk igjen",
@@ -213,7 +236,12 @@
     "scanning": "Søker etter skrivere...",
     "subtitle": "Velg en skriver for utskrift av navnelapper og etiketter",
     "testPrint": "Testutskrift",
-    "title": "Velg en skriver"
+    "title": "Velg en skriver",
+    "enterIp": "Skriv inn IP-adresse",
+    "enterIpHint": "Skriv inn skriverens adresse hvis søket ikke finner den",
+    "ipAddress": "IP-adresse",
+    "model": "Skrivermodell",
+    "usePrinter": "Bruk denne skriveren"
   },
   "selectChurch": {
     "emptySubtitle": "Kontoen din har ikke tilgang til noen kirke.",
@@ -228,7 +256,13 @@
     "noGroups": "Ingen grupper tilgjengelig for dette tidspunktet",
     "none": "Ingen",
     "subtitle": "Velg en gruppe for {{serviceName}}",
-    "title": "Velg en gruppe"
+    "title": "Velg en gruppe",
+    "checkInAnyway": "Sjekk inn likevel",
+    "closed": "Stengt",
+    "confirmClosed": "{{name}} er stengt for innsjekking – sjekke inn likevel?",
+    "confirmOutsideRange": "{{name}} er utenfor aldersgruppen for {{group}} – sjekke inn likevel?",
+    "eligible": "Kvalifisert",
+    "outsideRange": "Utenfor aldersgruppen"
   },
   "services": {
     "checkinNotOpen": "Innsjekking for denne gudstjenesten er ikke åpen nå.",
@@ -236,7 +270,8 @@
     "emptyTitle": "Ingen gudstjenester er satt opp ennå",
     "loadError": "Kunne ikke laste gudstjenester.",
     "subtitle": "Velg hvilken gudstjeneste du vil sjekke inn til",
-    "title": "Velg en gudstjeneste"
+    "title": "Velg en gudstjeneste",
+    "checkinOpensAt": "Innsjekking for denne gudstjenesten åpner {{time}}."
   },
   "setPin": {
     "confirmPin": "Bekreft din PIN",
@@ -280,5 +315,46 @@
     "done": "Ferdig",
     "find": "Finn",
     "select": "Velg"
+  },
+  "arrivals": {
+    "resume": "Fortsett ventelisten ({{count}})",
+    "expires": "Utløper kl. {{time}}",
+    "signOut": "Når du logger ut, slettes ventelistene på denne stasjonen for alle gudstjenester. Fullfør ventende innsjekkinger først.",
+    "enlarge": "Vis større QR-kode",
+    "notice": "Denne kiosken kobler seg til menighetens server for medlemssøk, innsjekking og henting. Enhetsinnstillinger lagres lokalt. Den valgfrie, betjente ventelisten lagrer krypterte sluttsifre fra telefonnumre på denne enheten i opptil to timers bruk. Be menighetens administrator om den fullstendige personvernerklæringen før du logger inn.",
+    "unconfirmed": "Innsjekking ikke bekreftet",
+    "confirming": "Bekrefter innsjekking…",
+    "verify": "Ha barna hos deg. Be en medarbeider kontrollere oppmøtet før du prøver igjen.",
+    "back": "Tilbake til søk",
+    "offline": "Frakoblet",
+    "online": "Tilkoblet",
+    "failed": "Søket mislyktes",
+    "title": "Ankomstliste",
+    "heading": "Venter på innsjekking",
+    "instructions": "La barna være hos sine foresatte. Listen lagrer bare de fire siste sifrene lokalt i to timer. Den sjekker ikke inn noen.",
+    "placeholder": "Fire siste sifre i telefonnummeret",
+    "add": "Legg til på ventelisten",
+    "storage": "Kunne ikke oppdatere listen. Kontroller lagringsplassen på enheten, eller bruk en papirliste.",
+    "review": "Søk opp hver familie når du er tilkoblet. Kontroller husstanden og innsjekkingsstatusen før du sender inn. Fjern oppføringen etter bekreftelse.",
+    "lookup": "Søk opp",
+    "remove": "Fjern",
+    "close": "Lukk",
+    "waiting": "{{count}} venter"
+  },
+  "labels": {
+    "ageMonths": "{{count}} md."
+  },
+  "scan": {
+    "codeNotFound": "Ingen aktive innsjekkinger passer til koden. Sjekk inn på telefonen først.",
+    "flipCamera": "Bytt kamera",
+    "grantPermission": "Tillat kamera",
+    "lookupError": "Kunne ikke slå opp koden. Prøv igjen.",
+    "noPrinter": "Du er sjekket inn! Ingen skriver er satt opp på denne stasjonen.",
+    "nothingToPrint": "Du er sjekket inn! Ingen etiketter trengs.",
+    "permissionMessage": "Kameratilgang trengs for å skanne innsjekkingskoder.",
+    "printed": "Etikettene er sendt til skriveren",
+    "printing": "Skriver ut etikettene dine...",
+    "subtitle": "Hold QR-koden på telefonen opp mot kameraet",
+    "title": "Skann kode"
   }
 }
