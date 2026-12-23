@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Redigera",
+    "backspace": "Radera",
+    "close": "Stäng",
+    "togglePassword": "Visa eller dölj lösenord",
+    "printerStatus": "Skrivarstatus"
+  },
+  "activity": {
+    "stillHere": "Är du kvar?",
+    "clearing": "Familjens uppgifter rensas om {{seconds}} sekunder.",
+    "continue": "Tryck för att fortsätta"
+  },
   "addGuest": {
     "addButton": "Lägg till gäst",
     "addFailed": "Det gick inte att lägga till gästen. Försök igen.",
@@ -33,18 +45,35 @@
     "returning": "Återgår till start…"
   },
   "checkout": {
+    "backToCode": "Ange kod i stället",
     "checkingOut": "Checkar ut",
     "checkoutFailed": "Det gick inte att checka ut. Försök igen.",
     "codeNotFound": "Ingen aktiv incheckning matchar koden. Försök igen.",
     "confirm": "Checka ut",
+    "confirmCheckout": "Bekräfta utcheckning",
+    "confirmTitle": "Bekräfta hämtning",
     "lookupError": "Det gick inte att slå upp koden. Försök igen.",
+    "newSearch": "Ny sökning",
+    "noActive": "Ingen i hushållet är incheckad just nu.",
+    "notAuthorizedMessage": "{{name}} är markerad som ej behörig att hämta. Följ era rutiner för barnsäkerhet.",
+    "notAuthorizedTitle": "Ej behörig att hämta",
+    "nothingToPrint": "Inga etiketter att skriva ut.",
     "other": "Annan person",
     "otherNamePlaceholder": "Ange namn",
+    "override": "Åsidosätt",
+    "pickingUp": "Hämtas av — {{name}}",
+    "reprint": "Skriv ut etiketter igen",
+    "reprinted": "Etiketter skickade till skrivaren",
+    "reprintFailed": "Det gick inte att skriva ut etiketterna igen.",
     "scan": "Skanna",
     "scanTitle": "Skanna hämtkoden",
+    "searchByName": "Sök efter namn",
+    "searchSubtitle": "Hitta familjen med efternamn eller telefon",
+    "selectChild": "Välj minst ett barn att checka ut.",
     "subtitle": "Ange eller skanna säkerhetskoden",
     "success": "Utcheckning lyckades",
     "title": "Checka ut",
+    "trusted": "Betrodd",
     "whoPickingUp": "Vem hämtar?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Försök igen",
     "save": "Save",
     "search": "Sök"
+  },
+  "diagnostics": {
+    "title": "Stationsdiagnostik",
+    "subtitle": "Testa stationen innan incheckningen öppnar.",
+    "checking": "Kontrollerar…",
+    "connected": "Ansluten",
+    "checkConnection": "Kontrollera anslutning eller behörigheter",
+    "service": "Gudstjänst",
+    "selectService": "Välj en gudstjänst",
+    "runAgain": "Kör kontrollerna igen",
+    "camera": "Kamera",
+    "testCamera": "Testa kamera",
+    "notTested": "Inte testad",
+    "starting": "Startar…",
+    "previewOpened": "Förhandsvisning öppnad",
+    "cameraUnavailable": "Kameran är inte tillgänglig",
+    "permissionDenied": "Behörighet nekad",
+    "labelPrinter": "Etikettskrivare",
+    "nativeOnly": "Kräver den inbyggda appen",
+    "noPrinter": "Ingen skrivare vald",
+    "printTest": "Skriv ut testetikett",
+    "unconfirmed": "Inte bekräftad",
+    "driverConfirmed": "Bekräftad av drivrutinen · kontrollera etiketten"
   },
   "editPerson": {
     "birthDate": "Födelsedatum",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "För många misslyckade försök. Vänta.",
     "wrongPin": "Felaktig PIN-kod. Försök igen."
   },
+  "print": {
+    "attention": "Etiketterna behöver ses över",
+    "nativeOnly": "Utskrift kräver en station med den inbyggda appen. Be en volontär om hjälp.",
+    "checkPrinter": "Kontrollera skrivaren innan du försöker igen. Vissa etiketter kan redan ha skrivits ut. Hela uppsättningen skickas igen vid ett nytt försök.",
+    "retry": "Försök skriva ut igen",
+    "skip": "Fortsätt utan utskrift"
+  },
+  "printerStatus": {
+    "web": "Webb · ingen utskrift",
+    "none": "Ingen skrivare",
+    "lastOk": "Senaste utskriften OK",
+    "error": "Utskriftsfel",
+    "detected": "Hittad",
+    "notDetected": "Hittades inte",
+    "scanFailed": "Sökningen misslyckades",
+    "configured": "Konfigurerad"
+  },
   "printers": {
     "diagnostics": "Diagnostik",
     "noPrinter": "Ingen skrivare",
@@ -183,6 +252,28 @@
     "initializing": "Initierar...",
     "loadingChurch": "Laddar församlingsdata...",
     "loggingIn": "Loggar in..."
+  },
+  "station": {
+    "mode": "Stationsläge",
+    "selfTitle": "Självincheckning",
+    "selfDetail": "Familjer checkar in själva och skriver ut etiketter.",
+    "assistedTitle": "Assisterad incheckning",
+    "assistedDetail": "Hjälp familjer, hantera väntande ankomster och hämtningar.",
+    "checkoutTitle": "Utcheckning",
+    "checkoutDetail": "Kontrollera hämtningar och gå tillbaka till kodknappsatsen.",
+    "modeSaveFailed": "Det gick inte att spara stationsläget",
+    "managed": "Hanteras i B1Admin · {{name}}",
+    "deviceSettings": "Enhetsinställningar",
+    "camera": "Skannerkamera",
+    "cameraFront": "Främre",
+    "cameraRear": "Bakre",
+    "register": "Registrera station",
+    "registerHint": "Ersätt den här personalsessionen med en hanterad enhet.",
+    "registerInstructions": "Använd det här läget med en egen enhetsidentitet. Hantera läge och åtkomst i B1Admin. Slutför väntande ankomster först.",
+    "registerBrowser": "Registrering i webbläsaren gäller tills sidan laddas om. Använd den inbyggda appen för varaktig registrering.",
+    "name": "Stationsnamn",
+    "registerFailed": "Registreringen misslyckades. Kontrollera anslutningen och behörigheten ”Settings Edit”.",
+    "registerDevice": "Registrera enhet"
   },
   "steps": {
     "done": "Klart",

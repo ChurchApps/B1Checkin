@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Dimensions, Platform, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
 import ViewShot, { captureRef, releaseCapture } from "react-native-view-shot";
@@ -23,13 +24,14 @@ const ready = `
   true;`;
 
 export function PrintRecovery({ retry, skip }: { retry: () => void; skip: () => void }) {
+  const { t } = useTranslation();
   const theme = useAppTheme();
   return <Sheet visible dismissible={false}>
     <View style={{ gap: theme.spacing.md }}>
-      <Text style={{ ...theme.type.h2 }}>Labels need attention</Text>
-      <Text style={theme.type.bodyLg}>{Platform.OS === "web" ? "Printing requires a native station. Ask a volunteer for help." : "Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again."}</Text>
-      {Platform.OS !== "web" && <Button label="Retry printing" onPress={retry} />}
-      <Button label="Continue without printing" variant="outline" onPress={skip} />
+      <Text style={{ ...theme.type.h2 }}>{t("print.attention")}</Text>
+      <Text style={theme.type.bodyLg}>{Platform.OS === "web" ? t("print.nativeOnly") : t("print.checkPrinter")}</Text>
+      {Platform.OS !== "web" && <Button label={t("print.retry")} onPress={retry} />}
+      <Button label={t("print.skip")} variant="outline" onPress={skip} />
     </View>
   </Sheet>;
 }

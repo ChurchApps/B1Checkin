@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "编辑",
+    "backspace": "退格",
+    "close": "关闭",
+    "togglePassword": "显示或隐藏密码",
+    "printerStatus": "打印机状态"
+  },
+  "activity": {
+    "stillHere": "您还在吗？",
+    "clearing": "家庭信息将在 {{seconds}} 秒后清除。",
+    "continue": "点按以继续"
+  },
   "addGuest": {
     "addButton": "添加访客",
     "addFailed": "无法添加访客，请重试。",
@@ -33,18 +45,35 @@
     "returning": "正在返回首页…"
   },
   "checkout": {
+    "backToCode": "改为输入代码",
     "checkingOut": "正在签退",
     "checkoutFailed": "无法签退，请重试。",
     "codeNotFound": "没有与该代码匹配的有效签到，请重试。",
     "confirm": "签退",
+    "confirmCheckout": "确认签退",
+    "confirmTitle": "确认接走",
     "lookupError": "无法查找该代码，请重试。",
+    "newSearch": "重新搜索",
+    "noActive": "该家庭目前没有人签到。",
+    "notAuthorizedMessage": "{{name}} 被标记为无权接走孩子。请遵循您的儿童安全程序。",
+    "notAuthorizedTitle": "无权接走孩子",
+    "nothingToPrint": "没有可打印的标签。",
     "other": "其他人",
     "otherNamePlaceholder": "输入姓名",
+    "override": "仍然允许",
+    "pickingUp": "接送人 — {{name}}",
+    "reprint": "重新打印标签",
+    "reprinted": "标签已发送到打印机",
+    "reprintFailed": "无法重新打印标签。",
     "scan": "扫描",
     "scanTitle": "扫描接送码",
+    "searchByName": "按姓名搜索",
+    "searchSubtitle": "按姓氏或电话查找家庭",
+    "selectChild": "请至少选择一个要签退的孩子。",
     "subtitle": "输入或扫描安全码",
     "success": "签退成功",
     "title": "签退",
+    "trusted": "可信任",
     "whoPickingUp": "谁来接？"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "重试",
     "save": "Save",
     "search": "搜索"
+  },
+  "diagnostics": {
+    "title": "站点诊断",
+    "subtitle": "开放签到前请先测试此站点。",
+    "checking": "正在检查…",
+    "connected": "已连接",
+    "checkConnection": "请检查连接或权限",
+    "service": "服务",
+    "selectService": "请选择服务",
+    "runAgain": "重新检查",
+    "camera": "摄像头",
+    "testCamera": "测试摄像头",
+    "notTested": "未测试",
+    "starting": "正在启动…",
+    "previewOpened": "预览已打开",
+    "cameraUnavailable": "摄像头不可用",
+    "permissionDenied": "权限被拒绝",
+    "labelPrinter": "标签打印机",
+    "nativeOnly": "需要原生应用",
+    "noPrinter": "未选择打印机",
+    "printTest": "打印测试标签",
+    "unconfirmed": "未确认",
+    "driverConfirmed": "驱动程序已确认 · 请检查标签"
   },
   "editPerson": {
     "birthDate": "出生日期",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "失败次数过多。请稍候。",
     "wrongPin": "PIN错误。请重试。"
   },
+  "print": {
+    "attention": "标签需要处理",
+    "nativeOnly": "打印需要使用原生应用的站点。请向志愿者求助。",
+    "checkPrinter": "重试前请检查打印机。部分标签可能已经打印。重试会重新发送整组标签。",
+    "retry": "重试打印",
+    "skip": "不打印并继续"
+  },
+  "printerStatus": {
+    "web": "网页 · 不能打印",
+    "none": "无打印机",
+    "lastOk": "上次打印正常",
+    "error": "打印错误",
+    "detected": "已检测到",
+    "notDetected": "未检测到",
+    "scanFailed": "扫描失败",
+    "configured": "已配置"
+  },
   "printers": {
     "diagnostics": "诊断",
     "noPrinter": "无打印机",
@@ -183,6 +252,28 @@
     "initializing": "初始化中...",
     "loadingChurch": "加载教会数据中...",
     "loggingIn": "登录中..."
+  },
+  "station": {
+    "mode": "站点模式",
+    "selfTitle": "自助签到",
+    "selfDetail": "家庭自行签到并打印标签。",
+    "assistedTitle": "协助签到",
+    "assistedDetail": "协助家庭、管理等候名单并处理接送。",
+    "checkoutTitle": "签退",
+    "checkoutDetail": "核对接送人后返回代码键盘。",
+    "modeSaveFailed": "无法保存站点模式",
+    "managed": "由 B1Admin 管理 · {{name}}",
+    "deviceSettings": "设备设置",
+    "camera": "扫描摄像头",
+    "cameraFront": "前置",
+    "cameraRear": "后置",
+    "register": "注册站点",
+    "registerHint": "用受管理的设备替换当前工作人员会话。",
+    "registerInstructions": "此模式将使用独立的设备身份。请在 B1Admin 中管理其模式和访问权限。请先处理完所有等候的家庭。",
+    "registerBrowser": "浏览器注册在重新加载后失效。如需长期注册，请使用原生应用。",
+    "name": "站点名称",
+    "registerFailed": "注册失败。请检查网络连接和“Settings Edit”权限。",
+    "registerDevice": "注册设备"
   },
   "steps": {
     "done": "完成",

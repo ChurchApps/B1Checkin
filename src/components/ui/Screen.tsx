@@ -1,5 +1,6 @@
 import { recordActivity, usePrivacyTimer } from "../../hooks/usePrivacyTimer";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { ImageBackground, Modal, Pressable, Text, ScrollView, StyleProp, View, ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCheckinTheme } from "../../context/CheckinThemeContext";
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export const Screen: React.FC<Props> = ({ children, header, footer, overlay, scroll, maxWidth = true, padded = true, onUserActivity, contentStyle }) => {
+  const { t } = useTranslation();
   const theme = useAppTheme();
   const remaining = usePrivacyTimer();
   const activity = () => { recordActivity(); onUserActivity?.(); };
@@ -58,9 +60,9 @@ export const Screen: React.FC<Props> = ({ children, header, footer, overlay, scr
       {remaining > 0 && <Modal transparent visible onRequestClose={activity}>
         <Pressable accessibilityRole="button" onPress={activity} style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: theme.colors.overlay }}>
           <View style={{ padding: 32, backgroundColor: theme.colors.surface, borderRadius: 20, gap: 16 }}>
-            <Text style={theme.type.h2}>Still here?</Text>
-            <Text style={theme.type.bodyLg}>Clearing family details in {remaining} seconds.</Text>
-            <Text style={{ ...theme.type.bodyLg, color: theme.colors.primary }}>Tap to continue</Text>
+            <Text style={theme.type.h2}>{t("activity.stillHere")}</Text>
+            <Text style={theme.type.bodyLg}>{t("activity.clearing", { seconds: remaining })}</Text>
+            <Text style={{ ...theme.type.bodyLg, color: theme.colors.primary }}>{t("activity.continue")}</Text>
           </View>
         </Pressable>
       </Modal>}

@@ -27,7 +27,7 @@ test("start on scanner is off by default and returns to the camera after a check
   await page.getByText("Start on scanner").click();
   await page.getByRole("button", { name: "Back to Kiosk" }).click();
   await expect(page.getByText(SCAN_SUBTITLE).last()).toBeVisible();
-  await page.getByRole("button", { name: "back", exact: true }).last().click();
+  await page.getByRole("button", { name: "Back", exact: true }).last().click();
   await expect(page.getByText(WELCOME_TITLE).last()).toBeVisible({ timeout: 15000 });
 
   await searchSmith(page);
@@ -44,6 +44,6 @@ test("start on scanner is off by default and returns to the camera after a check
   await expect(page.getByText(SCAN_SUBTITLE).last()).toBeVisible({ timeout: 30000 });
 
   // Back leaves the camera for the keypad without reopening it.
-  await page.getByRole("button", { name: "back", exact: true }).last().click();
+  await page.getByRole("button", { name: "Back", exact: true }).last().click();
   await expect(page.getByText(WELCOME_TITLE).last()).toBeVisible({ timeout: 15000 });
 });

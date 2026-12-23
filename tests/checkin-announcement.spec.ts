@@ -73,7 +73,7 @@ test("shows the announcement again for the next lookup, including a live-search 
   await expect(text).toBeHidden();
 
   // Back to lookup, then pick the family from the search-as-you-type list.
-  await page.getByRole("button", { name: "back", exact: true }).last().click();
+  await page.getByRole("button", { name: "Back", exact: true }).last().click();
   await page.getByRole("button", { name: "Back to keypad" }).click();
   await tapDigits(page, "0101");
   const live = page.getByTestId("lookup-live-results");

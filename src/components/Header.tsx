@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Platform, Image, Pressable, StatusBar, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CachedData, screenNavigationProps } from "../helpers";
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const Header = (props: Props) => {
+  const { t } = useTranslation();
   const theme = useAppTheme();
   const insets = useSafeAreaInsets();
   const [status, setStatus] = React.useState("");
@@ -124,11 +126,11 @@ const Header = (props: Props) => {
   );
 
   const indicator = CachedData.serviceId && !props.title ? (
-    <Pressable accessibilityRole="button" accessibilityLabel="printer status" onPress={handlePrinterTap}
+    <Pressable accessibilityRole="button" accessibilityLabel={t("a11y.printerStatus")} onPress={handlePrinterTap}
       style={{ position: "absolute", right: 8, bottom: 4, minHeight: 44, justifyContent: "center", alignItems: "center", paddingHorizontal: 8, borderRadius: 10, backgroundColor: theme.colors.surface }}>
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: getPrinterDotColor() }} />
       <Text style={{ fontSize: 12, color: theme.colors.textSecondary }}>
-        {Platform.OS === "web" ? "Web · no print" : !CachedData.printer?.ipAddress ? "No printer" : status === "Ready" ? "Last print OK" : status === "Error" ? "Print error" : ["Detected", "Not detected", "Scan failed"].includes(status) ? status : "Configured"}
+        {Platform.OS === "web" ? t("printerStatus.web") : !CachedData.printer?.ipAddress ? t("printerStatus.none") : status === "Ready" ? t("printerStatus.lastOk") : status === "Error" ? t("printerStatus.error") : status === "Detected" ? t("printerStatus.detected") : status === "Not detected" ? t("printerStatus.notDetected") : status === "Scan failed" ? t("printerStatus.scanFailed") : t("printerStatus.configured")}
       </Text>
     </Pressable>
   ) : null;

@@ -24,6 +24,18 @@
     "close": "Close",
     "waiting": "{{count}} waiting"
   },
+  "a11y": {
+    "edit": "Edit",
+    "backspace": "Backspace",
+    "close": "Close",
+    "togglePassword": "Toggle password visibility",
+    "printerStatus": "Printer status"
+  },
+  "activity": {
+    "stillHere": "Still here?",
+    "clearing": "Clearing family details in {{seconds}} seconds.",
+    "continue": "Tap to continue"
+  },
   "addGuest": {
     "addButton": "Add Guest",
     "addFailed": "Couldn't add the guest. Please try again.",
@@ -111,7 +123,10 @@
     "success": "Checked out successfully",
     "title": "Check Out",
     "trusted": "Trusted",
-    "whoPickingUp": "Who is picking up?"
+    "whoPickingUp": "Who is picking up?",
+    "confirmTitle": "Confirm pickup",
+    "pickingUp": "Picking up — {{name}}",
+    "confirmCheckout": "Confirm checkout"
   },
   "common": {
     "back": "Back",
@@ -124,6 +139,29 @@
     "retry": "Try again",
     "save": "Save",
     "search": "Search"
+  },
+  "diagnostics": {
+    "title": "Station diagnostics",
+    "subtitle": "Test this station before opening check-in.",
+    "checking": "Checking…",
+    "connected": "Connected",
+    "checkConnection": "Check connection or permissions",
+    "service": "Service",
+    "selectService": "Select a service",
+    "runAgain": "Run checks again",
+    "camera": "Camera",
+    "testCamera": "Test camera",
+    "notTested": "Not tested",
+    "starting": "Starting…",
+    "previewOpened": "Preview opened",
+    "cameraUnavailable": "Camera unavailable",
+    "permissionDenied": "Permission denied",
+    "labelPrinter": "Label printer",
+    "nativeOnly": "Requires the native app",
+    "noPrinter": "No printer selected",
+    "printTest": "Print test label",
+    "unconfirmed": "Unconfirmed",
+    "driverConfirmed": "Driver confirmed · check label"
   },
   "editPerson": {
     "birthDate": "Birth Date",
@@ -214,6 +252,23 @@
     "tooManyAttempts": "Too many failed attempts. Please wait.",
     "wrongPin": "Incorrect PIN. Please try again."
   },
+  "print": {
+    "attention": "Labels need attention",
+    "nativeOnly": "Printing requires a native station. Ask a volunteer for help.",
+    "checkPrinter": "Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again.",
+    "retry": "Retry printing",
+    "skip": "Continue without printing"
+  },
+  "printerStatus": {
+    "web": "Web · no print",
+    "none": "No printer",
+    "lastOk": "Last print OK",
+    "error": "Print error",
+    "detected": "Detected",
+    "notDetected": "Not detected",
+    "scanFailed": "Scan failed",
+    "configured": "Configured"
+  },
   "printers": {
     "diagnostics": "Diagnostics",
     "enterIp": "Enter IP address",
@@ -289,6 +344,28 @@
     "initializing": "Initializing...",
     "loadingChurch": "Loading church data...",
     "loggingIn": "Logging in..."
+  },
+  "station": {
+    "mode": "Station mode",
+    "selfTitle": "Self Check-in",
+    "selfDetail": "Families check themselves in and print labels.",
+    "assistedTitle": "Assisted Check-in",
+    "assistedDetail": "Help families, manage waiting arrivals and handle pickups.",
+    "checkoutTitle": "Checkout",
+    "checkoutDetail": "Verify pickups and return to the code keypad.",
+    "modeSaveFailed": "Could not save station mode",
+    "managed": "Managed in B1Admin · {{name}}",
+    "deviceSettings": "Device settings",
+    "camera": "Scanner camera",
+    "cameraFront": "Front",
+    "cameraRear": "Rear",
+    "register": "Register station",
+    "registerHint": "Replace this staff session with a managed device.",
+    "registerInstructions": "Use this mode with a separate device identity. Manage its mode and access in B1Admin. Finish any waiting arrivals first.",
+    "registerBrowser": "Browser registration lasts until reload. Use the native app for persistent registration.",
+    "name": "Station name",
+    "registerFailed": "Registration failed. Check the connection and Settings Edit permission.",
+    "registerDevice": "Register device"
   },
   "steps": {
     "done": "Done",

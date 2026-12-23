@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Editar",
+    "backspace": "Borrar",
+    "close": "Cerrar",
+    "togglePassword": "Mostrar u ocultar contraseña",
+    "printerStatus": "Estado de la impresora"
+  },
+  "activity": {
+    "stillHere": "¿Sigue ahí?",
+    "clearing": "Los datos de la familia se borrarán en {{seconds}} segundos.",
+    "continue": "Toque para continuar"
+  },
   "addGuest": {
     "addButton": "Agregar Invitado",
     "addFailed": "No se pudo agregar al invitado. Por favor intente de nuevo.",
@@ -33,18 +45,35 @@
     "returning": "Volviendo al inicio…"
   },
   "checkout": {
+    "backToCode": "Ingresar código",
     "checkingOut": "Registrando salida",
     "checkoutFailed": "No se pudo registrar la salida. Por favor intente de nuevo.",
     "codeNotFound": "Ningún registro activo coincide con ese código. Por favor intente de nuevo.",
     "confirm": "Registrar salida",
+    "confirmCheckout": "Confirmar salida",
+    "confirmTitle": "Confirmar recogida",
     "lookupError": "No se pudo buscar ese código. Por favor intente de nuevo.",
+    "newSearch": "Nueva búsqueda",
+    "noActive": "Nadie de este hogar está registrado en este momento.",
+    "notAuthorizedMessage": "{{name}} está marcado como no autorizado para recoger. Siga su procedimiento de seguridad infantil.",
+    "notAuthorizedTitle": "No autorizado para recoger",
+    "nothingToPrint": "No hay etiquetas para imprimir.",
     "other": "Otra persona",
     "otherNamePlaceholder": "Ingrese el nombre",
+    "override": "Autorizar de todos modos",
+    "pickingUp": "Recoge — {{name}}",
+    "reprint": "Reimprimir etiquetas",
+    "reprinted": "Etiquetas enviadas a la impresora",
+    "reprintFailed": "No se pudieron reimprimir las etiquetas.",
     "scan": "Escanear",
     "scanTitle": "Escanear código de recogida",
+    "searchByName": "Buscar por nombre",
+    "searchSubtitle": "Busque a la familia por apellido o teléfono",
+    "selectChild": "Seleccione al menos un niño para la salida.",
     "subtitle": "Ingrese o escanee el código de seguridad",
     "success": "Salida registrada correctamente",
     "title": "Salida",
+    "trusted": "De confianza",
     "whoPickingUp": "¿Quién va a recoger?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Intentar de nuevo",
     "save": "Save",
     "search": "Buscar"
+  },
+  "diagnostics": {
+    "title": "Diagnóstico de la estación",
+    "subtitle": "Pruebe esta estación antes de abrir el registro.",
+    "checking": "Comprobando…",
+    "connected": "Conectado",
+    "checkConnection": "Revise la conexión o los permisos",
+    "service": "Servicio",
+    "selectService": "Seleccione un servicio",
+    "runAgain": "Repetir comprobaciones",
+    "camera": "Cámara",
+    "testCamera": "Probar cámara",
+    "notTested": "Sin probar",
+    "starting": "Iniciando…",
+    "previewOpened": "Vista previa abierta",
+    "cameraUnavailable": "Cámara no disponible",
+    "permissionDenied": "Permiso denegado",
+    "labelPrinter": "Impresora de etiquetas",
+    "nativeOnly": "Requiere la app nativa",
+    "noPrinter": "Ninguna impresora seleccionada",
+    "printTest": "Imprimir etiqueta de prueba",
+    "unconfirmed": "Sin confirmar",
+    "driverConfirmed": "Confirmado por el controlador · revise la etiqueta"
   },
   "editPerson": {
     "birthDate": "Fecha de nacimiento",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "Demasiados intentos fallidos. Por favor espere.",
     "wrongPin": "PIN incorrecto. Por favor intente de nuevo."
   },
+  "print": {
+    "attention": "Las etiquetas necesitan atención",
+    "nativeOnly": "Para imprimir se necesita una estación con la app nativa. Pida ayuda a un voluntario.",
+    "checkPrinter": "Revise la impresora antes de reintentar. Es posible que algunas etiquetas ya se hayan impreso. Al reintentar se envía de nuevo el juego completo.",
+    "retry": "Reintentar impresión",
+    "skip": "Continuar sin imprimir"
+  },
+  "printerStatus": {
+    "web": "Web · sin impresión",
+    "none": "Sin impresora",
+    "lastOk": "Última impresión correcta",
+    "error": "Error de impresión",
+    "detected": "Detectada",
+    "notDetected": "No detectada",
+    "scanFailed": "Error al buscar",
+    "configured": "Configurada"
+  },
   "printers": {
     "diagnostics": "Diagnóstico",
     "noPrinter": "Sin Impresora",
@@ -183,6 +252,28 @@
     "initializing": "Inicializando...",
     "loadingChurch": "Cargando datos de la iglesia...",
     "loggingIn": "Iniciando sesión..."
+  },
+  "station": {
+    "mode": "Modo de estación",
+    "selfTitle": "Autorregistro",
+    "selfDetail": "Las familias se registran solas e imprimen etiquetas.",
+    "assistedTitle": "Registro asistido",
+    "assistedDetail": "Ayude a las familias, gestione las llegadas en espera y atienda las recogidas.",
+    "checkoutTitle": "Salida",
+    "checkoutDetail": "Verifique las recogidas y vuelva al teclado de códigos.",
+    "modeSaveFailed": "No se pudo guardar el modo de estación",
+    "managed": "Administrado en B1Admin · {{name}}",
+    "deviceSettings": "Ajustes del dispositivo",
+    "camera": "Cámara del escáner",
+    "cameraFront": "Frontal",
+    "cameraRear": "Trasera",
+    "register": "Registrar estación",
+    "registerHint": "Reemplace esta sesión del personal por un dispositivo administrado.",
+    "registerInstructions": "Use este modo con una identidad de dispositivo propia. Administre su modo y acceso en B1Admin. Primero termine las llegadas en espera.",
+    "registerBrowser": "El registro en el navegador dura hasta recargar la página. Use la app nativa para un registro permanente.",
+    "name": "Nombre de la estación",
+    "registerFailed": "Error al registrar. Revise la conexión y el permiso «Settings Edit».",
+    "registerDevice": "Registrar dispositivo"
   },
   "steps": {
     "done": "Listo",
