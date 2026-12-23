@@ -295,6 +295,7 @@
     "title": "Hlela i-PIN Yemphatsi"
   },
   "splash": {
+    "cantConnect": "Ayikwati kuchumana. Iyazama futsi...",
     "checkingUpdates": "Kuhlolwa tibuyeketo...",
     "downloadingUpdate": "Kulanda sibuyeketo...",
     "initializing": "Kucalwa...",

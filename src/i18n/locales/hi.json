@@ -247,6 +247,7 @@
     "title": "एडमिन PIN सेट करें"
   },
   "splash": {
+    "cantConnect": "कनेक्ट नहीं हो पा रहा है। फिर से कोशिश की जा रही है...",
     "checkingUpdates": "अपडेट जांच रहा है...",
     "downloadingUpdate": "अपडेट डाउनलोड हो रहा है...",
     "initializing": "आरंभ हो रहा है...",

@@ -247,6 +247,7 @@
     "title": "Ställ in admin-PIN"
   },
   "splash": {
+    "cantConnect": "Kan inte ansluta. Försöker igen...",
     "checkingUpdates": "Söker efter uppdateringar...",
     "downloadingUpdate": "Laddar ner uppdatering...",
     "initializing": "Initierar...",

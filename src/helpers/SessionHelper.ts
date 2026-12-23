@@ -100,7 +100,9 @@ export class SessionHelper {
     await AsyncStorage.multiRemove([...LEFTOVER, "@StationMode"]);
   }
 
-  static async restore(): Promise<LoginUserChurchInterface[] | null> {
+  // Only an answer from the Api can end a saved session. "offline" means nothing was decided and the
+  // saved credential is untouched: signing in would erase a station's registration.
+  static async restore(): Promise<LoginUserChurchInterface[] | null | "offline"> {
     const store = await secure();
     const raw = await store?.getItemAsync(DEVICE_KEY);
     if (raw) {
@@ -109,12 +111,15 @@ export class SessionHelper {
       ApiHelper.setDefaultPermissions(saved.key);
       try {
         const info = await ApiHelper.get("/apiKeys/station", "MembershipApi");
-        if (info?.id !== saved.id || info.churchId !== saved.church.id) throw new Error("Station unavailable");
+        // A Wi-Fi sign-in page also answers with success, but not with a station.
+        if (!info?.id) throw new Error("Unexpected response");
+        if (info.id !== saved.id || info.churchId !== saved.church.id) throw new Error("Station unavailable");
         this.useDevice(saved.church, saved.key, info);
         return this.churches;
       } catch (e) {
         ApiHelper.clearPermissions();
         if (/HTTP 40[13]/.test(String(e))) await store?.deleteItemAsync(DEVICE_KEY);
+        else if (!/Station unavailable/.test(String(e))) return "offline";
         return null;
       }
     }
@@ -143,9 +148,15 @@ export class SessionHelper {
     return null;
   }
 
-  private static async loginWithJwt(jwt: string): Promise<LoginUserChurchInterface[] | null> {
+  private static async loginWithJwt(jwt: string): Promise<LoginUserChurchInterface[] | null | "offline"> {
+    let data: LoginResponseInterface;
     try {
-      const data: LoginResponseInterface = await ApiHelper.postAnonymous("/users/login", { jwt }, "MembershipApi");
+      data = await ApiHelper.postAnonymous("/users/login", { jwt }, "MembershipApi");
+    } catch (e) {
+      return /HTTP 4\d\d/.test(String(e)) ? null : "offline";
+    }
+    if (typeof data !== "object") return "offline";
+    try {
       if (data.errors?.length || !data.user?.jwt) return null;
       const churches = this.filterChurches(data.userChurches);
       await this.save(data.user.jwt, data.user.email || (await AsyncStorage.getItem("@Email")) || "", churches, data.user.id);

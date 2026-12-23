@@ -247,6 +247,7 @@
     "title": "设置管理员PIN"
   },
   "splash": {
+    "cantConnect": "无法连接，正在重试...",
     "checkingUpdates": "检查更新中...",
     "downloadingUpdate": "下载更新中...",
     "initializing": "初始化中...",

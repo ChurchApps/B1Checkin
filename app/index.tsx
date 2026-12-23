@@ -33,8 +33,14 @@ export default function Splash() {
   const navigationState = useRootNavigationState();
   const hasNavigated = useRef(false);
   const pendingNavigation = useRef<string | null>(null);
+  const mounted = useRef(true);
 
   const isNavigationReady = navigationState?.key != null;
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   const safeNavigate = useCallback((path: string) => {
     if (hasNavigated.current) return;
@@ -132,7 +138,13 @@ export default function Splash() {
       }
 
       setStatusMessage(t("splash.loggingIn"));
-      const churches = await SessionHelper.restore();
+      let churches = await SessionHelper.restore();
+      while (churches === "offline") {
+        setStatusMessage(t("splash.cantConnect"));
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        if (!mounted.current) return;
+        churches = await SessionHelper.restore();
+      }
       if (!churches) {
         safeNavigate("/login");
         return;
@@ -173,7 +185,7 @@ export default function Splash() {
       </Animated.View>
       <View style={{ alignItems: "center", gap: 16 }}>
         <IndeterminateBar />
-        <Text style={{ fontSize: 15, fontFamily: fonts.regular, color: palette.ink3 }}>{statusMessage}</Text>
+        <Text style={{ fontSize: 15, fontFamily: fonts.regular, color: palette.ink3, textAlign: "center", paddingHorizontal: 24 }}>{statusMessage}</Text>
       </View>
     </View>
   );

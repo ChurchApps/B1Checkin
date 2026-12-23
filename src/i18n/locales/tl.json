@@ -247,6 +247,7 @@
     "title": "Itakda ang Admin PIN"
   },
   "splash": {
+    "cantConnect": "Hindi makakonekta. Sinusubukang muli...",
     "checkingUpdates": "Sinusuri ang mga update...",
     "downloadingUpdate": "Dina-download ang update...",
     "initializing": "Nagsisimula...",

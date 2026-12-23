@@ -247,6 +247,7 @@
     "title": "Nastavit administrátorský PIN"
   },
   "splash": {
+    "cantConnect": "Nelze se připojit. Zkouším to znovu...",
     "checkingUpdates": "Kontrola aktualizací...",
     "downloadingUpdate": "Stahování aktualizace...",
     "initializing": "Inicializace...",

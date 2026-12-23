@@ -247,6 +247,7 @@
     "title": "Imposta PIN Admin"
   },
   "splash": {
+    "cantConnect": "Impossibile connettersi. Nuovo tentativo...",
     "checkingUpdates": "Verifica aggiornamenti...",
     "downloadingUpdate": "Download aggiornamento...",
     "initializing": "Inizializzazione...",

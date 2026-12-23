@@ -247,6 +247,7 @@
     "title": "Definir PIN de Admin"
   },
   "splash": {
+    "cantConnect": "Não foi possível conectar. Tentando novamente...",
     "checkingUpdates": "Verificando atualizações...",
     "downloadingUpdate": "Baixando atualização...",
     "initializing": "Inicializando...",

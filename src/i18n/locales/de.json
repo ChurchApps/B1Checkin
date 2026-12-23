@@ -247,6 +247,7 @@
     "title": "Admin-PIN festlegen"
   },
   "splash": {
+    "cantConnect": "Keine Verbindung. Neuer Versuch...",
     "checkingUpdates": "Suche nach Updates...",
     "downloadingUpdate": "Lade Update herunter...",
     "initializing": "Wird initialisiert...",

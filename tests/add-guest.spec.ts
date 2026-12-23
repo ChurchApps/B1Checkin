@@ -44,3 +44,25 @@ test("Add Guest saves the guest's email", async ({ page, request }) => {
   const full = await (await request.get(BASE + "/membership/people/" + guest.id, { headers: { Authorization: "Bearer " + membership } })).json();
   expect(full.contactInfo.email).toBe("zebulun.guest@example.com");
 });
+
+test("Add Guest never reuses a similar name from another household", async ({ page, request }) => {
+  const { membership } = await apiLogin(request);
+  const headers = { Authorization: "Bearer " + membership };
+  const other = (first: string) => ({ name: { first, last: LAST, display: first + " " + LAST }, contactInfo: {}, membershipStatus: "Visitor" });
+  const created = await (await request.post(BASE + "/membership/people", { headers, data: [other("Mc" + FIRST), other(FIRST)] })).json();
+  const others = created.map((p: any) => p.id);
+
+  await startKiosk(page);
+  await searchSmith(page);
+  await page.getByRole("button", { name: /John Smith/ }).click();
+  await page.getByRole("button", { name: "Add a Guest" }).click();
+  await page.getByPlaceholder("Enter first name").fill(FIRST);
+  await page.getByPlaceholder("Enter last name").fill(LAST);
+  await page.getByRole("button", { name: "Add Guest", exact: true }).click();
+  await expect(page.getByRole("button", { name: new RegExp(FIRST + " " + LAST) }).first()).toBeVisible({ timeout: 30000 });
+
+  const added = (await findGuests(request, membership)).filter(p => !others.includes(p.id));
+  expect(added).toHaveLength(1);
+  const [john] = await (await request.get(BASE + "/membership/people/search?term=" + encodeURIComponent("John Smith"), { headers })).json();
+  expect(added[0].householdId).toBe(john.householdId);
+});

@@ -247,6 +247,7 @@
     "title": "Sett admin-PIN"
   },
   "splash": {
+    "cantConnect": "Kan ikke koble til. Prøver på nytt...",
     "checkingUpdates": "Sjekker for oppdateringer...",
     "downloadingUpdate": "Laster ned oppdatering...",
     "initializing": "Initialiserer...",
