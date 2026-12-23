@@ -83,7 +83,7 @@ const MemberList = (props: Props) => {
             </View>
           </View>
           {CachedData.stationMode === "manned" && !CachedData.device && (
-            <Pressable accessibilityRole="button" accessibilityLabel="edit" hitSlop={8} onPress={() => setEditPersonId(person.id || null)}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t("a11y.edit")} hitSlop={8} onPress={() => setEditPersonId(person.id || null)}>
               <MaterialIcons name="edit" size={26} color={theme.colors.textMuted} />
             </Pressable>
           )}

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, StyleProp, Text, View, ViewStyle } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
@@ -57,6 +58,7 @@ interface Props {
 }
 
 export const NumberPad: React.FC<Props> = ({ onDigit, onBackspace, onClear, bottomLeft, keyHeight = 88, style }) => {
+  const { t } = useTranslation();
   const theme = useAppTheme();
   const gap = theme.spacing.md;
   const rows = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]];
@@ -86,7 +88,7 @@ export const NumberPad: React.FC<Props> = ({ onDigit, onBackspace, onClear, bott
         <PadKey height={keyHeight} onPress={() => onDigit("0")} accessibilityLabel="0">
           <Text style={{ fontSize: 32, fontFamily: theme.fonts.medium, color: theme.colors.textPrimary }}>0</Text>
         </PadKey>
-        <PadKey height={keyHeight} onPress={onBackspace} onLongPress={onClear} accessibilityLabel="backspace" flat>
+        <PadKey height={keyHeight} onPress={onBackspace} onLongPress={onClear} accessibilityLabel={t("a11y.backspace")} flat>
           <MaterialIcons name="backspace" size={28} color={theme.colors.textSecondary} />
         </PadKey>
       </View>

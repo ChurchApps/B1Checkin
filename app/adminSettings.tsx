@@ -30,9 +30,9 @@ const AdminSettings = (props: Props) => {
   const [saving, setSaving] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
   const modes = [
-    { value: "self", title: "Self Check-in", detail: "Families check themselves in and print labels." },
-    { value: "manned", title: "Assisted Check-in", detail: "Help families, manage waiting arrivals and handle pickups." },
-    { value: "checkout", title: "Checkout", detail: "Verify pickups and return to the code keypad." }
+    { value: "self", title: t("station.selfTitle"), detail: t("station.selfDetail") },
+    { value: "manned", title: t("station.assistedTitle"), detail: t("station.assistedDetail") },
+    { value: "checkout", title: t("station.checkoutTitle"), detail: t("station.checkoutDetail") }
   ] as const;
   const [startOnScanner, setStartOnScanner] = React.useState(CachedData.startOnScanner);
   const leave = () => {
@@ -48,7 +48,7 @@ const AdminSettings = (props: Props) => {
       await AsyncStorage.setItem("@StationMode", next);
       CachedData.stationMode = next;
       setMode(next);
-    } catch { Toast.show("Could not save station mode", "error"); } finally { setSaving(false); }
+    } catch { Toast.show(t("station.modeSaveFailed"), "error"); } finally { setSaving(false); }
   };
 
   const enroll = async () => {
@@ -91,7 +91,7 @@ const AdminSettings = (props: Props) => {
   const menuItems: { icon: IconName; label: string; onPress: () => void; destructive?: boolean }[] = [
     { icon: "swap-horiz", label: t("admin.changeService"), onPress: () => router.replace("/services") },
     { icon: "print", label: t("admin.changePrinter"), onPress: () => router.navigate("/printers") },
-    { icon: "fact-check", label: "Station diagnostics", onPress: () => router.navigate("/diagnostics") },
+    { icon: "fact-check", label: t("diagnostics.title"), onPress: () => router.navigate("/diagnostics") },
     { icon: "lock-outline", label: CachedData.kioskPin ? t("admin.changePin") : t("admin.setPin"), onPress: () => setShowChangePinModal(true) }
   ];
 
@@ -107,7 +107,7 @@ const AdminSettings = (props: Props) => {
     <>
       <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} footer={footer} scroll>
         <Subheader compact title={t("admin.title")} subtitle={t("admin.subtitle")} />
-        <Text style={{ ...theme.type.h2, marginBottom: theme.spacing.md }}>Station mode</Text>
+        <Text style={{ ...theme.type.h2, marginBottom: theme.spacing.md }}>{t("station.mode")}</Text>
         {modes.map(item => <Pressable key={item.value} accessibilityRole="radio" accessibilityLabel={item.title}
           accessibilityState={{ checked: item.value === mode }} disabled={!!CachedData.device || saving}
           onPress={() => changeMode(item.value)}
@@ -118,8 +118,8 @@ const AdminSettings = (props: Props) => {
             <Text style={{ ...theme.type.body, color: theme.colors.textSecondary }}>{item.detail}</Text>
           </View>
         </Pressable>)}
-        {!!CachedData.device && <Text style={theme.type.body}>Managed in B1Admin · {CachedData.device.name}</Text>}
-        <Text style={{ ...theme.type.h2, marginVertical: theme.spacing.md }}>Device settings</Text>
+        {!!CachedData.device && <Text style={theme.type.body}>{t("station.managed", { name: CachedData.device.name })}</Text>}
+        <Text style={{ ...theme.type.h2, marginVertical: theme.spacing.md }}>{t("station.deviceSettings")}</Text>
         {menuItems.map((item, index) => (
           <ListRow
             key={index}
@@ -130,7 +130,7 @@ const AdminSettings = (props: Props) => {
             style={{ marginBottom: theme.spacing.sm }}
           />
         ))}
-        <ListRow title="Scanner camera" subtitle={camera === "front" ? "Front" : "Rear"} left={getIconCircle("photo-camera")}
+        <ListRow title={t("station.camera")} subtitle={camera === "front" ? t("station.cameraFront") : t("station.cameraRear")} left={getIconCircle("photo-camera")}
           right="chevron" style={{ marginBottom: 8 }}
           onPress={async () => {
             const next = camera === "front" ? "back" : "front";
@@ -146,7 +146,7 @@ const AdminSettings = (props: Props) => {
           onPress={() => toggleStartOnScanner(!startOnScanner)}
           style={{ marginBottom: theme.spacing.sm }}
         />}
-        {!CachedData.device && <ListRow title="Register station" subtitle="Replace this staff session with a managed device." left={getIconCircle("devices")}
+        {!CachedData.device && <ListRow title={t("station.register")} subtitle={t("station.registerHint")} left={getIconCircle("devices")}
           right="chevron" onPress={() => setEnrollOpen(true)} />}
         <View style={{ height: theme.spacing.lg }} />
         <ListRow
@@ -175,12 +175,12 @@ const AdminSettings = (props: Props) => {
 
       <Sheet visible={enrollOpen} onClose={() => setEnrollOpen(false)} dismissible={!saving}>
         <View style={{ gap: 16 }}>
-          <Text style={theme.type.h2}>Register station</Text>
-          <Text style={theme.type.bodyLg}>Use this mode with a separate device identity. Manage its mode and access in B1Admin. Finish any waiting arrivals first.</Text>
-          {Platform.OS === "web" && <Text>Browser registration lasts until reload. Use the native app for persistent registration.</Text>}
-          <TextField placeholder="Station name" maxLength={60} value={deviceName} onChangeText={setDeviceName} />
-          {failed && <Text style={{ color: theme.colors.danger }}>Registration failed. Check the connection and Settings Edit permission.</Text>}
-          <Button label="Register device" loading={saving} disabled={!deviceName.trim()} onPress={enroll} />
+          <Text style={theme.type.h2}>{t("station.register")}</Text>
+          <Text style={theme.type.bodyLg}>{t("station.registerInstructions")}</Text>
+          {Platform.OS === "web" && <Text>{t("station.registerBrowser")}</Text>}
+          <TextField placeholder={t("station.name")} maxLength={60} value={deviceName} onChangeText={setDeviceName} />
+          {failed && <Text style={{ color: theme.colors.danger }}>{t("station.registerFailed")}</Text>}
+          <Button label={t("station.registerDevice")} loading={saving} disabled={!deviceName.trim()} onPress={enroll} />
           <Button label={t("common.cancel")} variant="ghost" disabled={saving} onPress={() => setEnrollOpen(false)} />
         </View>
       </Sheet>

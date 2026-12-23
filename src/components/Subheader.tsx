@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useAppTheme } from "../theme";
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const Subheader = (props: Props) => {
+  const { t } = useTranslation();
   const theme = useAppTheme();
   const titleSize = props.compact ? 24 : 30;
   const titleFont = props.compact ? theme.fonts.semibold : theme.fonts.bold;
@@ -22,7 +24,7 @@ const Subheader = (props: Props) => {
       {props.onBack && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="back"
+          accessibilityLabel={t("common.back")}
           onPress={props.onBack}
           style={({ pressed }) => ({
             width: 48,

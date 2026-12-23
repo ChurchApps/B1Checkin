@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Bearbeiten",
+    "backspace": "Rücktaste",
+    "close": "Schließen",
+    "togglePassword": "Passwort ein- oder ausblenden",
+    "printerStatus": "Druckerstatus"
+  },
+  "activity": {
+    "stillHere": "Noch da?",
+    "clearing": "Familiendaten werden in {{seconds}} Sekunden gelöscht.",
+    "continue": "Zum Fortfahren tippen"
+  },
   "addGuest": {
     "addButton": "Gast hinzufügen",
     "addFailed": "Der Gast konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",
@@ -33,18 +45,35 @@
     "returning": "Zurück zum Start…"
   },
   "checkout": {
+    "backToCode": "Stattdessen Code eingeben",
     "checkingOut": "Wird ausgecheckt",
     "checkoutFailed": "Auschecken nicht möglich. Bitte versuchen Sie es erneut.",
     "codeNotFound": "Kein aktiver Check-in passt zu diesem Code. Bitte versuchen Sie es erneut.",
     "confirm": "Auschecken",
+    "confirmCheckout": "Check-out bestätigen",
+    "confirmTitle": "Abholung bestätigen",
     "lookupError": "Code konnte nicht gefunden werden. Bitte versuchen Sie es erneut.",
+    "newSearch": "Neue Suche",
+    "noActive": "Aus diesem Haushalt ist derzeit niemand eingecheckt.",
+    "notAuthorizedMessage": "{{name}} ist als nicht abholberechtigt markiert. Befolgen Sie Ihr Kinderschutzverfahren.",
+    "notAuthorizedTitle": "Nicht abholberechtigt",
+    "nothingToPrint": "Keine Etiketten zu drucken.",
     "other": "Andere Person",
     "otherNamePlaceholder": "Namen eingeben",
+    "override": "Trotzdem fortfahren",
+    "pickingUp": "Abholung durch — {{name}}",
+    "reprint": "Etiketten erneut drucken",
+    "reprinted": "Etiketten an den Drucker gesendet",
+    "reprintFailed": "Etiketten konnten nicht erneut gedruckt werden.",
     "scan": "Scannen",
     "scanTitle": "Abholcode scannen",
+    "searchByName": "Nach Namen suchen",
+    "searchSubtitle": "Familie über Nachnamen oder Telefon finden",
+    "selectChild": "Wählen Sie mindestens ein Kind zum Auschecken aus.",
     "subtitle": "Sicherheitscode eingeben oder scannen",
     "success": "Erfolgreich ausgecheckt",
     "title": "Auschecken",
+    "trusted": "Vertrauensperson",
     "whoPickingUp": "Wer holt ab?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Erneut versuchen",
     "save": "Save",
     "search": "Suchen"
+  },
+  "diagnostics": {
+    "title": "Stationsdiagnose",
+    "subtitle": "Testen Sie diese Station, bevor der Check-in beginnt.",
+    "checking": "Wird geprüft…",
+    "connected": "Verbunden",
+    "checkConnection": "Verbindung oder Berechtigungen prüfen",
+    "service": "Gottesdienst",
+    "selectService": "Gottesdienst auswählen",
+    "runAgain": "Prüfungen erneut ausführen",
+    "camera": "Kamera",
+    "testCamera": "Kamera testen",
+    "notTested": "Nicht getestet",
+    "starting": "Wird gestartet…",
+    "previewOpened": "Vorschau geöffnet",
+    "cameraUnavailable": "Kamera nicht verfügbar",
+    "permissionDenied": "Zugriff verweigert",
+    "labelPrinter": "Etikettendrucker",
+    "nativeOnly": "Erfordert die native App",
+    "noPrinter": "Kein Drucker ausgewählt",
+    "printTest": "Testetikett drucken",
+    "unconfirmed": "Nicht bestätigt",
+    "driverConfirmed": "Vom Treiber bestätigt · Etikett prüfen"
   },
   "editPerson": {
     "birthDate": "Geburtsdatum",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "Zu viele Fehlversuche. Bitte warten.",
     "wrongPin": "Falscher PIN. Bitte erneut versuchen."
   },
+  "print": {
+    "attention": "Etiketten benötigen Aufmerksamkeit",
+    "nativeOnly": "Zum Drucken ist eine Station mit nativer App nötig. Bitten Sie einen Helfer um Unterstützung.",
+    "checkPrinter": "Prüfen Sie den Drucker, bevor Sie es erneut versuchen. Einige Etiketten wurden möglicherweise schon gedruckt. Beim erneuten Versuch wird der ganze Satz noch einmal gesendet.",
+    "retry": "Erneut drucken",
+    "skip": "Ohne Drucken fortfahren"
+  },
+  "printerStatus": {
+    "web": "Web · kein Druck",
+    "none": "Kein Drucker",
+    "lastOk": "Letzter Druck OK",
+    "error": "Druckfehler",
+    "detected": "Erkannt",
+    "notDetected": "Nicht erkannt",
+    "scanFailed": "Suche fehlgeschlagen",
+    "configured": "Eingerichtet"
+  },
   "printers": {
     "diagnostics": "Diagnose",
     "noPrinter": "Kein Drucker",
@@ -184,6 +253,28 @@
     "initializing": "Wird initialisiert...",
     "loadingChurch": "Lade Kirchendaten...",
     "loggingIn": "Melde an..."
+  },
+  "station": {
+    "mode": "Stationsmodus",
+    "selfTitle": "Selbst-Check-in",
+    "selfDetail": "Familien checken sich selbst ein und drucken Etiketten.",
+    "assistedTitle": "Betreuter Check-in",
+    "assistedDetail": "Familien helfen, wartende Ankünfte verwalten und Abholungen abwickeln.",
+    "checkoutTitle": "Check-out",
+    "checkoutDetail": "Abholungen prüfen und zum Code-Tastenfeld zurückkehren.",
+    "modeSaveFailed": "Stationsmodus konnte nicht gespeichert werden",
+    "managed": "Verwaltet in B1Admin · {{name}}",
+    "deviceSettings": "Geräteeinstellungen",
+    "camera": "Scannerkamera",
+    "cameraFront": "Vorne",
+    "cameraRear": "Hinten",
+    "register": "Station registrieren",
+    "registerHint": "Diese Mitarbeitersitzung durch ein verwaltetes Gerät ersetzen.",
+    "registerInstructions": "Diesen Modus mit einer eigenen Geräteidentität verwenden. Modus und Zugriff werden in B1Admin verwaltet. Schließen Sie zuerst alle wartenden Ankünfte ab.",
+    "registerBrowser": "Die Registrierung im Browser gilt nur bis zum Neuladen. Für eine dauerhafte Registrierung die native App verwenden.",
+    "name": "Stationsname",
+    "registerFailed": "Registrierung fehlgeschlagen. Prüfen Sie die Verbindung und die Berechtigung „Settings Edit“.",
+    "registerDevice": "Gerät registrieren"
   },
   "steps": {
     "done": "Fertig",

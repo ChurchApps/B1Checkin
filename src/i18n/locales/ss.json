@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Hlela",
+    "backspace": "Cisha",
+    "close": "Vala",
+    "togglePassword": "Khombisa nobe ufihle iphasiwedi",
+    "printerStatus": "Simo sephrinta"
+  },
+  "activity": {
+    "stillHere": "Usekhona?",
+    "clearing": "Imininingwane yemndeni itakwesulwa emizuzwaneni le-{{seconds}}.",
+    "continue": "Tsintsa kute uchubeke"
+  },
   "addGuest": {
     "addButton": "Engeta Sivakashi",
     "addFailed": "Kwehlulekile kwengeta sivakashi. Sicela uzame futsi.",
@@ -48,11 +60,16 @@
     "warnTitle": "Sicwayiso Selinani Lemavolontiya"
   },
   "checkout": {
+    "backToCode": "Faka ikhodi esikhundleni saloko",
     "checkingOut": "Kuphuma",
     "checkoutFailed": "Kwehlulekile kuphuma. Sicela uzame futsi.",
     "codeNotFound": "Akukho kubhalisa lokusebentako lokuhambelana naleliskhodi. Sicela uzame futsi.",
     "confirm": "Phuma",
+    "confirmCheckout": "Cinisekisa kuphuma",
+    "confirmTitle": "Cinisekisa kulandvwa",
     "lookupError": "Kwehlulekile kufuna leliskhodi. Sicela uzame futsi.",
+    "newSearch": "Kusesha lokusha",
+    "noActive": "Kute lobhalisiwe kulelikhaya nyalo.",
     "noProvider": "Akukho sikhungo se-SMS lesihlelwe — sihlele ku-B1Admin ngaphansi kwetilungiselelo teTexting.",
     "notAuthorizedMessage": "{{name}} umakiwe njengalongavunyelwe kutsatfwa. Landzela inchubo yakho yekuphepha kwebantfwana.",
     "notAuthorizedTitle": "Akavunyelwe Kutsatfwa",
@@ -67,11 +84,15 @@
     "pagePresetRoom": "Sicela wete ku-{{room}}.",
     "pageSend": "Tfumela umlayeto lokhetsekile",
     "pageSent": "Kutfunyelwe kumafoni la-{{sent}}. La-{{skipped}} atjiyiwe.",
+    "pickingUp": "Lolandzako — {{name}}",
     "reprint": "Phrinta kabusha emalebula",
-    "reprintFailed": "Kwehlulekile kuphrinta kabusha emalebula.",
     "reprinted": "Emalebula atfunyelwe kuphrinta",
+    "reprintFailed": "Kwehlulekile kuphrinta kabusha emalebula.",
     "scan": "Skena",
     "scanTitle": "Skena ikhodi yekutsatsa",
+    "searchByName": "Sesha ngeligama",
+    "searchSubtitle": "Tfola umndeni ngesibongo nobe ngelucingo",
+    "selectChild": "Khetsa lokungenani umntfwana munye lotawuphuma.",
     "subtitle": "Faka noma skena liskhodi lekuphepha",
     "success": "Kuphume ngempumelelo",
     "title": "Kuphuma",
@@ -89,6 +110,29 @@
     "retry": "Zama futsi",
     "save": "Gcina",
     "search": "Sesha"
+  },
+  "diagnostics": {
+    "title": "Kuhlolwa kwesikhungo",
+    "subtitle": "Hlola lesikhungo ngaphambi kwekuvula kubhalisa.",
+    "checking": "Kuyahlolwa…",
+    "connected": "Kuchumene",
+    "checkConnection": "Hlola kuchumana nobe timvumo",
+    "service": "Inkonzo",
+    "selectService": "Khetsa inkonzo",
+    "runAgain": "Hlola futsi",
+    "camera": "Ikhamera",
+    "testCamera": "Hlola ikhamera",
+    "notTested": "Akukahlolwa",
+    "starting": "Kuyacalwa…",
+    "previewOpened": "Kubuka kucala kuvuliwe",
+    "cameraUnavailable": "Ikhamera ayitfolakali",
+    "permissionDenied": "Imvumo yaliwe",
+    "labelPrinter": "Iphrinta yemalebula",
+    "nativeOnly": "Kudzingeka i-app yedivayisi",
+    "noPrinter": "Akukakhetfwa iphrinta",
+    "printTest": "Phrinta ilebula yekuhlola",
+    "unconfirmed": "Akukacinisekiswa",
+    "driverConfirmed": "Kucinisekiswe yi-driver · hlola ilebula"
   },
   "editPerson": {
     "birthDate": "Lusuku Lekutalwa",
@@ -170,6 +214,23 @@
     "tooManyAttempts": "Imizamo leminyenti lehlulekile. Sicela ulindze.",
     "wrongPin": "I-PIN lengakalungi. Sicela uzame futsi."
   },
+  "print": {
+    "attention": "Emalebula adzinga kunakwa",
+    "nativeOnly": "Kuphrinta kudzinga sikhungo lesine-app yedivayisi. Cela lusito kulivolontiya.",
+    "checkPrinter": "Hlola iphrinta ngaphambi kwekuzama futsi. Lamanye emalebula kungenteka sekaphrintiwe. Kuzama futsi kutfumela onkhe emalebula kabusha.",
+    "retry": "Zama kuphrinta futsi",
+    "skip": "Chubeka ngaphandle kwekuphrinta"
+  },
+  "printerStatus": {
+    "web": "Iwebhu · akuphrintwa",
+    "none": "Ayikho iphrinta",
+    "lastOk": "Kuphrinta kwekugcina kulungile",
+    "error": "Liphutsa lekuphrinta",
+    "detected": "Itfoliwe",
+    "notDetected": "Ayikatfolakali",
+    "scanFailed": "Kuskena kwehlulekile",
+    "configured": "Ilungisiwe"
+  },
   "printers": {
     "diagnostics": "Kuhlolwa",
     "noPrinter": "Ayikho Iphrinta",
@@ -240,6 +301,28 @@
     "initializing": "Kucalwa...",
     "loadingChurch": "Kulayishwa imininingwane yelibandla...",
     "loggingIn": "Kuyangena..."
+  },
+  "station": {
+    "mode": "Simo sesikhungo",
+    "selfTitle": "Kutibhalisa",
+    "selfDetail": "Imindeni iyatibhalisa iphindze iphrinte emalebula.",
+    "assistedTitle": "Kubhalisa ngelusito",
+    "assistedDetail": "Sita imindeni, phatsa labalindzile nalabalandza bantfwana.",
+    "checkoutTitle": "Kuphuma",
+    "checkoutDetail": "Cinisekisa labalandzako ubuyele ekhiphedini yekhodi.",
+    "modeSaveFailed": "Simo sesikhungo asikagcineki",
+    "managed": "Kuphatfwa ku-B1Admin · {{name}}",
+    "deviceSettings": "Tilungiselelo tedivayisi",
+    "camera": "Ikhamera yekuskena",
+    "cameraFront": "Yangembili",
+    "cameraRear": "Yangemuva",
+    "register": "Bhalisa sikhungo",
+    "registerHint": "Faka idivayisi lephatfwako esikhundleni saleseshini yesisebenti.",
+    "registerInstructions": "Sebentisa lesimo ngebunikati bedivayisi lobuhlukile. Phatsa simo nekungena ku-B1Admin. Cedza kucala labalindzile.",
+    "registerBrowser": "Kubhalisa kubhrawuza kuphela uma likhasi lilayishwa kabusha. Sebentisa i-app yedivayisi kute kubhalisa kuhlale.",
+    "name": "Ligama lesikhungo",
+    "registerFailed": "Kubhalisa kwehlulekile. Hlola kuchumana nemvumo ye-\"Settings Edit\".",
+    "registerDevice": "Bhalisa idivayisi"
   },
   "steps": {
     "done": "Kuphelile",

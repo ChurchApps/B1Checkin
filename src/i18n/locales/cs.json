@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Upravit",
+    "backspace": "Smazat",
+    "close": "Zavřít",
+    "togglePassword": "Zobrazit nebo skrýt heslo",
+    "printerStatus": "Stav tiskárny"
+  },
+  "activity": {
+    "stillHere": "Jste tu ještě?",
+    "clearing": "Údaje o rodině budou vymazány za {{seconds}} s.",
+    "continue": "Klepnutím pokračujte"
+  },
   "addGuest": {
     "addButton": "Přidat hosta",
     "addFailed": "Hosta se nepodařilo přidat. Zkuste to prosím znovu.",
@@ -33,18 +45,35 @@
     "returning": "Návrat na začátek…"
   },
   "checkout": {
+    "backToCode": "Zadat raději kód",
     "checkingOut": "Odhlašování",
     "checkoutFailed": "Nepodařilo se odhlásit. Zkuste to prosím znovu.",
     "codeNotFound": "Tomuto kódu neodpovídá žádné aktivní přihlášení. Zkuste to prosím znovu.",
     "confirm": "Odhlásit",
+    "confirmCheckout": "Potvrdit odhlášení",
+    "confirmTitle": "Potvrdit vyzvednutí",
     "lookupError": "Kód se nepodařilo vyhledat. Zkuste to prosím znovu.",
+    "newSearch": "Nové hledání",
+    "noActive": "Z této domácnosti teď není nikdo přihlášen.",
+    "notAuthorizedMessage": "{{name}} nemá oprávnění k vyzvednutí. Postupujte podle vašich pravidel pro bezpečnost dětí.",
+    "notAuthorizedTitle": "Bez oprávnění k vyzvednutí",
+    "nothingToPrint": "Žádné štítky k tisku.",
     "other": "Jiná osoba",
     "otherNamePlaceholder": "Zadejte jméno",
+    "override": "Přesto povolit",
+    "pickingUp": "Vyzvedává — {{name}}",
+    "reprint": "Znovu vytisknout štítky",
+    "reprinted": "Štítky odeslány na tiskárnu",
+    "reprintFailed": "Štítky se nepodařilo znovu vytisknout.",
     "scan": "Skenovat",
     "scanTitle": "Naskenovat kód pro vyzvednutí",
+    "searchByName": "Hledat podle jména",
+    "searchSubtitle": "Najděte rodinu podle příjmení nebo telefonu",
+    "selectChild": "Vyberte alespoň jedno dítě k odhlášení.",
     "subtitle": "Zadejte nebo naskenujte bezpečnostní kód",
     "success": "Odhlášení proběhlo úspěšně",
     "title": "Odhlášení",
+    "trusted": "Důvěryhodná osoba",
     "whoPickingUp": "Kdo vyzvedává?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Zkusit znovu",
     "save": "Save",
     "search": "Hledat"
+  },
+  "diagnostics": {
+    "title": "Diagnostika stanice",
+    "subtitle": "Otestujte tuto stanici před zahájením přihlašování.",
+    "checking": "Kontroluje se…",
+    "connected": "Připojeno",
+    "checkConnection": "Zkontrolujte připojení nebo oprávnění",
+    "service": "Bohoslužba",
+    "selectService": "Vyberte bohoslužbu",
+    "runAgain": "Spustit kontroly znovu",
+    "camera": "Kamera",
+    "testCamera": "Otestovat kameru",
+    "notTested": "Neotestováno",
+    "starting": "Spouští se…",
+    "previewOpened": "Náhled otevřen",
+    "cameraUnavailable": "Kamera není dostupná",
+    "permissionDenied": "Přístup odepřen",
+    "labelPrinter": "Tiskárna štítků",
+    "nativeOnly": "Vyžaduje nativní aplikaci",
+    "noPrinter": "Není vybrána tiskárna",
+    "printTest": "Vytisknout zkušební štítek",
+    "unconfirmed": "Nepotvrzeno",
+    "driverConfirmed": "Potvrzeno ovladačem · zkontrolujte štítek"
   },
   "editPerson": {
     "birthDate": "Datum narození",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "Příliš mnoho neúspěšných pokusů. Počkejte prosím.",
     "wrongPin": "Nesprávný PIN. Zkuste to znovu."
   },
+  "print": {
+    "attention": "Štítky vyžadují pozornost",
+    "nativeOnly": "Tisk vyžaduje stanici s nativní aplikací. Požádejte o pomoc dobrovolníka.",
+    "checkPrinter": "Před dalším pokusem zkontrolujte tiskárnu. Některé štítky už mohly být vytištěny. Nový pokus odešle znovu celou sadu.",
+    "retry": "Zkusit tisk znovu",
+    "skip": "Pokračovat bez tisku"
+  },
+  "printerStatus": {
+    "web": "Web · bez tisku",
+    "none": "Žádná tiskárna",
+    "lastOk": "Poslední tisk v pořádku",
+    "error": "Chyba tisku",
+    "detected": "Nalezena",
+    "notDetected": "Nenalezena",
+    "scanFailed": "Hledání selhalo",
+    "configured": "Nastavena"
+  },
   "printers": {
     "diagnostics": "Diagnostika",
     "noPrinter": "Žádná tiskárna",
@@ -184,6 +253,28 @@
     "initializing": "Inicializace...",
     "loadingChurch": "Načítání dat sboru...",
     "loggingIn": "Přihlašování..."
+  },
+  "station": {
+    "mode": "Režim stanice",
+    "selfTitle": "Samoobslužné přihlášení",
+    "selfDetail": "Rodiny se přihlašují samy a tisknou štítky.",
+    "assistedTitle": "Přihlášení s pomocí",
+    "assistedDetail": "Pomáhejte rodinám, spravujte čekající příchody a vyřizujte vyzvednutí.",
+    "checkoutTitle": "Odhlášení",
+    "checkoutDetail": "Ověřte vyzvednutí a vraťte se na klávesnici pro kód.",
+    "modeSaveFailed": "Režim stanice se nepodařilo uložit",
+    "managed": "Spravováno v B1Admin · {{name}}",
+    "deviceSettings": "Nastavení zařízení",
+    "camera": "Kamera skeneru",
+    "cameraFront": "Přední",
+    "cameraRear": "Zadní",
+    "register": "Registrovat stanici",
+    "registerHint": "Nahradit tuto relaci pracovníka spravovaným zařízením.",
+    "registerInstructions": "Použijte tento režim se samostatnou identitou zařízení. Režim a přístup spravujte v B1Admin. Nejprve dokončete čekající příchody.",
+    "registerBrowser": "Registrace v prohlížeči platí do opětovného načtení. Pro trvalou registraci použijte nativní aplikaci.",
+    "name": "Název stanice",
+    "registerFailed": "Registrace se nezdařila. Zkontrolujte připojení a oprávnění „Settings Edit“.",
+    "registerDevice": "Registrovat zařízení"
   },
   "steps": {
     "done": "Hotovo",

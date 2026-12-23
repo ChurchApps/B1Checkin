@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Modifica",
+    "backspace": "Cancella",
+    "close": "Chiudi",
+    "togglePassword": "Mostra o nascondi password",
+    "printerStatus": "Stato della stampante"
+  },
+  "activity": {
+    "stillHere": "Sei ancora qui?",
+    "clearing": "I dati della famiglia verranno cancellati tra {{seconds}} secondi.",
+    "continue": "Tocca per continuare"
+  },
   "addGuest": {
     "addButton": "Aggiungi Ospite",
     "addFailed": "Impossibile aggiungere l'ospite. Riprova.",
@@ -33,18 +45,35 @@
     "returning": "Ritorno all'inizio…"
   },
   "checkout": {
+    "backToCode": "Inserisci invece il codice",
     "checkingOut": "Check-out in corso",
     "checkoutFailed": "Impossibile effettuare il check-out. Riprova.",
     "codeNotFound": "Nessun check-in attivo corrisponde a questo codice. Riprova.",
     "confirm": "Check-out",
+    "confirmCheckout": "Conferma check-out",
+    "confirmTitle": "Conferma ritiro",
     "lookupError": "Impossibile cercare questo codice. Riprova.",
+    "newSearch": "Nuova ricerca",
+    "noActive": "Nessuno di questa famiglia ha fatto il check-in al momento.",
+    "notAuthorizedMessage": "{{name}} risulta non autorizzato al ritiro. Segui la procedura di tutela dei minori.",
+    "notAuthorizedTitle": "Non autorizzato al ritiro",
+    "nothingToPrint": "Nessuna etichetta da stampare.",
     "other": "Altra persona",
     "otherNamePlaceholder": "Inserisci il nome",
+    "override": "Procedi comunque",
+    "pickingUp": "Ritira — {{name}}",
+    "reprint": "Ristampa etichette",
+    "reprinted": "Etichette inviate alla stampante",
+    "reprintFailed": "Impossibile ristampare le etichette.",
     "scan": "Scansiona",
     "scanTitle": "Scansiona il codice di ritiro",
+    "searchByName": "Cerca per nome",
+    "searchSubtitle": "Trova la famiglia per cognome o telefono",
+    "selectChild": "Seleziona almeno un bambino per il check-out.",
     "subtitle": "Inserisci o scansiona il codice di sicurezza",
     "success": "Check-out effettuato con successo",
     "title": "Check-out",
+    "trusted": "Di fiducia",
     "whoPickingUp": "Chi viene a prendere?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Riprova",
     "save": "Save",
     "search": "Cerca"
+  },
+  "diagnostics": {
+    "title": "Diagnostica postazione",
+    "subtitle": "Prova questa postazione prima di aprire il check-in.",
+    "checking": "Verifica in corso…",
+    "connected": "Connesso",
+    "checkConnection": "Controlla la connessione o le autorizzazioni",
+    "service": "Servizio",
+    "selectService": "Seleziona un servizio",
+    "runAgain": "Ripeti le verifiche",
+    "camera": "Fotocamera",
+    "testCamera": "Prova fotocamera",
+    "notTested": "Non provata",
+    "starting": "Avvio in corso…",
+    "previewOpened": "Anteprima aperta",
+    "cameraUnavailable": "Fotocamera non disponibile",
+    "permissionDenied": "Autorizzazione negata",
+    "labelPrinter": "Stampante di etichette",
+    "nativeOnly": "Richiede l'app nativa",
+    "noPrinter": "Nessuna stampante selezionata",
+    "printTest": "Stampa etichetta di prova",
+    "unconfirmed": "Non confermata",
+    "driverConfirmed": "Confermata dal driver · controlla l'etichetta"
   },
   "editPerson": {
     "birthDate": "Data di nascita",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "Troppi tentativi falliti. Attendere.",
     "wrongPin": "PIN errato. Riprovare."
   },
+  "print": {
+    "attention": "Le etichette richiedono attenzione",
+    "nativeOnly": "Per stampare serve una postazione con l'app nativa. Chiedi aiuto a un volontario.",
+    "checkPrinter": "Controlla la stampante prima di riprovare. Alcune etichette potrebbero essere già state stampate. Riprovando verrà inviato di nuovo l'intero gruppo.",
+    "retry": "Riprova la stampa",
+    "skip": "Continua senza stampare"
+  },
+  "printerStatus": {
+    "web": "Web · nessuna stampa",
+    "none": "Nessuna stampante",
+    "lastOk": "Ultima stampa riuscita",
+    "error": "Errore di stampa",
+    "detected": "Rilevata",
+    "notDetected": "Non rilevata",
+    "scanFailed": "Ricerca non riuscita",
+    "configured": "Configurata"
+  },
   "printers": {
     "diagnostics": "Diagnostica",
     "noPrinter": "Nessuna Stampante",
@@ -184,6 +253,28 @@
     "initializing": "Inizializzazione...",
     "loadingChurch": "Caricamento dati chiesa...",
     "loggingIn": "Accesso in corso..."
+  },
+  "station": {
+    "mode": "Modalità postazione",
+    "selfTitle": "Check-in autonomo",
+    "selfDetail": "Le famiglie fanno il check-in da sole e stampano le etichette.",
+    "assistedTitle": "Check-in assistito",
+    "assistedDetail": "Aiuta le famiglie, gestisci gli arrivi in attesa e i ritiri.",
+    "checkoutTitle": "Check-out",
+    "checkoutDetail": "Verifica i ritiri e torna alla tastiera del codice.",
+    "modeSaveFailed": "Impossibile salvare la modalità postazione",
+    "managed": "Gestita in B1Admin · {{name}}",
+    "deviceSettings": "Impostazioni dispositivo",
+    "camera": "Fotocamera dello scanner",
+    "cameraFront": "Anteriore",
+    "cameraRear": "Posteriore",
+    "register": "Registra postazione",
+    "registerHint": "Sostituisci questa sessione dello staff con un dispositivo gestito.",
+    "registerInstructions": "Usa questa modalità con un'identità dispositivo separata. Gestisci modalità e accesso in B1Admin. Completa prima gli arrivi in attesa.",
+    "registerBrowser": "La registrazione nel browser dura fino al ricaricamento. Usa l'app nativa per una registrazione permanente.",
+    "name": "Nome della postazione",
+    "registerFailed": "Registrazione non riuscita. Controlla la connessione e l'autorizzazione \"Settings Edit\".",
+    "registerDevice": "Registra dispositivo"
   },
   "steps": {
     "done": "Fatto",

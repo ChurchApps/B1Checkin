@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Modifier",
+    "backspace": "Effacer",
+    "close": "Fermer",
+    "togglePassword": "Afficher ou masquer le mot de passe",
+    "printerStatus": "État de l'imprimante"
+  },
+  "activity": {
+    "stillHere": "Toujours là ?",
+    "clearing": "Les informations de la famille seront effacées dans {{seconds}} secondes.",
+    "continue": "Touchez pour continuer"
+  },
   "addGuest": {
     "addButton": "Ajouter l'invité",
     "addFailed": "Impossible d'ajouter l'invité. Veuillez réessayer.",
@@ -33,18 +45,35 @@
     "returning": "Retour à l'accueil…"
   },
   "checkout": {
+    "backToCode": "Saisir le code",
     "checkingOut": "Enregistrement du départ",
     "checkoutFailed": "Impossible d'enregistrer le départ. Veuillez réessayer.",
     "codeNotFound": "Aucun enregistrement actif ne correspond à ce code. Veuillez réessayer.",
     "confirm": "Enregistrer le départ",
+    "confirmCheckout": "Confirmer le départ",
+    "confirmTitle": "Confirmer la récupération",
     "lookupError": "Impossible de rechercher ce code. Veuillez réessayer.",
+    "newSearch": "Nouvelle recherche",
+    "noActive": "Personne de ce foyer n'est enregistré pour le moment.",
+    "notAuthorizedMessage": "{{name}} est signalé comme non autorisé à récupérer l'enfant. Suivez votre procédure de protection des enfants.",
+    "notAuthorizedTitle": "Non autorisé à récupérer l'enfant",
+    "nothingToPrint": "Aucune étiquette à imprimer.",
     "other": "Autre personne",
     "otherNamePlaceholder": "Saisir le nom",
+    "override": "Passer outre",
+    "pickingUp": "Récupéré par — {{name}}",
+    "reprint": "Réimprimer les étiquettes",
+    "reprinted": "Étiquettes envoyées à l'imprimante",
+    "reprintFailed": "Impossible de réimprimer les étiquettes.",
     "scan": "Scanner",
     "scanTitle": "Scanner le code de récupération",
+    "searchByName": "Rechercher par nom",
+    "searchSubtitle": "Trouvez la famille par nom ou téléphone",
+    "selectChild": "Sélectionnez au moins un enfant pour le départ.",
     "subtitle": "Saisissez ou scannez le code de sécurité",
     "success": "Départ enregistré avec succès",
     "title": "Départ",
+    "trusted": "De confiance",
     "whoPickingUp": "Qui vient chercher ?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Réessayer",
     "save": "Save",
     "search": "Rechercher"
+  },
+  "diagnostics": {
+    "title": "Diagnostic du poste",
+    "subtitle": "Testez ce poste avant d'ouvrir l'enregistrement.",
+    "checking": "Vérification…",
+    "connected": "Connecté",
+    "checkConnection": "Vérifiez la connexion ou les autorisations",
+    "service": "Service",
+    "selectService": "Sélectionnez un service",
+    "runAgain": "Relancer les vérifications",
+    "camera": "Caméra",
+    "testCamera": "Tester la caméra",
+    "notTested": "Non testé",
+    "starting": "Démarrage…",
+    "previewOpened": "Aperçu ouvert",
+    "cameraUnavailable": "Caméra indisponible",
+    "permissionDenied": "Autorisation refusée",
+    "labelPrinter": "Imprimante d'étiquettes",
+    "nativeOnly": "Nécessite l'application native",
+    "noPrinter": "Aucune imprimante sélectionnée",
+    "printTest": "Imprimer une étiquette de test",
+    "unconfirmed": "Non confirmé",
+    "driverConfirmed": "Confirmé par le pilote · vérifiez l'étiquette"
   },
   "editPerson": {
     "birthDate": "Date de naissance",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "Trop de tentatives échouées. Veuillez patienter.",
     "wrongPin": "PIN incorrect. Veuillez réessayer."
   },
+  "print": {
+    "attention": "Problème d'impression des étiquettes",
+    "nativeOnly": "L'impression nécessite un poste avec l'application native. Demandez l'aide d'un bénévole.",
+    "checkPrinter": "Vérifiez l'imprimante avant de réessayer. Certaines étiquettes ont peut-être déjà été imprimées. Un nouvel essai renvoie toute la série.",
+    "retry": "Réessayer l'impression",
+    "skip": "Continuer sans imprimer"
+  },
+  "printerStatus": {
+    "web": "Web · pas d'impression",
+    "none": "Aucune imprimante",
+    "lastOk": "Dernière impression réussie",
+    "error": "Erreur d'impression",
+    "detected": "Détectée",
+    "notDetected": "Non détectée",
+    "scanFailed": "Échec de la recherche",
+    "configured": "Configurée"
+  },
   "printers": {
     "diagnostics": "Diagnostic",
     "noPrinter": "Aucune imprimante",
@@ -184,6 +253,28 @@
     "initializing": "Initialisation...",
     "loadingChurch": "Chargement des données de l'église...",
     "loggingIn": "Connexion en cours..."
+  },
+  "station": {
+    "mode": "Mode du poste",
+    "selfTitle": "Enregistrement autonome",
+    "selfDetail": "Les familles s'enregistrent elles-mêmes et impriment les étiquettes.",
+    "assistedTitle": "Enregistrement assisté",
+    "assistedDetail": "Aidez les familles, gérez les arrivées en attente et les récupérations.",
+    "checkoutTitle": "Départ",
+    "checkoutDetail": "Vérifiez les récupérations et revenez au clavier de code.",
+    "modeSaveFailed": "Impossible d'enregistrer le mode du poste",
+    "managed": "Géré dans B1Admin · {{name}}",
+    "deviceSettings": "Paramètres de l'appareil",
+    "camera": "Caméra du scanner",
+    "cameraFront": "Avant",
+    "cameraRear": "Arrière",
+    "register": "Inscrire le poste",
+    "registerHint": "Remplacer cette session du personnel par un appareil géré.",
+    "registerInstructions": "Utilisez ce mode avec une identité d'appareil distincte. Gérez son mode et son accès dans B1Admin. Terminez d'abord les arrivées en attente.",
+    "registerBrowser": "L'inscription dans le navigateur dure jusqu'au rechargement. Utilisez l'application native pour une inscription permanente.",
+    "name": "Nom du poste",
+    "registerFailed": "Échec de l'inscription. Vérifiez la connexion et l'autorisation « Settings Edit ».",
+    "registerDevice": "Inscrire l'appareil"
   },
   "steps": {
     "done": "Terminé",

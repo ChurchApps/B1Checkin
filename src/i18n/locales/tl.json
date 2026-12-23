@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "I-edit",
+    "backspace": "Burahin",
+    "close": "Isara",
+    "togglePassword": "Ipakita o itago ang password",
+    "printerStatus": "Katayuan ng printer"
+  },
+  "activity": {
+    "stillHere": "Nandito ka pa ba?",
+    "clearing": "Buburahin ang detalye ng pamilya sa loob ng {{seconds}} segundo.",
+    "continue": "Mag-tap para magpatuloy"
+  },
   "addGuest": {
     "addButton": "Magdagdag ng Bisita",
     "addFailed": "Hindi naidagdag ang bisita. Pakisubukan muli.",
@@ -33,18 +45,35 @@
     "returning": "Bumabalik sa simula…"
   },
   "checkout": {
+    "backToCode": "Ilagay na lang ang code",
     "checkingOut": "Nagche-check out",
     "checkoutFailed": "Hindi ma-check out. Pakisubukan muli.",
     "codeNotFound": "Walang aktibong check-in na tumutugma sa code na iyon. Pakisubukan muli.",
     "confirm": "Mag-Check Out",
+    "confirmCheckout": "Kumpirmahin ang check-out",
+    "confirmTitle": "Kumpirmahin ang pagsundo",
     "lookupError": "Hindi mahanap ang code na iyon. Pakisubukan muli.",
+    "newSearch": "Bagong paghahanap",
+    "noActive": "Walang naka-check in sa sambahayang ito ngayon.",
+    "notAuthorizedMessage": "Nakatala si {{name}} na hindi awtorisadong sumundo. Sundin ang inyong pamamaraan sa kaligtasan ng bata.",
+    "notAuthorizedTitle": "Hindi awtorisadong sumundo",
+    "nothingToPrint": "Walang label na ipi-print.",
     "other": "Ibang tao",
     "otherNamePlaceholder": "Ilagay ang pangalan",
+    "override": "Payagan pa rin",
+    "pickingUp": "Susundo — {{name}}",
+    "reprint": "I-print muli ang mga label",
+    "reprinted": "Naipadala na ang mga label sa printer",
+    "reprintFailed": "Hindi na-print muli ang mga label.",
     "scan": "I-scan",
     "scanTitle": "I-scan ang pickup code",
+    "searchByName": "Maghanap ayon sa pangalan",
+    "searchSubtitle": "Hanapin ang pamilya ayon sa apelyido o telepono",
+    "selectChild": "Pumili ng kahit isang batang iche-check out.",
     "subtitle": "Ilagay o i-scan ang security code",
     "success": "Matagumpay na nag-check out",
     "title": "Mag-Check Out",
+    "trusted": "Pinagkakatiwalaan",
     "whoPickingUp": "Sino ang susundo?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Subukan muli",
     "save": "Save",
     "search": "Maghanap"
+  },
+  "diagnostics": {
+    "title": "Pagsusuri ng istasyon",
+    "subtitle": "Subukan ang istasyong ito bago buksan ang check-in.",
+    "checking": "Sinusuri…",
+    "connected": "Nakakonekta",
+    "checkConnection": "Suriin ang koneksyon o mga pahintulot",
+    "service": "Serbisyo",
+    "selectService": "Pumili ng serbisyo",
+    "runAgain": "Suriin muli",
+    "camera": "Camera",
+    "testCamera": "Subukan ang camera",
+    "notTested": "Hindi pa nasubukan",
+    "starting": "Nagsisimula…",
+    "previewOpened": "Nabuksan ang preview",
+    "cameraUnavailable": "Hindi magamit ang camera",
+    "permissionDenied": "Hindi pinayagan",
+    "labelPrinter": "Printer ng label",
+    "nativeOnly": "Kailangan ang native app",
+    "noPrinter": "Walang napiling printer",
+    "printTest": "Mag-print ng pansubok na label",
+    "unconfirmed": "Hindi nakumpirma",
+    "driverConfirmed": "Kinumpirma ng driver · tingnan ang label"
   },
   "editPerson": {
     "birthDate": "Petsa ng Kapanganakan",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "Masyadong maraming nabigong pagsubok. Maghintay.",
     "wrongPin": "Maling PIN. Subukan muli."
   },
+  "print": {
+    "attention": "Kailangang tingnan ang mga label",
+    "nativeOnly": "Kailangan ng istasyong may native app para makapag-print. Humingi ng tulong sa boluntaryo.",
+    "checkPrinter": "Suriin ang printer bago subukang muli. Maaaring na-print na ang ilang label. Kapag sinubukang muli, ipapadala ulit ang buong set.",
+    "retry": "Subukang mag-print muli",
+    "skip": "Magpatuloy nang hindi nagpi-print"
+  },
+  "printerStatus": {
+    "web": "Web · walang print",
+    "none": "Walang printer",
+    "lastOk": "OK ang huling print",
+    "error": "Error sa pag-print",
+    "detected": "Nakita",
+    "notDetected": "Hindi nakita",
+    "scanFailed": "Bigo ang pag-scan",
+    "configured": "Naka-configure"
+  },
   "printers": {
     "diagnostics": "Diagnostics",
     "noPrinter": "Walang Printer",
@@ -184,6 +253,28 @@
     "initializing": "Nagsisimula...",
     "loadingChurch": "Nilo-load ang datos ng simbahan...",
     "loggingIn": "Nagla-login..."
+  },
+  "station": {
+    "mode": "Mode ng istasyon",
+    "selfTitle": "Sariling Check-In",
+    "selfDetail": "Ang mga pamilya ang nagche-check in at nagpi-print ng mga label.",
+    "assistedTitle": "Check-In na may Tulong",
+    "assistedDetail": "Tulungan ang mga pamilya, pamahalaan ang mga naghihintay at asikasuhin ang mga pagsundo.",
+    "checkoutTitle": "Check-Out",
+    "checkoutDetail": "I-verify ang mga pagsundo at bumalik sa keypad ng code.",
+    "modeSaveFailed": "Hindi na-save ang mode ng istasyon",
+    "managed": "Pinamamahalaan sa B1Admin · {{name}}",
+    "deviceSettings": "Mga setting ng device",
+    "camera": "Camera ng scanner",
+    "cameraFront": "Harap",
+    "cameraRear": "Likod",
+    "register": "Irehistro ang istasyon",
+    "registerHint": "Palitan ang session na ito ng staff ng pinamamahalaang device.",
+    "registerInstructions": "Gamitin ang mode na ito na may hiwalay na pagkakakilanlan ng device. Pamahalaan ang mode at access nito sa B1Admin. Tapusin muna ang mga naghihintay na dumating.",
+    "registerBrowser": "Tatagal lang ang pagrehistro sa browser hanggang sa mag-reload. Gamitin ang native app para sa permanenteng pagrehistro.",
+    "name": "Pangalan ng istasyon",
+    "registerFailed": "Hindi nairehistro. Suriin ang koneksyon at ang pahintulot na \"Settings Edit\".",
+    "registerDevice": "Irehistro ang device"
   },
   "steps": {
     "done": "Tapos",

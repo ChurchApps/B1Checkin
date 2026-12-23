@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "edit": "Rediger",
+    "backspace": "Slett",
+    "close": "Lukk",
+    "togglePassword": "Vis eller skjul passord",
+    "printerStatus": "Skriverstatus"
+  },
+  "activity": {
+    "stillHere": "Er du fortsatt her?",
+    "clearing": "Familieopplysningene slettes om {{seconds}} sekunder.",
+    "continue": "Trykk for å fortsette"
+  },
   "addGuest": {
     "addButton": "Legg til gjest",
     "addFailed": "Kunne ikke legge til gjesten. Vennligst prøv igjen.",
@@ -33,18 +45,35 @@
     "returning": "Går tilbake til start…"
   },
   "checkout": {
+    "backToCode": "Skriv inn kode i stedet",
     "checkingOut": "Sjekker ut",
     "checkoutFailed": "Kunne ikke sjekke ut. Vennligst prøv igjen.",
     "codeNotFound": "Ingen aktive innsjekkinger samsvarer med koden. Vennligst prøv igjen.",
     "confirm": "Sjekk ut",
+    "confirmCheckout": "Bekreft utsjekking",
+    "confirmTitle": "Bekreft henting",
     "lookupError": "Kunne ikke slå opp koden. Vennligst prøv igjen.",
+    "newSearch": "Nytt søk",
+    "noActive": "Ingen i denne husstanden er sjekket inn nå.",
+    "notAuthorizedMessage": "{{name}} er merket som ikke godkjent for henting. Følg rutinene deres for barns sikkerhet.",
+    "notAuthorizedTitle": "Ikke godkjent for henting",
+    "nothingToPrint": "Ingen etiketter å skrive ut.",
     "other": "Annen person",
     "otherNamePlaceholder": "Skriv inn navn",
+    "override": "Overstyr",
+    "pickingUp": "Hentes av — {{name}}",
+    "reprint": "Skriv ut etiketter på nytt",
+    "reprinted": "Etiketter sendt til skriveren",
+    "reprintFailed": "Kunne ikke skrive ut etikettene på nytt.",
     "scan": "Skann",
     "scanTitle": "Skann hentekoden",
+    "searchByName": "Søk etter navn",
+    "searchSubtitle": "Finn familien med etternavn eller telefon",
+    "selectChild": "Velg minst ett barn for utsjekking.",
     "subtitle": "Skriv inn eller skann sikkerhetskoden",
     "success": "Utsjekking fullført",
     "title": "Sjekk ut",
+    "trusted": "Godkjent",
     "whoPickingUp": "Hvem henter?"
   },
   "common": {
@@ -58,6 +87,29 @@
     "retry": "Prøv igjen",
     "save": "Save",
     "search": "Søk"
+  },
+  "diagnostics": {
+    "title": "Stasjonsdiagnose",
+    "subtitle": "Test denne stasjonen før innsjekkingen åpner.",
+    "checking": "Kontrollerer…",
+    "connected": "Tilkoblet",
+    "checkConnection": "Kontroller tilkobling eller tillatelser",
+    "service": "Gudstjeneste",
+    "selectService": "Velg en gudstjeneste",
+    "runAgain": "Kjør kontrollene på nytt",
+    "camera": "Kamera",
+    "testCamera": "Test kamera",
+    "notTested": "Ikke testet",
+    "starting": "Starter…",
+    "previewOpened": "Forhåndsvisning åpnet",
+    "cameraUnavailable": "Kameraet er ikke tilgjengelig",
+    "permissionDenied": "Tillatelse avslått",
+    "labelPrinter": "Etikettskriver",
+    "nativeOnly": "Krever den innebygde appen",
+    "noPrinter": "Ingen skriver valgt",
+    "printTest": "Skriv ut testetikett",
+    "unconfirmed": "Ikke bekreftet",
+    "driverConfirmed": "Bekreftet av driveren · kontroller etiketten"
   },
   "editPerson": {
     "birthDate": "Fødselsdato",
@@ -133,6 +185,23 @@
     "tooManyAttempts": "For mange mislykkede forsøk. Vennligst vent.",
     "wrongPin": "Feil PIN. Prøv igjen."
   },
+  "print": {
+    "attention": "Etikettene trenger tilsyn",
+    "nativeOnly": "Utskrift krever en stasjon med den innebygde appen. Be en frivillig om hjelp.",
+    "checkPrinter": "Kontroller skriveren før du prøver igjen. Noen etiketter kan allerede være skrevet ut. Hele settet sendes på nytt når du prøver igjen.",
+    "retry": "Prøv utskrift på nytt",
+    "skip": "Fortsett uten utskrift"
+  },
+  "printerStatus": {
+    "web": "Nett · ingen utskrift",
+    "none": "Ingen skriver",
+    "lastOk": "Siste utskrift OK",
+    "error": "Utskriftsfeil",
+    "detected": "Funnet",
+    "notDetected": "Ikke funnet",
+    "scanFailed": "Søket mislyktes",
+    "configured": "Konfigurert"
+  },
   "printers": {
     "diagnostics": "Diagnostikk",
     "noPrinter": "Ingen skriver",
@@ -184,6 +253,28 @@
     "initializing": "Initialiserer...",
     "loadingChurch": "Laster kirkedata...",
     "loggingIn": "Logger inn..."
+  },
+  "station": {
+    "mode": "Stasjonsmodus",
+    "selfTitle": "Selvbetjent innsjekking",
+    "selfDetail": "Familier sjekker inn selv og skriver ut etiketter.",
+    "assistedTitle": "Assistert innsjekking",
+    "assistedDetail": "Hjelp familier, håndter ventende ankomster og hentinger.",
+    "checkoutTitle": "Utsjekking",
+    "checkoutDetail": "Kontroller hentinger og gå tilbake til kodetastaturet.",
+    "modeSaveFailed": "Kunne ikke lagre stasjonsmodus",
+    "managed": "Administreres i B1Admin · {{name}}",
+    "deviceSettings": "Enhetsinnstillinger",
+    "camera": "Skannerkamera",
+    "cameraFront": "Foran",
+    "cameraRear": "Bak",
+    "register": "Registrer stasjon",
+    "registerHint": "Erstatt denne medarbeiderøkten med en administrert enhet.",
+    "registerInstructions": "Bruk denne modusen med en egen enhetsidentitet. Administrer modus og tilgang i B1Admin. Fullfør ventende ankomster først.",
+    "registerBrowser": "Registrering i nettleseren varer til siden lastes på nytt. Bruk den innebygde appen for varig registrering.",
+    "name": "Stasjonsnavn",
+    "registerFailed": "Registreringen mislyktes. Kontroller tilkoblingen og tillatelsen «Settings Edit».",
+    "registerDevice": "Registrer enhet"
   },
   "steps": {
     "done": "Ferdig",
