@@ -1,47 +1,40 @@
 import { roots } from "./SelfHost";
 import { ApiHelper } from "./ApiHelper";
+import { ServerHelper } from "./ServerHelper";
+
+interface Server { api: string; content: string; }
+
+// None of these values are secret.
+const PROD: Server = { api: "https://api.churchapps.org", content: "https://content.churchapps.org" };
+const STAGING: Server = { api: "https://api.staging.churchapps.org", content: "https://content.staging.churchapps.org" };
+// 127.0.0.1 (not localhost): browsers may resolve localhost to ::1 while the Api listens on IPv4 only
+const DEV: Server = { api: "http://127.0.0.1:8084", content: STAGING.content };
 
 export class EnvironmentHelper {
-  private static MembershipApi = "";
-  private static AttendanceApi = "";
-
   static ContentRoot = "";
 
-  static init = () => {
-    const stage = process.env.EXPO_PUBLIC_STAGE || "prod";
-
-    switch (stage) {
-      case "selfhost": {
-        const { api, content } = roots();
-        EnvironmentHelper.MembershipApi = api + "/membership";
-        EnvironmentHelper.AttendanceApi = api + "/attendance";
-        EnvironmentHelper.ContentRoot = content;
-        break;
-      }
-      case "dev": EnvironmentHelper.initDev(); break;
-      case "staging": EnvironmentHelper.initStaging(); break;
-      default: EnvironmentHelper.initProd(); break;
+  static builtIn(): Server {
+    switch (process.env.EXPO_PUBLIC_STAGE) {
+      case "selfhost": return roots();
+      case "dev": return DEV;
+      case "staging": return STAGING;
+      default: return PROD;
     }
-    ApiHelper.apiConfigs = [{ keyName: "MembershipApi", url: EnvironmentHelper.MembershipApi, jwt: "", permissions: [] }, { keyName: "AttendanceApi", url: EnvironmentHelper.AttendanceApi, jwt: "", permissions: [] }];
-  };
+  }
 
-  //NOTE: None of these values are secret.
-  static initDev = () => {
-    // 127.0.0.1 (not localhost): browsers may resolve localhost to ::1 while the Api listens on IPv4 only
-    EnvironmentHelper.MembershipApi = "http://127.0.0.1:8084/membership";
-    EnvironmentHelper.AttendanceApi = "http://127.0.0.1:8084/attendance";
-    EnvironmentHelper.ContentRoot = "https://content.staging.churchapps.org";
-  };
+  static async init() {
+    await ServerHelper.load();
+    this.connect();
+  }
 
-  static initStaging = () => {
-    EnvironmentHelper.MembershipApi = "https://api.staging.churchapps.org/membership";
-    EnvironmentHelper.AttendanceApi = "https://api.staging.churchapps.org/attendance";
-    EnvironmentHelper.ContentRoot = "https://content.staging.churchapps.org";
-  };
-
-  static initProd = () => {
-    EnvironmentHelper.MembershipApi = "https://api.churchapps.org/membership";
-    EnvironmentHelper.AttendanceApi = "https://api.churchapps.org/attendance";
-    EnvironmentHelper.ContentRoot = "https://content.churchapps.org";
-  };
+  // A self-hosted API serves its own files under /content.
+  static connect() {
+    const own = ServerHelper.address;
+    const { api, content } = !own ? this.builtIn() : own === PROD.api ? PROD : { api: own, content: own + "/content" };
+    this.ContentRoot = content;
+    ApiHelper.apiConfigs = [
+      { keyName: "MembershipApi", url: api + "/membership", jwt: "", permissions: [] },
+      { keyName: "AttendanceApi", url: api + "/attendance", jwt: "", permissions: [] }
+    ];
+  }
 }

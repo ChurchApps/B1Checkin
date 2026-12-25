@@ -4,6 +4,7 @@ import { Platform, Text, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { router } from "expo-router";
 import { ApiHelper, CachedData, PrinterLog } from "../src/helpers";
+import { isNoPrinter, printerName, TEST_LABEL } from "../src/helpers/PrinterList";
 import { Button, Screen } from "../src/components/ui";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
@@ -20,7 +21,7 @@ export default function Diagnostics() {
   const [results, setResults] = React.useState<boolean[]>([]);
   const [run, setRun] = React.useState(0);
   const native = Platform.OS !== "web";
-  const configured = !!CachedData.printer?.ipAddress;
+  const configured = !isNoPrinter(CachedData.printer);
   React.useEffect(() => {
     let active = true;
     setResults([]);
@@ -49,9 +50,9 @@ export default function Diagnostics() {
       <Button label={t("diagnostics.testCamera")} variant="outline" onPress={async () => {
         try { setCamera((permission?.granted || (await ask()).granted) ? "starting" : "permissionDenied"); } catch { setCamera("cameraUnavailable"); }
       }} />
-      {row(t("diagnostics.labelPrinter"), !native ? t("diagnostics.nativeOnly") : configured ? CachedData.printer.model + " · " + t(`diagnostics.${printer}`) : t("diagnostics.noPrinter"))}
+      {row(t("diagnostics.labelPrinter"), !native ? t("diagnostics.nativeOnly") : configured ? printerName(CachedData.printer) + " · " + t(`diagnostics.${printer}`) : t("diagnostics.noPrinter"))}
       {native && configured && <Button label={t("diagnostics.printTest")} loading={printing} onPress={() => setPrinting(true)} />}
-      {printing && <PrintUI htmlLabels={["<h1>Station test 2345</h1><p>Check alignment and legibility</p>"]} onLog={PrinterLog.add}
+      {printing && <PrintUI htmlLabels={[TEST_LABEL]} onLog={PrinterLog.add}
         onSkip={() => { setPrinter("unconfirmed"); setPrinting(false); }}
         onPrintComplete={() => { setPrinter("driverConfirmed"); setPrinting(false); }} />}
     </View>

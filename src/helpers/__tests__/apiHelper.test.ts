@@ -1,4 +1,5 @@
 import { ApiHelper } from "../ApiHelper";
+import { ErrorHelper } from "../ErrorHelper";
 
 jest.mock("../ErrorHelper", () => ({ ErrorHelper: { logError: jest.fn() } }));
 
@@ -16,24 +17,38 @@ describe("ApiHelper.isJwtExpired", () => {
 
 describe("API failures", () => {
   const original = ApiHelper.apiConfigs;
-  const onError = ApiHelper.onError;
 
   beforeEach(() => {
     ApiHelper.apiConfigs = [{ keyName: "MembershipApi", url: "http://localhost", jwt: "", permissions: [] }];
-    ApiHelper.onError = jest.fn();
+    (ErrorHelper.logError as jest.Mock).mockClear();
   });
 
   afterEach(() => {
     jest.useRealTimers();
     jest.restoreAllMocks();
     ApiHelper.apiConfigs = original;
-    ApiHelper.onError = onError;
   });
 
   it("reports HTTP errors only once", async () => {
     jest.spyOn(global, "fetch").mockResolvedValue({ ok: false, status: 500, text: async () => "failure" } as Response);
     await expect(ApiHelper.get("/test", "MembershipApi")).rejects.toThrow("HTTP 500: failure");
-    expect(ApiHelper.onError).toHaveBeenCalledTimes(1);
+    expect(ErrorHelper.logError).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps names and phone numbers out of the error log", async () => {
+    jest.spyOn(global, "fetch").mockRejectedValue(new Error("Network request failed"));
+    await expect(ApiHelper.get("/people/search/phone?number=5550101", "MembershipApi")).rejects.toThrow();
+    expect(ErrorHelper.logError).toHaveBeenCalledWith("ApiHelper", "Request failed: http://localhost/people/search/phone - Network request failed");
+  });
+
+  it("sends the token only on authenticated requests", async () => {
+    const fetched = jest.spyOn(global, "fetch").mockResolvedValue({ ok: true, status: 200, text: async () => "" } as Response);
+    ApiHelper.setDefaultPermissions("header.e30.signature");
+    expect(await ApiHelper.post("/visits", [1], "MembershipApi")).toEqual({});
+    await ApiHelper.postAnonymous("/users/login", {}, "MembershipApi");
+    const [signedIn, anonymous] = fetched.mock.calls.map(([, options]) => options);
+    expect(signedIn).toMatchObject({ method: "POST", body: "[1]", headers: { Authorization: "Bearer header.e30.signature", "Content-Type": "application/json" } });
+    expect(anonymous?.headers).not.toHaveProperty("Authorization");
   });
 
   it("keeps the timeout active while the body is downloading", async () => {

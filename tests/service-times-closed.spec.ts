@@ -1,6 +1,6 @@
 import { APIRequestContext, expect, test } from "@playwright/test";
 import { searchSmith, setupPin, startKiosk, DEMO_EMAIL, DEMO_PASSWORD } from "./helpers/kiosk";
-import { apiLogin, DEMO } from "./helpers/api";
+import { apiLogin, deleteVisitsForPeople, DEMO } from "./helpers/api";
 
 // Issue #1300: a scheduled check-in window that is closed must say so, not "room is full".
 const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
@@ -42,7 +42,9 @@ test.describe("closed service times", () => {
   });
 });
 
-test("a notOpen rejection says check-in isn't open instead of room is full", async ({ page }) => {
+test("a notOpen rejection says check-in isn't open instead of room is full", async ({ page, request }) => {
+  const { attendance } = await apiLogin(request);
+  await deleteVisitsForPeople(request, attendance, DEMO.serviceId, DEMO.smiths);
   await page.route("**/attendance/visits/checkin**", route => {
     if (route.request().method() !== "POST") return route.continue();
     return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ error: "notOpen", groups: [{ groupId: DEMO.elementaryK2, groupName: "Elementary (K-2)", reason: "notOpen" }] }) });

@@ -9,14 +9,12 @@ import { SessionHelper } from "../src/helpers/SessionHelper";
 import { router, useFocusEffect } from "expo-router";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
-import { AnnouncementHelper, ApiHelper, CachedData, FirebaseHelper, screenNavigationProps, ServiceTimeHelper } from "../src/helpers";
+import { AnnouncementHelper, ApiHelper, CachedData, FirebaseHelper, ServiceTimeHelper } from "../src/helpers";
 import { useCheckinTheme } from "../src/context/CheckinThemeContext";
 import { useAppTheme } from "../src/theme";
 import { Button, EmptyState, ListRow, Screen, SkeletonList } from "../src/components/ui";
 
-interface Props { navigation: screenNavigationProps }
-
-const Services = (props: Props) => {
+const Services = () => {
   const { t, i18n } = useTranslation();
   const theme = useAppTheme();
   const { loadTheme } = useCheckinTheme();
@@ -180,7 +178,7 @@ const Services = (props: Props) => {
   React.useEffect(loadData, []);
 
   return (
-    <Screen header={<Header navigation={props.navigation} prominentLogo={true} />}>
+    <Screen header={<Header />}>
       <Subheader compact title={t("services.title")} subtitle={t("services.subtitle")} />
       {getResults()}
     </Screen>

@@ -4,11 +4,9 @@ import { apiLogin, deleteVisitsForPeople, DEMO } from "./helpers/api";
 
 // Issue #1350: service times list in clock order, and "You're all set!" stays up long enough to read without a printer.
 
-const JOHN = "PER00000001";
-
 test.beforeEach(async ({ request }) => {
   const { attendance } = await apiLogin(request);
-  await deleteVisitsForPeople(request, attendance, DEMO.serviceId, [JOHN]);
+  await deleteVisitsForPeople(request, attendance, DEMO.serviceId, DEMO.smiths);
 });
 
 test("household screen lists service times earliest first", async ({ page }) => {
@@ -35,7 +33,7 @@ test("success screen stays up without a printer even when tapped right away", as
   await page.getByRole("button", { name: /Preschool/ }).click();
   await expect(page.getByText("Who's checking in?")).toBeVisible();
 
-  // beforeEach cleared John's visits, so no duplicate prompt: the success screen follows the tap.
+  // beforeEach cleared the family's visits, so no duplicate prompt: the success screen follows the tap.
   await page.getByRole("button", { name: /Check In/ }).click();
 
   const allSet = page.getByText("You're all set!");

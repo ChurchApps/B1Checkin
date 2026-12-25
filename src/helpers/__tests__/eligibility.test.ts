@@ -109,3 +109,10 @@ describe("EligibilityHelper.isEligible — combined + unconstrained", () => {
 it("does not infer an age from a malformed timestamp", () => {
   expect(EligibilityHelper.parseBirthDate("2000-01-01T25:61Z").getTime()).toBeNaN();
 });
+
+describe("isBirthDate", () => {
+  const today = new Date(2026, 11, 24);
+  it.each([["2020-02-29", true], ["2026-12-24", true], ["2026-12-25", false], ["2021-02-29", false], ["2/3/2020", false], ["2020-2-3", false], ["soon", false]])("%s: %s", (text, ok) => {
+    expect(EligibilityHelper.isBirthDate(text, today)).toBe(ok);
+  });
+});

@@ -30,8 +30,6 @@
     "changePin": "Ändra admin-PIN",
     "changePrinter": "Byt skrivare",
     "changeService": "Byt gudstjänst",
-    "mannedMode": "Bemannat stationsläge",
-    "mannedModeHint": "Lägger till utcheckning av volontär och profilredigering",
     "setPin": "Ställ in admin-PIN",
     "subtitle": "Hantera inställningar för kioskenheten",
     "title": "Admininställningar",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Allt är klart!",
-    "checkinError": "Något gick inte igenom – ta gärna hjälp av en volontär.",
     "gateNotOpen": "incheckningen är inte öppen nu",
     "haveAGreatService": "Ha en fin gudstjänst.",
     "labelsPrinted": "Namnbrickorna har skrivits ut",
@@ -130,11 +127,11 @@
     "mobilePhone": "Mobiltelefon",
     "nametagNotes": "Anteckningar för namnbricka",
     "saveFailed": "Det gick inte att spara. Försök igen.",
-    "title": "Redigera profil"
+    "title": "Redigera profil",
+    "birthDateInvalid": "Ange ett riktigt datum som ÅÅÅÅ-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Är du säker på att du vill logga ut?",
-    "secretMenuTitle": "Hemlig meny"
+    "logoutConfirm": "Är du säker på att du vill logga ut?"
   },
   "household": {
     "addGuest": "Lägg till en gäst",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "Diagnostik",
     "noPrinter": "Ingen skrivare",
-    "noPrinterSelected": "Ingen skrivare vald",
     "noneFound": "Inga skrivare hittades i det här nätverket",
     "rescan": "Sök igen",
     "saveRestart": "Spara och starta om",
@@ -241,7 +237,11 @@
     "enterIpHint": "Skriv skrivarens adress om sökningen inte hittar den",
     "ipAddress": "IP-adress",
     "model": "Skrivarmodell",
-    "usePrinter": "Använd den här skrivaren"
+    "usePrinter": "Använd den här skrivaren",
+    "share": "Dela",
+    "clear": "Rensa",
+    "logEmpty": "Inga loggposter ännu. Tryck på Testutskrift för att samla in skrivardiagnostik.",
+    "otherHint": "Finns den inte med? De flesta andra nätverksanslutna etikettskrivare förstår ZPL eller TSPL, och kvittoskrivare ESC/POS. Se skrivarens handbok."
   },
   "selectChurch": {
     "emptySubtitle": "Ditt konto har inte åtkomst till någon församling.",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}} är stängd för incheckning – checka in ändå?",
     "confirmOutsideRange": "{{name}} är utanför åldersgruppen för {{group}} – checka in ändå?",
     "eligible": "Behörig",
-    "outsideRange": "Utanför åldersgruppen"
+    "outsideRange": "Utanför åldersgruppen",
+    "full": "Fullt",
+    "open": "Öppet"
   },
   "services": {
     "checkinNotOpen": "Incheckningen för den här gudstjänsten är inte öppen just nu.",
@@ -356,5 +358,24 @@
     "printing": "Skriver ut dina etiketter...",
     "subtitle": "Håll upp telefonens QR-kod mot kameran",
     "title": "Skanna kod"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Ändra bara detta om er kyrka har en egen B1-server.",
+    "address": "Serveradress",
+    "standard": "Standardserver",
+    "connect": "Anslut",
+    "useStandard": "Använd standardservern",
+    "confirmTitle": "Byta server?",
+    "confirmMessage": "Stationen loggas ut och dess PIN-kod och väntelistor rensas.",
+    "confirm": "Byt server",
+    "invalid": "Ange en säker adress, till exempel https://church.example.org/api",
+    "unreachable": "Det gick inte att nå adressen. Kontrollera stavningen och att servern är igång.",
+    "notB1": "Adressen svarade, men det är inte en B1-server.",
+    "saveFailed": "Det gick inte att byta server. Försök igen."
+  },
+  "notFound": {
+    "title": "Den här skärmen finns inte.",
+    "home": "Gå till startskärmen"
   }
 }

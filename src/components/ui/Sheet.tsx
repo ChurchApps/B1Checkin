@@ -1,6 +1,6 @@
 import { recordActivity } from "../../hooks/usePrivacyTimer";
 import React from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useAppTheme } from "../../theme";
 
@@ -21,11 +21,12 @@ export const Sheet: React.FC<Props> = ({ visible, onClose, dismissible = true, m
         <Pressable
           style={{ flex: 1, backgroundColor: theme.colors.overlay, alignItems: "center", justifyContent: "center", padding: theme.spacing.xl }}
           onPress={() => dismissible && onClose?.()}>
-          <Animated.View entering={FadeInDown.duration(220)} style={{ width: "100%", maxWidth }}>
-            <Pressable onPress={() => {}}>
-              <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl, padding: theme.spacing.xl, ...theme.elevation.e3 }}>
+          <Animated.View entering={FadeInDown.duration(220)} style={{ width: "100%", maxWidth, maxHeight: "100%" }}>
+            <Pressable onPress={() => {}} style={{ flexShrink: 1, backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl, ...theme.elevation.e3 }}>
+              {/* Taller than the room above the keyboard: scroll, so the buttons at the end stay reachable. */}
+              <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }} contentContainerStyle={{ padding: theme.spacing.xl }}>
                 {children}
-              </View>
+              </ScrollView>
             </Pressable>
           </Animated.View>
         </Pressable>

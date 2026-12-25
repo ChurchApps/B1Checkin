@@ -12,7 +12,7 @@ interface Props {
 }
 
 // Phone / last-name search from the lookup screen, trimmed down for the check-out screen.
-export const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId, onReset }) => {
+const HouseholdSearch: React.FC<Props> = ({ onSelect, loadingPersonId, onReset }) => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const { height: windowHeight } = useWindowDimensions();

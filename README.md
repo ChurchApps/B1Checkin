@@ -6,6 +6,17 @@
 
 See [the kiosk deployment guide](SELFHOST.md) for a LAN installation, local SQLite tests and staffed arrivals during an outage.
 
+## Printers
+
+| Printer | How it is found |
+| --- | --- |
+| Brother QL with WiFi or Ethernet | Network scan, or by IP address |
+| Zebra ZPL printers | Network scan, or by IP address |
+| Other network label printers that understand ZPL or TSPL (203 or 300 dpi) | By IP address |
+| Network receipt printers that understand ESC/POS (80 mm) | By IP address |
+
+Labels are 3.5 × 1.1 inches. Calibrate a ZPL or TSPL printer to its labels before use. Printers entered by IP address must accept raw printing on port 9100.
+
 ## Preview
 
 <div style="display: flex;gap: 10px;">
@@ -17,7 +28,7 @@ See [the kiosk deployment guide](SELFHOST.md) for a LAN installation, local SQLi
 
 ### 🤝 Help Support Us
 
-The only reason this program is free is because of the generous support from users. If you want to support us to keep this free, please head over to [ChurchApps](https://churchapps/partner) or [sponsor us on GitHub](https://github.com/sponsors/ChurchApps/). Thank you so much!
+The only reason this program is free is because of the generous support from users. If you want to support us to keep this free, please head over to [ChurchApps](https://churchapps.org/partner) or [sponsor us on GitHub](https://github.com/sponsors/ChurchApps/). Thank you so much!
 
 ### 🏘️ Join the Community
 
@@ -36,7 +47,7 @@ If you would like to contribute in any way, head over to our [Slack Channel](htt
 If you'd like to set up the project locally, see our [development guide](https://churchapps.org/dev). The short version is:
 
 1. **Install** the dependencies with: `yarn install --immutable`
-2. **Configure** - Copy `dotenv.sample.txt` to `.env` and set the API URLs. Restart Metro with `yarn start --clear` after changing the environment. On a physical tablet, use the development computer’s LAN address to reach local APIs.
+2. **Configure** - Copy `dotenv.sample.txt` to `.env` and choose which servers to use. Restart Metro with `yarn start --clear` after changing it.
 3. **Start React Native** - Run `yarn start` to start the React Native server.
 4. **Install Android App** - In Android Studio open the /android folder and click the run button to install the app on your device. It will initially load with the logo missing, you need to connect it to the ReactNative server.
 5. **Connect App to React Native** - Either shake the device or run `adb shell input keyevent 82` to open the developer menu. Go to settings, Debug server host and enter YourIP:8081. Restart the app and it should work properly.

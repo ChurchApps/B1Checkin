@@ -49,7 +49,7 @@ function SelectChurch() {
       router.replace(CachedData.kioskPin ? "/services" : "/setPin");
     } catch {
       setSelectingId(null);
-      Utils.snackBar(t("services.loadError"), "error");
+      Utils.snackBar(t("diagnostics.checkConnection"), "error");
     }
   };
 

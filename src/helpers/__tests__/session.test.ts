@@ -139,3 +139,13 @@ test("staff recovery is scoped to the signed-in user, API, church and service an
   await SessionHelper.clear();
   expect(await arrivalCounts([first, second])).toEqual(new Map());
 });
+
+it("signing out leaves nothing of the last church on the station", async () => {
+  await AsyncStorage.multiSet([["@KioskPIN", "2468"], ["@SelectedChurchId", "1"], ["@ChurchAppearance", "{}"], ["@CheckinTheme", "{}"], ["@Printer", "{}"]]);
+  await SecureStore.setItemAsync("userJwt", "user.jwt");
+  CachedData.kioskPin = "2468";
+  await SessionHelper.signOut();
+  expect(await SecureStore.getItemAsync("userJwt")).toBeNull();
+  expect(CachedData.kioskPin).toBe("");
+  expect(await AsyncStorage.getAllKeys()).toEqual(["@Printer"]);
+});

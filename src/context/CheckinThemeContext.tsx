@@ -20,13 +20,11 @@ const DEFAULT_THEME: CheckinThemeConfig = { colors: DEFAULT_COLORS, backgroundIm
 interface CheckinThemeContextType {
   theme: CheckinThemeConfig;
   loadTheme: (churchId: string) => Promise<void>;
-  isLoaded: boolean;
 }
 
 const CheckinThemeContext = createContext<CheckinThemeContextType>({
   theme: DEFAULT_THEME,
-  loadTheme: async () => {},
-  isLoaded: false
+  loadTheme: async () => {}
 });
 
 export const useCheckinTheme = () => useContext(CheckinThemeContext);
@@ -55,7 +53,6 @@ function mergeWithDefaults(data: Partial<CheckinThemeConfig>): CheckinThemeConfi
 
 export const CheckinThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<CheckinThemeConfig>(DEFAULT_THEME);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   const loadTheme = async (churchId: string) => {
     try {
@@ -92,7 +89,6 @@ export const CheckinThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
               const merged = mergeWithDefaults(legacyData);
               setTheme(merged);
               await AsyncStorage.setItem("@CheckinTheme", JSON.stringify(merged));
-              setIsLoaded(true);
               return;
             }
           }
@@ -135,13 +131,11 @@ export const CheckinThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
           }
         });
       }
-    } finally {
-      setIsLoaded(true);
     }
   };
 
   return (
-    <CheckinThemeContext.Provider value={{ theme, loadTheme, isLoaded }}>
+    <CheckinThemeContext.Provider value={{ theme, loadTheme }}>
       {children}
     </CheckinThemeContext.Provider>
   );

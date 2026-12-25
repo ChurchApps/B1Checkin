@@ -30,6 +30,7 @@ dependencies {
   implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:${getKotlinVersion()}"
   implementation files('libs/BrotherPrintLibrary.aar')
   implementation files('libs/ZSDK_ANDROID_API.jar')
+  testImplementation 'junit:junit:4.13.2'
 }
 
 def safeExtGet(prop, fallback) {

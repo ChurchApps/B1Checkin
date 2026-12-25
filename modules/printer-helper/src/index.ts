@@ -14,14 +14,6 @@ export function printUris(uriList: string): void {
   PrinterHelperModule.printUris(uriList);
 }
 
-export function configure(): void {
-  PrinterHelperModule.configure();
-}
-
-export function getStatus(): string {
-  return PrinterHelperModule.getStatus();
-}
-
 export function addStatusListener(listener: (event: StatusUpdatedEvent) => void): EventSubscription {
   return PrinterHelperModule.addListener("StatusUpdated", listener);
 }

@@ -28,6 +28,11 @@ export class EligibilityHelper {
     return months;
   }
 
+  // A typed birth date: "YYYY-MM-DD", a real day, not in the future.
+  static isBirthDate(text: string, today: Date = new Date()): boolean {
+    return /^\d{4}-\d{2}-\d{2}$/.test(text) && this.parseBirthDate(text).getTime() <= today.getTime();
+  }
+
   // A birth date is a calendar day. ISO date-only values and midnight UTC
   // from JSON must not become the previous day on kiosks west of UTC.
   static parseBirthDate(value: Date | string): Date {

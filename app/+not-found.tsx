@@ -1,10 +1,12 @@
 import React from "react";
 import { router, Stack } from "expo-router";
 import { View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Button, EmptyState } from "../src/components/ui";
 import { useAppTheme } from "../src/theme";
 
 function NotFoundScreen() {
+  const { t } = useTranslation();
   const theme = useAppTheme();
   return (
     <>
@@ -12,8 +14,8 @@ function NotFoundScreen() {
       <View style={{ flex: 1, backgroundColor: theme.colors.canvas, alignItems: "center", justifyContent: "center", padding: theme.spacing.xl }}>
         <EmptyState
           icon="explore-off"
-          title="This screen doesn't exist."
-          action={<Button label="Go to home screen" onPress={() => router.replace("/")} fullWidth />}
+          title={t("notFound.title")}
+          action={<Button label={t("notFound.home")} onPress={() => router.replace("/")} fullWidth />}
         />
       </View>
     </>

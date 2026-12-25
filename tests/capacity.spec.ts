@@ -6,6 +6,7 @@ import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO } from "./helpers/
 // next child into that room must be rejected with a named-room error.
 test.beforeAll(async ({ request }) => {
   const { attendance } = await apiLogin(request);
+  await deleteVisitsForPeople(request, attendance, DEMO.serviceId, DEMO.smiths);
   for (const personId of DEMO.davisKids) {
     await directCheckin(request, attendance, { serviceId: DEMO.serviceId, personId, serviceTimeId: DEMO.serviceTimeId, groupId: DEMO.elementaryK2 });
   }

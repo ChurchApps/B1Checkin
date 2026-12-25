@@ -55,8 +55,6 @@
     "changePin": "Beheerderspincode wijzigen",
     "changePrinter": "Printer wijzigen",
     "changeService": "Dienst wijzigen",
-    "mannedMode": "Bemand station",
-    "mannedModeHint": "Voegt uitchecken, oproepen, opnieuw afdrukken en profiel bewerken toe",
     "setPin": "Beheerderspincode instellen",
     "startOnScanner": "Starten met scanner",
     "startOnScannerHint": "Opent de camera om een code te scannen en keert daar na elke check-in naar terug",
@@ -65,7 +63,6 @@
   },
   "checkinComplete": {
     "allSet": "U bent helemaal klaar!",
-    "checkinError": "Er ging iets mis. Vraag een vrijwilliger om hulp.",
     "gateChangeRooms": "Ruimtes wijzigen",
     "gateFull": "ruimte is vol of gesloten",
     "gateNeedsVolunteer": "heeft nog een vrijwilliger nodig",
@@ -155,11 +152,11 @@
     "mobilePhone": "Mobiele telefoon",
     "nametagNotes": "Opmerkingen voor naamkaartje",
     "saveFailed": "Opslaan is mislukt. Probeer het opnieuw.",
-    "title": "Profiel bewerken"
+    "title": "Profiel bewerken",
+    "birthDateInvalid": "Voer een bestaande datum in als JJJJ-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Weet u zeker dat u wilt uitloggen?",
-    "secretMenuTitle": "Geheim menu"
+    "logoutConfirm": "Weet u zeker dat u wilt uitloggen?"
   },
   "household": {
     "addGuest": "Een gast toevoegen",
@@ -260,7 +257,6 @@
     "ipAddress": "IP-adres",
     "model": "Printermodel",
     "noPrinter": "Geen printer",
-    "noPrinterSelected": "Geen printer geselecteerd",
     "noneFound": "Geen printers gevonden op dit netwerk",
     "rescan": "Opnieuw zoeken",
     "saveRestart": "Opslaan en herstarten",
@@ -269,7 +265,11 @@
     "subtitle": "Kies een printer voor naamkaartjes en labels",
     "testPrint": "Testafdruk",
     "title": "Selecteer een printer",
-    "usePrinter": "Deze printer gebruiken"
+    "usePrinter": "Deze printer gebruiken",
+    "share": "Delen",
+    "clear": "Wissen",
+    "logEmpty": "Nog geen logregels. Tik op Testafdruk om printerdiagnose vast te leggen.",
+    "otherHint": "Niet in de lijst? De meeste andere netwerklabelprinters begrijpen ZPL of TSPL en bonprinters ESC/POS. Raadpleeg de handleiding van uw printer."
   },
   "scan": {
     "codeNotFound": "Geen actieve check-in gevonden voor deze code. Check eerst in op uw telefoon.",
@@ -303,7 +303,9 @@
     "none": "Geen",
     "outsideRange": "Buiten de leeftijdsgroep",
     "subtitle": "Kies een groep voor {{serviceName}}",
-    "title": "Selecteer een groep"
+    "title": "Selecteer een groep",
+    "full": "Vol",
+    "open": "Open"
   },
   "services": {
     "checkinNotOpen": "Inchecken voor deze dienst is nu niet mogelijk.",
@@ -356,5 +358,24 @@
     "done": "Klaar",
     "find": "Zoeken",
     "select": "Kiezen"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Wijzig dit alleen als uw kerk een eigen B1-server heeft.",
+    "address": "Serveradres",
+    "standard": "Standaardserver",
+    "connect": "Verbinden",
+    "useStandard": "De standaardserver gebruiken",
+    "confirmTitle": "Van server wisselen?",
+    "confirmMessage": "Dit station wordt afgemeld en de pincode en wachtlijsten worden gewist.",
+    "confirm": "Server wijzigen",
+    "invalid": "Voer een beveiligd adres in, zoals https://church.example.org/api",
+    "unreachable": "Dit adres is niet bereikbaar. Controleer de spelling en of de server actief is.",
+    "notB1": "Dit adres antwoordde, maar het is geen B1-server.",
+    "saveFailed": "De server kon niet worden gewijzigd. Probeer het opnieuw."
+  },
+  "notFound": {
+    "title": "Dit scherm bestaat niet.",
+    "home": "Naar het startscherm"
   }
 }

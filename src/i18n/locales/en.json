@@ -52,19 +52,9 @@
   },
   "admin": {
     "backToKiosk": "Back to Kiosk",
-    "broadcastConfirmLabel": "Type EMERGENCY to confirm",
-    "broadcastFailed": "Couldn't send the broadcast. Please try again.",
-    "broadcastHint": "Texts every checked-in household's guardians for the selected service.",
-    "broadcastMessage": "Message",
-    "broadcastResult": "Sent to {{sent}} phone(s). {{skipped}} skipped.",
-    "broadcastSend": "Send broadcast",
     "changePin": "Change Admin PIN",
     "changePrinter": "Change Printer",
     "changeService": "Change Service",
-    "emergencyBroadcast": "Emergency broadcast",
-    "mannedMode": "Manned station mode",
-    "mannedModeHint": "Adds check-out, paging, reprint, and profile editing",
-    "noProvider": "No SMS provider configured — set one up in B1Admin Texting settings.",
     "setPin": "Set Admin PIN",
     "startOnScanner": "Start on scanner",
     "startOnScannerHint": "Opens the camera to scan a code, and returns to it after each check-in",
@@ -73,7 +63,6 @@
   },
   "checkinComplete": {
     "allSet": "You're all set!",
-    "checkinError": "Something didn't go through — please see a volunteer.",
     "gateChangeRooms": "Change Rooms",
     "gateFull": "room is full or closed",
     "gateNeedsVolunteer": "needs another volunteer",
@@ -95,7 +84,6 @@
     "codeNotFound": "No active check-ins match that code. Please try again.",
     "confirm": "Check Out",
     "lookupError": "Couldn't look up that code. Please try again.",
-    "noProvider": "No SMS provider configured — set one up in B1Admin Texting settings.",
     "notAuthorizedMessage": "{{name}} is flagged as not authorized for pickup. Follow your child-safety procedure.",
     "notAuthorizedTitle": "Not authorized for pickup",
     "newSearch": "New search",
@@ -104,13 +92,6 @@
     "other": "Other",
     "otherNamePlaceholder": "Enter name",
     "override": "Override",
-    "pageCustomPlaceholder": "Custom message",
-    "pageFailed": "Couldn't send the page. Please try again.",
-    "pageParent": "Page parent",
-    "pagePresetGeneric": "Please come to check-in.",
-    "pagePresetRoom": "Please come to {{room}}.",
-    "pageSend": "Send custom message",
-    "pageSent": "Sent to {{sent}} phone(s). {{skipped}} skipped.",
     "reprint": "Reprint labels",
     "reprintFailed": "Couldn't reprint labels.",
     "reprinted": "Labels sent to printer",
@@ -171,11 +152,11 @@
     "mobilePhone": "Mobile Phone",
     "nametagNotes": "Name Tag Notes",
     "saveFailed": "Couldn't save. Please try again.",
-    "title": "Edit Profile"
+    "title": "Edit Profile",
+    "birthDateInvalid": "Enter a real date as YYYY-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Are you sure you want to logout?",
-    "secretMenuTitle": "Secret Menu"
+    "logoutConfirm": "Are you sure you want to logout?"
   },
   "household": {
     "addGuest": "Add a Guest",
@@ -276,7 +257,6 @@
     "ipAddress": "IP address",
     "model": "Printer model",
     "noPrinter": "No Printer",
-    "noPrinterSelected": "No printer selected",
     "noneFound": "No printers found on this network",
     "rescan": "Rescan",
     "saveRestart": "Save & Restart",
@@ -285,7 +265,11 @@
     "subtitle": "Choose a printer for printing name tags and labels",
     "testPrint": "Test Print",
     "title": "Select a Printer",
-    "usePrinter": "Use This Printer"
+    "usePrinter": "Use This Printer",
+    "share": "Share",
+    "clear": "Clear",
+    "logEmpty": "No log entries yet. Tap Test Print to capture printer diagnostics.",
+    "otherHint": "Not listed? Most other network label printers understand ZPL or TSPL, and receipt printers understand ESC/POS. Check your printer's manual."
   },
   "scan": {
     "codeNotFound": "No active check-ins match that code. Check in on your phone first.",
@@ -319,7 +303,9 @@
     "none": "None",
     "outsideRange": "Outside age range",
     "subtitle": "Choose a group for {{serviceName}}",
-    "title": "Select a Group"
+    "title": "Select a Group",
+    "full": "Full",
+    "open": "Open"
   },
   "services": {
     "checkinNotOpen": "Check-in isn't open for this service right now.",
@@ -372,5 +358,24 @@
     "done": "Done",
     "find": "Find",
     "select": "Select"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Only change this if your church runs its own B1 server.",
+    "address": "Server address",
+    "standard": "Standard server",
+    "connect": "Connect",
+    "useStandard": "Use the standard server",
+    "confirmTitle": "Change servers?",
+    "confirmMessage": "This station will sign out and clear its PIN and waiting lists.",
+    "confirm": "Change server",
+    "invalid": "Enter a secure address, such as https://church.example.org/api",
+    "unreachable": "Couldn't reach that address. Check the spelling and that the server is running.",
+    "notB1": "That address answered, but it isn't a B1 server.",
+    "saveFailed": "Couldn't change the server. Please try again."
+  },
+  "notFound": {
+    "title": "This screen doesn't exist.",
+    "home": "Go to home screen"
   }
 }

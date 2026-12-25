@@ -3,13 +3,12 @@ import { Animated, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView,
 import { MaterialIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
-import { ApiHelper, FirebaseHelper, LoginResponseInterface, screenNavigationProps, SessionHelper, Utilities } from "../src/helpers";
+import { ApiHelper, FirebaseHelper, LoginResponseInterface, SessionHelper, Utilities } from "../src/helpers";
+import ServerLink from "../src/components/ServerLink";
 import { useAppTheme } from "../src/theme";
 import { Button, Card, TextField } from "../src/components/ui";
 
-interface Props { navigation: screenNavigationProps }
-
-function Login(_props: Props) {
+function Login() {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
@@ -33,6 +32,7 @@ function Login(_props: Props) {
   };
 
   const login = () => {
+    if (isLoading) return;
     setLoginError("");
     if (!mfaToken) {
       const emailErr = email === "" ? t("login.enterEmail") : !Utilities.validateEmail(email) ? t("login.validEmail") : "";
@@ -43,7 +43,7 @@ function Login(_props: Props) {
     } else if (!mfaCode.trim()) return;
 
     setIsLoading(true);
-    const body = mfaToken ? { mfaToken, mfaCode: mfaCode.trim() } : { email: email, password: password };
+    const body = mfaToken ? { mfaToken, mfaCode: mfaCode.trim() } : { email: email.trim(), password };
     ApiHelper.postAnonymous("/users/login", body, "MembershipApi").then((data: LoginResponseInterface) => {
       setIsLoading(false);
       if (data.mfaRequired) {
@@ -60,7 +60,7 @@ function Login(_props: Props) {
           triggerShake();
           return;
         }
-        SessionHelper.save(userJwt, email, churches, data.user.id).then(() => {
+        SessionHelper.save(userJwt, email.trim(), churches, data.user.id).then(() => {
           setEmail("");
           setPassword("");
           setMfaToken("");
@@ -177,6 +177,7 @@ function Login(_props: Props) {
           </Card>
         </Animated.View>
         <Text style={{ fontSize: 13, fontFamily: theme.fonts.regular, color: theme.colors.textMuted, textAlign: "center", marginTop: theme.spacing.lg }}>{getVersion()}</Text>
+        <ServerLink />
       </ScrollView>
     </KeyboardAvoidingView>
   );

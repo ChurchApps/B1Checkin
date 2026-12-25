@@ -3,12 +3,12 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import Animated, { LinearTransition } from "react-native-reanimated";
-import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, GroupInterface, PersonInterface, screenNavigationProps, ServiceTimeInterface, VisitHelper, VisitInterface, VisitSessionInterface } from "../helpers";
+import { ApiHelper, ArrayHelper, CachedData, EligibilityHelper, EnvironmentHelper, GroupInterface, PersonInterface, ServiceTimeInterface, VisitHelper, VisitInterface, VisitSessionInterface } from "../helpers";
 import MemberServiceTimes from "./MemberServiceTimes";
 import { useAppTheme } from "../theme";
 import { Avatar, Badge, Button, Sheet, TextField } from "./ui";
 
-interface Props { navigation: screenNavigationProps, pendingVisits: VisitInterface[] }
+interface Props { pendingVisits: VisitInterface[] }
 
 const MemberList = (props: Props) => {
   const { t } = useTranslation();
@@ -91,7 +91,6 @@ const MemberList = (props: Props) => {
         </Pressable>
         <MemberServiceTimes
           person={person}
-          navigation={props.navigation}
           selectedMemberId={selectedMemberId}
           pendingVisits={props.pendingVisits}
         />
@@ -117,10 +116,12 @@ const ProfileEditor: React.FC<{ personId: string | null; onClose: () => void }> 
 
   React.useEffect(() => {
     if (!personId) return;
+    let active = true;
     setPerson(null);
     setError("");
     ApiHelper.get("/people/" + personId, "MembershipApi")
       .then((p: PersonInterface) => {
+        if (!active) return;
         setPerson(p);
         setFields({
           first: p.name?.first || "",
@@ -131,11 +132,16 @@ const ProfileEditor: React.FC<{ personId: string | null; onClose: () => void }> 
           nametagNotes: p.nametagNotes || ""
         });
       })
-      .catch(() => setError(t("editPerson.loadFailed")));
+      .catch(() => { if (active) setError(t("editPerson.loadFailed")); });
+    return () => { active = false; };
   }, [personId]);
 
   const save = () => {
     if (!person) return;
+    if (fields.birthDate.trim() && !EligibilityHelper.isBirthDate(fields.birthDate.trim())) {
+      setError(t("editPerson.birthDateInvalid"));
+      return;
+    }
     setSaving(true);
     setError("");
     // POST the freshly loaded person with only these fields changed so nothing else is wiped

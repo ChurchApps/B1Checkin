@@ -27,19 +27,9 @@
   },
   "admin": {
     "backToKiosk": "Buyela ku-Kiosk",
-    "broadcastConfirmLabel": "Bhala EMERGENCY kute ucinisekise",
-    "broadcastFailed": "Kwehlulekile kutfumela umlayeto. Sicela uzame futsi.",
-    "broadcastHint": "Itfumela umlayeto we-SMS kubo bonkhe bazali/bagadi bemindeni lengenile ekubhalisweni kwalenkonzo lekhetsiwe.",
-    "broadcastMessage": "Umlayeto",
-    "broadcastResult": "Kutfunyelwe kumafoni la-{{sent}}. La-{{skipped}} atjiyiwe.",
-    "broadcastSend": "Tfumela umlayeto",
     "changePin": "Shintja i-PIN Yemphatsi",
     "changePrinter": "Shintja Iphrinta",
     "changeService": "Shintja Inkonzo",
-    "emergencyBroadcast": "Umlayeto Wesiphutfumo",
-    "mannedMode": "Simo Sesikhungo Lesiphetfwe Ngumuntu",
-    "mannedModeHint": "Yengeta kuphuma, kubita, kuphrinta kabusha, kanye nekuhlela iphrofayela",
-    "noProvider": "Akukho sikhungo se-SMS lesihlelwe — sihlele ku-B1Admin ngaphansi kwetilungiselelo teTexting.",
     "setPin": "Hlela i-PIN Yemphatsi",
     "subtitle": "Phatsa tilungiselelo tewekiosk yakho",
     "title": "Tilungiselelo Temphatsi",
@@ -48,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Konkhe kulungile!",
-    "checkinError": "Kukhona lokungakahambanga kahle — sicela ubone ivolontiya.",
     "gateChangeRooms": "Shintja Emakamelo",
     "gateFull": "ligumbi ligcwele noma livaliwe",
     "gateNeedsVolunteer": "kudzingeka lenye ivolontiya",
@@ -74,20 +63,12 @@
     "lookupError": "Kwehlulekile kufuna leliskhodi. Sicela uzame futsi.",
     "newSearch": "Kusesha lokusha",
     "noActive": "Kute lobhalisiwe kulelikhaya nyalo.",
-    "noProvider": "Akukho sikhungo se-SMS lesihlelwe — sihlele ku-B1Admin ngaphansi kwetilungiselelo teTexting.",
     "notAuthorizedMessage": "{{name}} umakiwe njengalongavunyelwe kutsatfwa. Landzela inchubo yakho yekuphepha kwebantfwana.",
     "notAuthorizedTitle": "Akavunyelwe Kutsatfwa",
     "nothingToPrint": "Akukho emalebula lokuphrinta.",
     "other": "Lomunye",
     "otherNamePlaceholder": "Faka libito",
     "override": "Yeqa",
-    "pageCustomPlaceholder": "Umlayeto lokhetsekile",
-    "pageFailed": "Kwehlulekile kutfumela sibito. Sicela uzame futsi.",
-    "pageParent": "Bita umtali",
-    "pagePresetGeneric": "Sicela wete ekubhalisweni.",
-    "pagePresetRoom": "Sicela wete ku-{{room}}.",
-    "pageSend": "Tfumela umlayeto lokhetsekile",
-    "pageSent": "Kutfunyelwe kumafoni la-{{sent}}. La-{{skipped}} atjiyiwe.",
     "pickingUp": "Lolandzako — {{name}}",
     "reprint": "Phrinta kabusha emalebula",
     "reprinted": "Emalebula atfunyelwe kuphrinta",
@@ -146,11 +127,11 @@
     "mobilePhone": "Lucingo Lweselula",
     "nametagNotes": "Umbhalo Welebula Yebito",
     "saveFailed": "Kwehlulekile kugcina. Sicela uzame futsi.",
-    "title": "Hlela Iphrofayela"
+    "title": "Hlela Iphrofayela",
+    "birthDateInvalid": "Faka lusuku lwangempela njenge YYYY-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Uciniseka yini kutsi ufuna kuphuma?",
-    "secretMenuTitle": "Imenyu Lefihlekile"
+    "logoutConfirm": "Uciniseka yini kutsi ufuna kuphuma?"
   },
   "household": {
     "addGuest": "Engeta Sivakashi",
@@ -244,7 +225,6 @@
   "printers": {
     "diagnostics": "Kuhlolwa",
     "noPrinter": "Ayikho Iphrinta",
-    "noPrinterSelected": "Ayikho iphrinta lekhetsiwe",
     "noneFound": "Ayikho tiphrinta letitfolakele kulelinethiwekhi",
     "rescan": "Skena Futsi",
     "saveRestart": "Gcina & Cala Kabusha",
@@ -257,7 +237,11 @@
     "enterIpHint": "Bhala likheli lephrinta uma kuskena kungayitfoli",
     "ipAddress": "Likheli le-IP",
     "model": "Luhlobo lwephrinta",
-    "usePrinter": "Sebentisa Lephrinta"
+    "usePrinter": "Sebentisa Lephrinta",
+    "share": "Yabelana",
+    "clear": "Sula",
+    "logEmpty": "Kute lokubhaliwe kwamanje. Cindzetela Hlola Kuphrinta kute utfole lwati lweprinta.",
+    "otherHint": "Ayikho eluhlwini? Emaprinta lamanyenti emalebula enethiwekhi asebentisa i-ZPL noma i-TSPL, bese emaprinta emarisidi asebentisa i-ESC/POS. Buka incwadzi yeprinta yakho."
   },
   "scan": {
     "codeNotFound": "Akukho kubhalisa lokusebentako lokuhambelana naleliskhodi. Bhalisa efownini yakho kucala.",
@@ -291,7 +275,9 @@
     "none": "Kute",
     "outsideRange": "Ngaphandle kwebudzala lobufanele",
     "subtitle": "Khetsa licembu le-{{serviceName}}",
-    "title": "Khetsa Licembu"
+    "title": "Khetsa Licembu",
+    "full": "Igcwele",
+    "open": "Ivuliwe"
   },
   "services": {
     "checkinNotOpen": "Kungena kwalenkonzo akuvulekile nyalo.",
@@ -372,5 +358,24 @@
   },
   "labels": {
     "ageMonths": "Tinyanga: {{count}}"
+  },
+  "server": {
+    "title": "Iseva",
+    "subtitle": "Kushintje kuphela nangabe libandla lakho linesayo iseva ye-B1.",
+    "address": "Likheli leseva",
+    "standard": "Iseva levamile",
+    "connect": "Xhuma",
+    "useStandard": "Sebentisa iseva levamile",
+    "confirmTitle": "Shintja iseva?",
+    "confirmMessage": "Lesiteshi sitawuphuma futsi sisule i-PIN yaso neluhla lwalabalindzile.",
+    "confirm": "Shintja iseva",
+    "invalid": "Faka likheli leliphephile, njenge https://church.example.org/api",
+    "unreachable": "Asikhonanga kufinyelela kulelo kheli. Hlola sipelingi nekutsi iseva iyasebenta yini.",
+    "notB1": "Lelo kheli liphendvulile, kodvwa akusiyo iseva ye-B1.",
+    "saveFailed": "Asikhonanga kushintja iseva. Sicela uzame futsi."
+  },
+  "notFound": {
+    "title": "Lesikrini asikho.",
+    "home": "Buyela esikrinini sekucala"
   }
 }

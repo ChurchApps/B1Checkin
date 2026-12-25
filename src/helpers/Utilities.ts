@@ -1,9 +1,3 @@
-export type screenNavigationProps = {
-  navigate: (screen: string, params?: object) => void;
-  goBack: () => void;
-  replace: (screen: string, params?: object) => void;
-};
-
 export class Utilities {
 
   public static validateEmail = (email: string) => {

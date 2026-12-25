@@ -2,6 +2,12 @@
 
 B1Checkin can run as a static web kiosk on your network. Provide an existing ChurchApps API with Membership and Attendance on the same base URL, your media host, and the B1App site for the church. A self-host build targets **one B1App site** for guest registration. Only enable QR guest registration for that church. Each address must be reachable from the tablet.
 
+## Use the store app with your own server
+
+The app from the app stores can also use your API without a separate build. On the login screen tap **Server** at the bottom, or open **Admin Settings → Server**, and enter your API's address, such as `https://church.example.org/api`. The app checks that the address answers as a B1 server with Membership and Attendance, signs the station out and starts using it. Photos load from `/content` under the same address. **Use the standard server** switches back.
+
+The address must use HTTPS with a certificate the tablet trusts. Guest registration by QR code is off on these stations, because the app does not know the address of your B1App site. Nothing is sent to ChurchApps analytics. Crash reports still go to ChurchApps and updates still come from its servers, so make your own build if the station must contact only your network.
+
 ## Build and serve
 
 Use Node 22.18+ and the Yarn version pinned by the project. From this directory run

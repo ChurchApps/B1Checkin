@@ -5,14 +5,12 @@ import { MaterialIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming, ZoomIn } from "react-native-reanimated";
 import { router } from "expo-router";
-import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, LabelHelper, PersonInterface, PrinterLog, screenNavigationProps, VisitHelper } from "../src/helpers";
+import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, LabelHelper, PersonInterface, PrinterLog, VisitHelper } from "../src/helpers";
 import PrintUI, { PrintRecovery } from "../src/components/PrintUI";
 import ConfettiCelebration from "../src/components/ConfettiCelebration";
 import Header from "../src/components/Header";
 import { useAppTheme } from "../src/theme";
 import { Avatar, Button, Screen, StepIndicator, Sheet } from "../src/components/ui";
-
-interface Props { navigation: screenNavigationProps; }
 
 interface GateViolation { groupId: string; groupName: string; reason: "capacity" | "ratio" | "notOpen"; }
 
@@ -29,7 +27,7 @@ const parseGate = (error: unknown): { status: number; body: any } | null => {
   try { return { status: Number(match[1]), body: JSON.parse(match[2]) }; } catch { return { status: Number(match[1]), body: null }; }
 };
 
-const CheckinComplete = (props: Props) => {
+const CheckinComplete = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const [htmlLabels, setHtmlLabels] = React.useState<string[]>([]);
@@ -78,27 +76,31 @@ const CheckinComplete = (props: Props) => {
       setConfirmed(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       if (CachedData.printer?.ipAddress) await print(securityCode);
-      else startOver(milestonesRef.current.length > 0);
+      else startOver();
     } catch (error) {
       inFlight.current = false;
       const gate = parseGate(error);
       if (gate?.status === 409 && gate.body?.warning) { setGateWarning(gate.body.groups || []); return; }
       if (gate?.status === 409) { setGateError(gate.body?.groups || []); return; }
       console.error("Error during checkin:", error);
+      // Staff have to look into this one, so it stays up until someone leaves it or the idle timer clears it.
       setCheckinFailed(true);
-      startOver();
+      CachedData.clearFamily();
     }
   };
 
-  const startOver = (hasMilestone?: boolean) => {
+  const startOver = () => {
     CachedData.clearFamily();
     setHtmlLabels([]);
-    redirectToLookup(hasMilestone);
+    const minMs = milestonesRef.current.length > 0 ? MIN_SHOWN_MILESTONE_MS : MIN_SHOWN_MS;
+    const delay = Math.max(minMs - (Date.now() - mountedAtRef.current), TAP_GUARD_MS);
+    setReturnDelay(delay);
+    redirectTimerRef.current = setTimeout(goToLookup, delay);
   };
 
   const handlePrintComplete = () => {
     setPrintStatus("done");
-    startOver(milestonesRef.current.length > 0);
+    startOver();
   };
 
   const goToLookup = () => {
@@ -111,13 +113,6 @@ const CheckinComplete = (props: Props) => {
   const handleTap = () => {
     if (Date.now() - mountedAtRef.current < TAP_GUARD_MS) return;
     goToLookup();
-  };
-
-  const redirectToLookup = (hasMilestone?: boolean) => {
-    const minMs = hasMilestone ? MIN_SHOWN_MILESTONE_MS : MIN_SHOWN_MS;
-    const delay = Math.max(minMs - (Date.now() - mountedAtRef.current), TAP_GUARD_MS);
-    setReturnDelay(delay);
-    redirectTimerRef.current = setTimeout(goToLookup, delay);
   };
 
   const print = async (securityCode: string) => {
@@ -164,10 +159,6 @@ const CheckinComplete = (props: Props) => {
           }
         }
         return typeof data?.securityCode === "string" ? data.securityCode : "";
-      })
-      .catch(error => {
-        console.error("Error during checkin:", error);
-        throw error;
       });
   };
 
@@ -229,7 +220,7 @@ const CheckinComplete = (props: Props) => {
 
   if (!confirmed && !gateWarning && !gateError) {
     return (
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />}>
+      <Screen header={<Header />}>
         <View style={{ alignItems: "center", gap: theme.spacing.lg, padding: theme.spacing.xl }}>
           <Text style={{ ...theme.type.h1, color: checkinFailed ? theme.colors.danger : theme.colors.textPrimary }}>
             {checkinFailed ? t("arrivals.unconfirmed") : t("arrivals.confirming")}
@@ -247,7 +238,7 @@ const CheckinComplete = (props: Props) => {
 
   if (gateError) {
     return (
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} scroll={false}>
+      <Screen header={<Header />} scroll={false}>
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: theme.spacing.lg, padding: theme.spacing.lg }}>
           <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: theme.colors.dangerBg, alignItems: "center", justifyContent: "center" }}>
             <MaterialIcons name="block" size={52} color={theme.colors.danger} />
@@ -269,7 +260,7 @@ const CheckinComplete = (props: Props) => {
 
   return (
     <>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} scroll={false}>
+      <Screen header={<Header />} scroll={false}>
         {confirmed && <Pressable style={{ flex: 1 }} onPress={handleTap} disabled={returnDelay === 0}>
           <StepIndicator steps={[t("steps.find"), t("steps.select"), t("steps.done")]} current={2} style={{ marginTop: theme.spacing.lg }} />
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: theme.spacing.md }}>

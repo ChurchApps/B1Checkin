@@ -1,103 +1,94 @@
 package church.b1.checkin.printer
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
-import android.provider.MediaStore
 import androidx.core.os.bundleOf
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.io.IOException
+import java.util.concurrent.Callable
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
+
+private const val SOURCE = "PrinterHelperModule.kt"
 
 class PrinterHelperModule : Module() {
-    private val providers: Map<String, PrintProviderInterface> = mapOf(
-        "Brother" to BrotherProvider(),
-        "Zebra" to ZebraProvider()
+    private class Target(val brand: String, val model: String, val address: String)
+
+    private val providers: Map<String, PrintProvider> = mapOf(
+        "Brother" to BrotherProvider { appContext.reactContext },
+        "Zebra" to ZebraProvider(),
+        "Other" to OtherProvider()
     )
-    private var activeProvider: PrintProviderInterface? = null
-    private var status = "Pending init"
+    private val printing = Executors.newSingleThreadExecutor()
+    private val latestJob = AtomicInteger()
+    @Volatile private var target = Target("Brother", "", "")
 
     override fun definition() = ModuleDefinition {
         Name("PrinterHelper")
 
         Events("StatusUpdated", "onError", "onEvent")
 
-        // Wire up callbacks for all providers
-        for ((_, provider) in providers) {
-            provider.onError = { source, message ->
-                sendEvent("onError", bundleOf("source" to source, "message" to message))
-            }
-            provider.onEvent = { eventType, source, message ->
-                sendEvent("onEvent", bundleOf("eventType" to eventType, "source" to source, "message" to message))
-            }
-        }
-
-        AsyncFunction("scan") {
-            val executor = Executors.newFixedThreadPool(providers.size)
-            val futures = providers.map { (brand, provider) ->
-                brand to executor.submit<Array<String>> { provider.scan() }
-            }
-
-            val allResults = mutableListOf<String>()
-            for ((brand, future) in futures) {
-                try {
-                    val results = future.get()
-                    for (result in results) {
-                        allResults.add("$brand~$result")
-                    }
-                } catch (_: Exception) {
-                    // Skip providers that fail to scan
-                }
-            }
-            executor.shutdown()
-
-            allResults.joinToString(",")
-        }
+        AsyncFunction("scan") { scan() }
 
         Function("checkInit") { ip: String, model: String, brand: String ->
-            val context = appContext.reactContext ?: return@Function
-            val providerBrand = brand.ifEmpty { "Brother" }
-            activeProvider = providers[providerBrand] ?: providers["Brother"]
-            activeProvider?.checkInit(context, ip, model)
-            if (ip.isNotEmpty()) {
-                updateStatus(ip)
-            } else {
-                updateStatus("No Printer")
-            }
+            target = Target(if (brand in providers) brand else "Brother", model, ip)
+            event("Model Selected", "Printer Model - $model")
+            sendEvent("StatusUpdated", bundleOf("status" to ip.ifEmpty { "No Printer" }))
         }
 
+        // Answers through onEvent and onError. Only the newest job reports, so a slow old one cannot be taken for a retry.
         Function("printUris") { uriList: String ->
-            val context = appContext.reactContext ?: return@Function
-            val provider = activeProvider ?: return@Function
-            val uris = uriList.split(",")
-            val bmps = mutableListOf<Bitmap>()
-
-            for (uriString in uris) {
+            val job = latestJob.incrementAndGet()
+            val printer = target
+            printing.execute {
                 try {
-                    val uri = Uri.parse(uriString)
-                    @Suppress("DEPRECATION")
-                    val bitmap = MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
-                    bmps.add(bitmap)
-                } catch (_: Exception) {
-                    // Skip invalid URIs
+                    print(printer, uriList.split(",").filter { it.isNotEmpty() }, job)
+                } catch (e: Throwable) {
+                    if (job == latestJob.get()) error("Print failed: ${e.message ?: e.javaClass.simpleName}")
                 }
             }
-
-            if (bmps.isNotEmpty()) {
-                provider.printBitmaps(bmps)
-            }
+            Unit
         }
 
-        Function("configure") {
-            activeProvider?.configure()
-        }
+        OnDestroy { printing.shutdown() }
+    }
 
-        Function("getStatus") {
-            status
+    private fun scan(): String {
+        val pool = Executors.newFixedThreadPool(providers.size)
+        try {
+            val searches = providers.map { (brand, provider) -> brand to pool.submit(Callable { provider.scan() }) }
+            return searches.flatMap { (brand, search) ->
+                try {
+                    search.get().also { event("Scan", "$brand - ${it.size}") }.map { "$brand~$it" }
+                } catch (e: Exception) {
+                    // One brand's search failing must not hide the printers another found.
+                    event("Scan", "$brand failed: ${e.cause?.message ?: e.message}")
+                    emptyList()
+                }
+            }.joinToString(",")
+        } finally {
+            pool.shutdown()
         }
     }
 
-    private fun updateStatus(newStatus: String) {
-        status = newStatus
-        sendEvent("StatusUpdated", bundleOf("status" to status))
+    private fun print(printer: Target, uris: List<String>, job: Int) {
+        if (job != latestJob.get()) return
+        if (printer.address.isEmpty()) throw IOException("No printer selected")
+        val labels = uris.map(::load)
+        providers.getValue(printer.brand).print(printer.address, printer.model, labels) {
+            if (job != latestJob.get()) throw IOException("Replaced by a newer print job")
+            event("Print", "Success - Print Image")
+        }
     }
+
+    private fun load(uri: String): Bitmap {
+        val resolver = appContext.reactContext?.contentResolver ?: throw IOException("The app is closing")
+        return resolver.openInputStream(Uri.parse(uri))?.use(BitmapFactory::decodeStream) ?: throw IOException("Could not read the label image")
+    }
+
+    private fun event(type: String, message: String) = sendEvent("onEvent", bundleOf("eventType" to type, "source" to SOURCE, "message" to message))
+
+    private fun error(message: String) = sendEvent("onError", bundleOf("source" to SOURCE, "message" to message))
 }

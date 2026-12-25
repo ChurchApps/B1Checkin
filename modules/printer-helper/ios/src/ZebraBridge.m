@@ -5,6 +5,13 @@
 #import "ZebraPrinter.h"
 #import "ZebraPrinterFactory.h"
 #import "GraphicsUtil.h"
+#import "SGD.h"
+
+// A size setting in printer dots, or 0 when the printer does not say.
+static CGFloat dots(NSString *setting, TcpPrinterConnection *connection) {
+    NSString *answer = [SGD GET:setting withPrinterConnection:connection error:nil];
+    return [[answer stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"\" \r\n"]] integerValue];
+}
 
 @implementation ZebraBridge
 
@@ -37,12 +44,17 @@
         [connection close];
         return error.localizedDescription ?: @"Failed to create printer instance";
     }
+    // An image wider than the print head would be cut off, so shrink it to the media.
+    CGFloat width = CGImageGetWidth(image), height = CGImageGetHeight(image), scale = 1;
+    CGFloat printWidth = dots(@"ezpl.print_width", connection), labelLength = dots(@"zpl.label_length", connection);
+    if (printWidth > 0) scale = MIN(scale, printWidth / width);
+    if (labelLength > 0) scale = MIN(scale, labelLength / height);
     BOOL success = [[printer getGraphicsUtil]
                     printImage:image
                     atX:0
                     atY:0
-                    withWidth:(NSInteger)CGImageGetWidth(image)
-                    withHeight:(NSInteger)CGImageGetHeight(image)
+                    withWidth:(NSInteger)(width * scale)
+                    withHeight:(NSInteger)(height * scale)
                     andIsInsideFormat:NO
                     error:&error];
     [connection close];

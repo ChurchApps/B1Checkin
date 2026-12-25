@@ -13,12 +13,6 @@ export function checkInit(_ip: string, _model: string, _brand: string): void {}
 
 export function printUris(_uriList: string): void {}
 
-export function configure(): void {}
-
-export function getStatus(): string {
-  return "";
-}
-
 export function addStatusListener(_listener: (event: StatusUpdatedEvent) => void): EventSubscription {
   return noSubscription;
 }

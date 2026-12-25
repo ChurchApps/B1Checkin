@@ -30,8 +30,6 @@
     "changePin": "Alterar PIN de Admin",
     "changePrinter": "Alterar Impressora",
     "changeService": "Alterar Culto",
-    "mannedMode": "Modo de estação assistida",
-    "mannedModeHint": "Adiciona check-out por voluntário e edição de perfil",
     "setPin": "Definir PIN de Admin",
     "subtitle": "Gerencie as configurações do dispositivo quiosque",
     "title": "Configurações de Admin",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Tudo pronto!",
-    "checkinError": "Algo não deu certo — por favor, procure um voluntário.",
     "gateNotOpen": "o check-in não está aberto agora",
     "haveAGreatService": "Tenha um ótimo culto.",
     "labelsPrinted": "Crachás impressos",
@@ -130,11 +127,11 @@
     "mobilePhone": "Telefone celular",
     "nametagNotes": "Notas do crachá",
     "saveFailed": "Não foi possível salvar. Por favor, tente novamente.",
-    "title": "Editar perfil"
+    "title": "Editar perfil",
+    "birthDateInvalid": "Digite uma data real no formato AAAA-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Tem certeza de que deseja sair?",
-    "secretMenuTitle": "Menu Secreto"
+    "logoutConfirm": "Tem certeza de que deseja sair?"
   },
   "household": {
     "addGuest": "Adicionar um Visitante",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "Diagnóstico",
     "noPrinter": "Sem Impressora",
-    "noPrinterSelected": "Nenhuma impressora selecionada",
     "noneFound": "Nenhuma impressora encontrada nesta rede",
     "rescan": "Procurar novamente",
     "saveRestart": "Salvar e Reiniciar",
@@ -241,7 +237,11 @@
     "enterIpHint": "Digite o endereço da impressora se a busca não a encontrar",
     "ipAddress": "Endereço IP",
     "model": "Modelo da impressora",
-    "usePrinter": "Usar esta impressora"
+    "usePrinter": "Usar esta impressora",
+    "share": "Compartilhar",
+    "clear": "Limpar",
+    "logEmpty": "Nenhum registro ainda. Toque em Impressão de Teste para capturar o diagnóstico da impressora.",
+    "otherHint": "Não está na lista? A maioria das outras impressoras de etiquetas em rede entende ZPL ou TSPL, e as de recibo, ESC/POS. Consulte o manual da impressora."
   },
   "selectChurch": {
     "emptySubtitle": "Sua conta não tem acesso a nenhuma igreja.",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}} está fechado para check-in. Fazer check-in mesmo assim?",
     "confirmOutsideRange": "{{name}} está fora da faixa etária de {{group}}. Fazer check-in mesmo assim?",
     "eligible": "Elegível",
-    "outsideRange": "Fora da faixa etária"
+    "outsideRange": "Fora da faixa etária",
+    "full": "Cheio",
+    "open": "Aberto"
   },
   "services": {
     "checkinNotOpen": "O check-in deste culto não está aberto agora.",
@@ -356,5 +358,24 @@
     "printing": "Imprimindo suas etiquetas...",
     "subtitle": "Aproxime da câmera o QR code do seu celular",
     "title": "Ler código"
+  },
+  "server": {
+    "title": "Servidor",
+    "subtitle": "Altere somente se a sua igreja tiver o próprio servidor B1.",
+    "address": "Endereço do servidor",
+    "standard": "Servidor padrão",
+    "connect": "Conectar",
+    "useStandard": "Usar o servidor padrão",
+    "confirmTitle": "Trocar de servidor?",
+    "confirmMessage": "Esta estação será desconectada e o PIN e as listas de espera serão apagados.",
+    "confirm": "Trocar servidor",
+    "invalid": "Digite um endereço seguro, como https://church.example.org/api",
+    "unreachable": "Não foi possível acessar esse endereço. Verifique a ortografia e se o servidor está em execução.",
+    "notB1": "Esse endereço respondeu, mas não é um servidor B1.",
+    "saveFailed": "Não foi possível trocar o servidor. Tente novamente."
+  },
+  "notFound": {
+    "title": "Esta tela não existe.",
+    "home": "Ir para a tela inicial"
   }
 }

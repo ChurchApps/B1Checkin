@@ -10,9 +10,7 @@ const read = (file: string) => flatten(JSON.parse(fs.readFileSync(path.join(dir,
 const en = read("en.json");
 const placeholders = (text = "") => (text.match(/{{\w+}}/g) || []).sort();
 
-// Texting parents moved to B1Admin; these strings are left over and no screen shows them.
-const unused = /^(admin|checkout)\.(page|noProvider|broadcast|emergencyBroadcast)/;
-const keys = Object.keys(en).filter(k => !unused.test(k));
+const keys = Object.keys(en);
 
 describe.each(fs.readdirSync(dir).filter(f => f.endsWith(".json") && f !== "en.json"))("%s", file => {
   const texts = read(file);

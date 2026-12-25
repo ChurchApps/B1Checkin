@@ -6,14 +6,12 @@ import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import MemberList from "../src/components/MemberList";
 import CheckinAnnouncement from "../src/components/CheckinAnnouncement";
-import { CachedData, FirebaseHelper, screenNavigationProps, VisitHelper, VisitInterface } from "../src/helpers";
+import { CachedData, FirebaseHelper, VisitHelper, VisitInterface } from "../src/helpers";
 import { useAppTheme } from "../src/theme";
 import { Button, EmptyState, Screen, Sheet, StepIndicator } from "../src/components/ui";
 import { MaterialIcons } from "@expo/vector-icons";
 
-interface Props { navigation: screenNavigationProps; }
-
-const Household = (props: Props) => {
+const Household = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const [pendingVisits, setPendingVisits] = React.useState<VisitInterface[]>([]);
@@ -66,13 +64,13 @@ const Household = (props: Props) => {
 
   return (
     <>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} footer={footer} scroll={false}>
+      <Screen header={<Header />} footer={footer} scroll={false}>
         <StepIndicator steps={[t("steps.find"), t("steps.select"), t("steps.done")]} current={1} style={{ marginTop: theme.spacing.lg }} />
         <Subheader title={t("household.title")} subtitle={t("household.subtitle")} onBack={() => router.back()} />
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: theme.spacing.xl }} style={{ flex: 1 }}>
           {members.length === 0
             ? <EmptyState icon="group-off" title={t("household.emptyTitle")} />
-            : <MemberList navigation={props.navigation} pendingVisits={pendingVisits} />}
+            : <MemberList pendingVisits={pendingVisits} />}
           <Button
             label={t("household.addGuest")}
             variant="ghost"

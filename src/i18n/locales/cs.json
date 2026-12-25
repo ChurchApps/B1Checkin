@@ -30,8 +30,6 @@
     "changePin": "Změnit administrátorský PIN",
     "changePrinter": "Změnit tiskárnu",
     "changeService": "Změnit bohoslužbu",
-    "mannedMode": "Režim obsluhované stanice",
-    "mannedModeHint": "Přidá odhlašování dobrovolníkem a úpravu profilu",
     "setPin": "Nastavit administrátorský PIN",
     "subtitle": "Spravujte nastavení kioskového zařízení",
     "title": "Nastavení administrátora",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Vše je hotovo!",
-    "checkinError": "Něco se nepovedlo – obraťte se prosím na dobrovolníka.",
     "gateNotOpen": "odbavení teď není otevřené",
     "haveAGreatService": "Přejeme vám krásnou bohoslužbu.",
     "labelsPrinted": "Jmenovky vytištěny",
@@ -130,11 +127,11 @@
     "mobilePhone": "Mobilní telefon",
     "nametagNotes": "Poznámky na jmenovku",
     "saveFailed": "Nepodařilo se uložit. Zkuste to prosím znovu.",
-    "title": "Upravit profil"
+    "title": "Upravit profil",
+    "birthDateInvalid": "Zadejte skutečné datum ve tvaru RRRR-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Opravdu se chcete odhlásit?",
-    "secretMenuTitle": "Skrytá nabídka"
+    "logoutConfirm": "Opravdu se chcete odhlásit?"
   },
   "household": {
     "addGuest": "Přidat hosta",
@@ -230,7 +227,6 @@
   "printers": {
     "diagnostics": "Diagnostika",
     "noPrinter": "Žádná tiskárna",
-    "noPrinterSelected": "Nebyla vybrána žádná tiskárna",
     "noneFound": "V této síti nebyly nalezeny žádné tiskárny",
     "rescan": "Hledat znovu",
     "saveRestart": "Uložit a restartovat",
@@ -243,7 +239,11 @@
     "enterIpHint": "Pokud vyhledávání tiskárnu nenajde, zadejte její adresu",
     "ipAddress": "IP adresa",
     "model": "Model tiskárny",
-    "usePrinter": "Použít tuto tiskárnu"
+    "usePrinter": "Použít tuto tiskárnu",
+    "share": "Sdílet",
+    "clear": "Vymazat",
+    "logEmpty": "Zatím žádné záznamy. Klepnutím na Zkušební tisk získáte diagnostiku tiskárny.",
+    "otherHint": "Není v seznamu? Většina ostatních síťových tiskáren štítků rozumí ZPL nebo TSPL a účtenkové tiskárny ESC/POS. Podívejte se do příručky k tiskárně."
   },
   "selectChurch": {
     "emptySubtitle": "Váš účet nemá přístup k žádnému sboru.",
@@ -266,7 +266,9 @@
     "eligible": "Vhodné",
     "outsideRange": "Mimo věkové rozmezí",
     "groupCount_few": "{{count}} skupiny",
-    "groupCount_many": "{{count}} skupiny"
+    "groupCount_many": "{{count}} skupiny",
+    "full": "Plno",
+    "open": "Otevřeno"
   },
   "services": {
     "checkinNotOpen": "Odbavení pro tuto bohoslužbu teď není otevřené.",
@@ -360,5 +362,24 @@
     "printing": "Tiskneme vaše štítky...",
     "subtitle": "Přiložte QR kód z telefonu ke kameře",
     "title": "Naskenovat kód"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Měňte jen v případě, že váš sbor provozuje vlastní server B1.",
+    "address": "Adresa serveru",
+    "standard": "Standardní server",
+    "connect": "Připojit",
+    "useStandard": "Použít standardní server",
+    "confirmTitle": "Změnit server?",
+    "confirmMessage": "Tato stanice se odhlásí a vymaže svůj PIN a čekací listiny.",
+    "confirm": "Změnit server",
+    "invalid": "Zadejte zabezpečenou adresu, například https://church.example.org/api",
+    "unreachable": "Adresa není dostupná. Zkontrolujte pravopis a zda server běží.",
+    "notB1": "Adresa odpověděla, ale není to server B1.",
+    "saveFailed": "Server se nepodařilo změnit. Zkuste to znovu."
+  },
+  "notFound": {
+    "title": "Tato obrazovka neexistuje.",
+    "home": "Přejít na úvodní obrazovku"
   }
 }
