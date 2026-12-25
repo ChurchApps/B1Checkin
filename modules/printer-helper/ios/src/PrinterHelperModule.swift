@@ -1,80 +1,91 @@
 import ExpoModulesCore
-import BRLMPrinterKit
+import UIKit
 
 public class PrinterHelperModule: Module {
-    private var providers: [String: PrintProviderProtocol] = [:]
-    private var activeProvider: PrintProviderProtocol?
-
-    private func setupProviders() {
-        var brother = BrotherProvider()
-        brother.onError = { [weak self] source, message in
-            self?.sendEvent("onError", ["source": source, "message": message])
-        }
-        brother.onEvent = { [weak self] eventType, source, message in
-            self?.sendEvent("onEvent", ["eventType": eventType, "source": source, "message": message])
-        }
-        providers["Brother"] = brother
-
-        var zebra = ZebraProvider()
-        zebra.onError = { [weak self] source, message in
-            self?.sendEvent("onError", ["source": source, "message": message])
-        }
-        zebra.onEvent = { [weak self] eventType, source, message in
-            self?.sendEvent("onEvent", ["eventType": eventType, "source": source, "message": message])
-        }
-        providers["Zebra"] = zebra
+    private struct Target {
+        var brand = "Brother"
+        var model = ""
+        var address = ""
     }
+
+    private let providers: [String: PrintProvider] = ["Brother": BrotherProvider(), "Zebra": ZebraProvider(), "Other": OtherProvider()]
+    private let printing = DispatchQueue(label: "church.b1.checkin.printing")
+    private let lock = NSLock()
+    private var latestJob = 0
+    private var target = Target()
 
     public func definition() -> ModuleDefinition {
         Name("PrinterHelper")
 
         Events("StatusUpdated", "onError", "onEvent")
 
-        OnCreate {
-            self.setupProviders()
-        }
-
         AsyncFunction("scan") { () -> String in
-            var allResults: [String] = []
-            let group = DispatchGroup()
-            let lock = NSLock()
-
-            for (brand, provider) in self.providers {
-                group.enter()
-                DispatchQueue.global().async {
-                    let results = provider.scan()
-                    let prefixed = results.map { "\(brand)~\($0)" }
-                    lock.lock()
-                    allResults.append(contentsOf: prefixed)
-                    lock.unlock()
-                    group.leave()
-                }
-            }
-
-            group.wait()
-            return allResults.joined(separator: ",")
+            self.scan()
         }
 
         Function("checkInit") { (ip: String, model: String, brand: String) in
-            let providerBrand = brand.isEmpty ? "Brother" : brand
-            self.activeProvider = self.providers[providerBrand] ?? self.providers["Brother"]
-            self.activeProvider?.checkInit(ip: ip, model: model)
-            if let status = self.activeProvider?.status {
-                self.sendEvent("StatusUpdated", ["status": status])
+            self.locked { self.target = Target(brand: self.providers[brand] == nil ? "Brother" : brand, model: model, address: ip) }
+            self.event("Model Selected", "Printer Model - \(model)")
+            self.sendEvent("StatusUpdated", ["status": ip.isEmpty ? "No Printer" : ip])
+        }
+
+        // Answers through onEvent and onError. Only the newest job reports, so a slow old one cannot be taken for a retry.
+        Function("printUris") { (uriList: String) in
+            let (job, printer) = self.locked { () -> (Int, Target) in
+                self.latestJob += 1
+                return (self.latestJob, self.target)
+            }
+            self.printing.async {
+                do {
+                    try self.print(uriList.components(separatedBy: ",").filter { !$0.isEmpty }, on: printer, job: job)
+                } catch {
+                    if self.isLatest(job) {
+                        self.sendEvent("onError", ["source": "PrinterHelperModule.swift", "message": "Print failed: \(error.localizedDescription)"])
+                    }
+                }
             }
         }
+    }
 
-        Function("printUris") { (uriList: String) in
-            let uris = uriList.components(separatedBy: ",").filter { !$0.isEmpty }
-            self.activeProvider?.printImages(uris)
+    private func scan() -> String {
+        var found: [String] = []
+        let searches = DispatchGroup()
+        for (brand, provider) in providers {
+            DispatchQueue.global().async(group: searches) {
+                let printers = provider.scan()
+                self.locked { found += printers.map { "\(brand)~\($0)" } }
+                self.event("Scan", "\(brand) - \(printers.count)")
+            }
         }
+        searches.wait()
+        return found.joined(separator: ",")
+    }
 
-        Function("configure") {
-            self.activeProvider?.configure()
+    private func print(_ uris: [String], on printer: Target, job: Int) throws {
+        guard isLatest(job) else { return }
+        guard !printer.address.isEmpty, let provider = providers[printer.brand] else { throw PrintFailure("No printer selected") }
+        try provider.print(try uris.map(load), to: printer.address, model: printer.model) {
+            guard self.isLatest(job) else { throw PrintFailure("Replaced by a newer print job") }
+            self.event("Print", "Success - Print Image")
         }
+    }
 
-        Function("getStatus") { () -> String in
-            return self.activeProvider?.status ?? "No Printer"
-        }
+    /// react-native-view-shot answers with a bare path on iOS, which URL(string:) would not treat as a file.
+    private func load(_ uri: String) throws -> Label {
+        let url = uri.hasPrefix("file://") ? URL(string: uri) : URL(fileURLWithPath: uri)
+        guard let url = url, let image = UIImage(contentsOfFile: url.path)?.cgImage else { throw PrintFailure("Could not read the label image") }
+        return Label(url: url, image: image)
+    }
+
+    private func isLatest(_ job: Int) -> Bool { locked { job == latestJob } }
+
+    private func locked<T>(_ work: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return work()
+    }
+
+    private func event(_ type: String, _ message: String) {
+        sendEvent("onEvent", ["eventType": type, "source": "PrinterHelperModule.swift", "message": message])
     }
 }

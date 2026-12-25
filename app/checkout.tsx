@@ -12,15 +12,13 @@ import Subheader from "../src/components/Subheader";
 import PrintUI from "../src/components/PrintUI";
 import CodeScanner from "../src/components/CodeScanner";
 import HouseholdSearch from "../src/components/HouseholdSearch";
-import { CachedData, EnvironmentHelper, FirebaseHelper, PrinterLog, screenNavigationProps, VisitSessionHelper } from "../src/helpers";
+import { CachedData, EnvironmentHelper, FirebaseHelper, PrinterLog, VisitSessionHelper } from "../src/helpers";
 import { useAppTheme } from "../src/theme";
 import { Avatar, Badge, Button, Screen, Sheet, TextField, Toast } from "../src/components/ui";
 
-interface Props { navigation: screenNavigationProps }
-
 const KEY_ROWS = ["234567", "89BCDF", "GHJKLM", "NPQRST", "VWXYZ"];
 
-const Checkout = (props: Props) => {
+const Checkout = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const { height: windowHeight } = useWindowDimensions();
@@ -234,7 +232,7 @@ const Checkout = (props: Props) => {
 
   return (
     <>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} scroll={visits.length > 0}>
+      <Screen header={<Header />} scroll={visits.length > 0}>
         <Subheader title={t("checkout.title")} subtitle={visits.length === 0 ? (entryMode === "search" ? t("checkout.searchSubtitle") : t("checkout.subtitle")) : undefined} onBack={dedicated ? (visits.length ? () => navigation.reset({ index: 0, routes: [{ name: "checkout" as never }] }) : undefined) : () => router.back()} />
         {visits.length > 0 ? pickup : entryMode === "search" ? searchEntry : codeEntry}
       </Screen>

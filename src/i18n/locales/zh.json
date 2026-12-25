@@ -30,8 +30,6 @@
     "changePin": "更改管理员PIN",
     "changePrinter": "更改打印机",
     "changeService": "更改服务",
-    "mannedMode": "有人值守站点模式",
-    "mannedModeHint": "添加志愿者签退和资料编辑功能",
     "setPin": "设置管理员PIN",
     "subtitle": "管理自助终端设备设置",
     "title": "管理员设置",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "全部完成！",
-    "checkinError": "签到未能完成，请联系现场志愿者。",
     "gateNotOpen": "现在未开放签到",
     "haveAGreatService": "祝您聚会愉快。",
     "labelsPrinted": "名牌已打印",
@@ -130,11 +127,11 @@
     "mobilePhone": "手机",
     "nametagNotes": "名牌备注",
     "saveFailed": "无法保存，请重试。",
-    "title": "编辑资料"
+    "title": "编辑资料",
+    "birthDateInvalid": "请按 YYYY-MM-DD 格式输入有效日期。"
   },
   "header": {
-    "logoutConfirm": "您确定要退出登录吗？",
-    "secretMenuTitle": "隐藏菜单"
+    "logoutConfirm": "您确定要退出登录吗？"
   },
   "household": {
     "addGuest": "添加访客",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "诊断",
     "noPrinter": "无打印机",
-    "noPrinterSelected": "未选择打印机",
     "noneFound": "在此网络中未找到打印机",
     "rescan": "重新扫描",
     "saveRestart": "保存并重启",
@@ -241,7 +237,11 @@
     "enterIpHint": "如果扫描找不到打印机，请输入其地址",
     "ipAddress": "IP 地址",
     "model": "打印机型号",
-    "usePrinter": "使用此打印机"
+    "usePrinter": "使用此打印机",
+    "share": "分享",
+    "clear": "清除",
+    "logEmpty": "暂无日志。点按“测试打印”以获取打印机诊断信息。",
+    "otherHint": "没有列出？大多数其他网络标签打印机支持 ZPL 或 TSPL，收据打印机支持 ESC/POS。请查阅打印机手册。"
   },
   "selectChurch": {
     "emptySubtitle": "您的账户无权访问任何教会。",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}} 已关闭签到，仍要签到吗？",
     "confirmOutsideRange": "{{name}} 不在 {{group}} 的年龄范围内，仍要签到吗？",
     "eligible": "符合条件",
-    "outsideRange": "不在年龄范围内"
+    "outsideRange": "不在年龄范围内",
+    "full": "已满",
+    "open": "开放"
   },
   "services": {
     "checkinNotOpen": "此聚会现在未开放签到。",
@@ -356,5 +358,24 @@
     "printing": "正在打印您的标签...",
     "subtitle": "将手机上的二维码对准摄像头",
     "title": "扫描代码"
+  },
+  "server": {
+    "title": "服务器",
+    "subtitle": "仅当您的教会使用自己的 B1 服务器时才需要更改。",
+    "address": "服务器地址",
+    "standard": "标准服务器",
+    "connect": "连接",
+    "useStandard": "使用标准服务器",
+    "confirmTitle": "更改服务器？",
+    "confirmMessage": "此工作站将退出登录，并清除其 PIN 码和等候名单。",
+    "confirm": "更改服务器",
+    "invalid": "请输入安全地址，例如 https://church.example.org/api",
+    "unreachable": "无法访问该地址。请检查拼写以及服务器是否正在运行。",
+    "notB1": "该地址有响应，但不是 B1 服务器。",
+    "saveFailed": "无法更改服务器。请重试。"
+  },
+  "notFound": {
+    "title": "此页面不存在。",
+    "home": "前往主屏幕"
   }
 }

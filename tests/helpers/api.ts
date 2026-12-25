@@ -1,4 +1,3 @@
-import { VisitHelper } from "../../src/helpers/VisitHelper";
 import { APIRequestContext, expect } from "@playwright/test";
 
 const BASE = (process.env.API_BASE || "http://127.0.0.1:8084");
@@ -38,12 +37,15 @@ export async function directCheckin(request: APIRequestContext, jwt: string, opt
   return res.json();
 }
 
+// GET /visits returns visitDate as a bare UTC day, which reads as yesterday on a US evening. checkinTime is the real moment.
+export const isRecent = (visit: { checkinTime?: string }) => Date.now() - Date.parse(visit.checkinTime || "") < 24 * 60 * 60 * 1000;
+
 // Uses /visits?personId (not /visits/checkin) to avoid date-copy id mangling.
 export async function deleteVisitsForPeople(request: APIRequestContext, jwt: string, serviceId: string, personIds: string[]) {
   for (const personId of personIds) {
     const visits = await (await request.get(BASE + "/attendance/visits?personId=" + personId, { headers: auth(jwt) })).json();
     for (const v of Array.isArray(visits) ? visits : []) {
-      if (v.id && v.serviceId === serviceId && VisitHelper.isToday(v)) {
+      if (v.id && v.serviceId === serviceId && isRecent(v)) {
         await request.delete(BASE + "/attendance/visits/" + v.id, { headers: auth(jwt) }).catch(() => {});
       }
     }
@@ -58,6 +60,8 @@ export const DEMO = {
   nursery: "GRP00000007",
   elementaryK2: "GRP00000009",
   preschool: "GRP00000008",
+  // John, Mary, James, Sarah and Michael
+  smiths: ["PER00000001", "PER00000002", "PER00000003", "PER00000004", "PER00000005"],
   davisKids: ["PER00000029", "PER00000030"],
   michael: "PER00000005"
 };

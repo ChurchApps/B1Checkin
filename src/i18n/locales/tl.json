@@ -30,8 +30,6 @@
     "changePin": "Baguhin ang Admin PIN",
     "changePrinter": "Baguhin ang Printer",
     "changeService": "Baguhin ang Serbisyo",
-    "mannedMode": "Naka-staff na istasyon",
-    "mannedModeHint": "Nagdaragdag ng check-out ng boluntaryo at pag-edit ng profile",
     "setPin": "Itakda ang Admin PIN",
     "subtitle": "Pamahalaan ang mga setting ng kiosk device",
     "title": "Mga Setting ng Admin",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Ayos na ang lahat!",
-    "checkinError": "May hindi natuloy — mangyaring lumapit sa isang volunteer.",
     "gateNotOpen": "hindi pa bukas ang check-in ngayon",
     "haveAGreatService": "Magkaroon po kayo ng magandang serbisyo.",
     "labelsPrinted": "Na-print na ang mga name tag",
@@ -130,11 +127,11 @@
     "mobilePhone": "Mobile na Telepono",
     "nametagNotes": "Mga Tala sa Name Tag",
     "saveFailed": "Hindi ma-save. Pakisubukan muli.",
-    "title": "I-edit ang Profile"
+    "title": "I-edit ang Profile",
+    "birthDateInvalid": "Maglagay ng totoong petsa bilang YYYY-MM-DD."
   },
   "header": {
-    "logoutConfirm": "Sigurado ka bang gusto mong mag-logout?",
-    "secretMenuTitle": "Lihim na Menu"
+    "logoutConfirm": "Sigurado ka bang gusto mong mag-logout?"
   },
   "household": {
     "addGuest": "Magdagdag ng Bisita",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "Diagnostics",
     "noPrinter": "Walang Printer",
-    "noPrinterSelected": "Walang napiling printer",
     "noneFound": "Walang nahanap na printer sa network na ito",
     "rescan": "I-scan Muli",
     "saveRestart": "I-save at I-restart",
@@ -241,7 +237,11 @@
     "enterIpHint": "I-type ang address ng printer kung hindi ito mahanap ng scan",
     "ipAddress": "IP address",
     "model": "Modelo ng printer",
-    "usePrinter": "Gamitin ang Printer na Ito"
+    "usePrinter": "Gamitin ang Printer na Ito",
+    "share": "Ibahagi",
+    "clear": "Burahin",
+    "logEmpty": "Wala pang log. I-tap ang Test Print para makuha ang diagnostics ng printer.",
+    "otherHint": "Wala sa listahan? Karamihan sa ibang network label printer ay gumagamit ng ZPL o TSPL, at ang mga receipt printer ay ESC/POS. Tingnan ang manual ng printer."
   },
   "selectChurch": {
     "emptySubtitle": "Walang access ang inyong account sa anumang simbahan.",
@@ -262,7 +262,9 @@
     "confirmClosed": "Sarado ang {{name}} para sa check-in — mag-check in pa rin?",
     "confirmOutsideRange": "Wala si {{name}} sa saklaw ng edad ng {{group}} — mag-check in pa rin?",
     "eligible": "Kwalipikado",
-    "outsideRange": "Wala sa saklaw ng edad"
+    "outsideRange": "Wala sa saklaw ng edad",
+    "full": "Puno",
+    "open": "Bukas"
   },
   "services": {
     "checkinNotOpen": "Hindi pa bukas ang check-in para sa serbisyong ito ngayon.",
@@ -356,5 +358,24 @@
     "printing": "Pini-print ang iyong mga label...",
     "subtitle": "Itapat sa camera ang QR code sa iyong telepono",
     "title": "I-scan ang Code"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Baguhin lang ito kung may sariling B1 server ang simbahan ninyo.",
+    "address": "Address ng server",
+    "standard": "Karaniwang server",
+    "connect": "Kumonekta",
+    "useStandard": "Gamitin ang karaniwang server",
+    "confirmTitle": "Palitan ang server?",
+    "confirmMessage": "Magsa-sign out ang station na ito at mabubura ang PIN at mga waiting list nito.",
+    "confirm": "Palitan ang server",
+    "invalid": "Maglagay ng ligtas na address, gaya ng https://church.example.org/api",
+    "unreachable": "Hindi maabot ang address na iyon. Suriin ang baybay at kung gumagana ang server.",
+    "notB1": "Sumagot ang address na iyon, pero hindi ito B1 server.",
+    "saveFailed": "Hindi mapalitan ang server. Pakisubukang muli."
+  },
+  "notFound": {
+    "title": "Walang ganitong screen.",
+    "home": "Pumunta sa home screen"
   }
 }

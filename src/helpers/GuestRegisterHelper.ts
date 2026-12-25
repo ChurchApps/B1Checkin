@@ -1,8 +1,12 @@
 import { roots, selfHosted } from "./SelfHost";
+import { ServerHelper } from "./ServerHelper";
 
 const guestPage = (subDomain: string) => (selfHosted ? roots().app : `https://${subDomain}.b1.church`) + "/guest-register";
 
 export class GuestRegisterHelper {
+  // The form lives on the B1App site, and a server address entered on the station does not say where that is.
+  static get isAvailable() { return !ServerHelper.address; }
+
   // Shared by the QR code and the on-kiosk WebView so the two can't drift apart.
   static getUrl = (subDomain: string, serviceId: string) => guestPage(subDomain) + "?serviceId=" + encodeURIComponent(serviceId);
 

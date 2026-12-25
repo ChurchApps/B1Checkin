@@ -1,5 +1,4 @@
-import { openSettings } from "./helpers/kiosk";
-import { startKiosk } from "./helpers/kiosk";
+import { openSettings, startKiosk } from "./helpers/kiosk";
 import { expect, test } from "@playwright/test";
 
 // Web has no printer hardware, so the scan always finds nothing: the case the IP entry is for.
@@ -23,5 +22,10 @@ test("a printer can be entered by IP address and model when the scan finds nothi
   await expect(page.getByText("192.168.1.50")).toBeVisible();
   await page.getByRole("button", { name: "Test Print" }).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(window.localStorage.getItem("@Printer") || "{}")))
-    .toEqual({ brand: "Brother", model: "Brother QL-820NWB", ipAddress: "192.168.1.50" });
+    .toEqual({ brand: "Brother", model: "Brother QL-820NWB", ipAddress: "192.168.1.50", manual: true });
+
+  // Another scan keeps the printer that was typed in.
+  await page.getByRole("button", { name: "Continue without printing" }).click();
+  await page.getByRole("button", { name: "Rescan" }).click();
+  await expect(page.getByText("192.168.1.50")).toBeVisible();
 });

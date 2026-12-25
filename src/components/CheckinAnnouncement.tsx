@@ -9,7 +9,7 @@ import { Button, Sheet } from "./ui";
 
 // Shows the church's check-in announcement once per household, before they pick who to check in.
 // The text is rendered as plain <Text>, never as markup.
-export const CheckinAnnouncement: React.FC = () => {
+const CheckinAnnouncement: React.FC = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const text = CachedData.checkinAnnouncement;
@@ -33,7 +33,7 @@ export const CheckinAnnouncement: React.FC = () => {
           <MaterialIcons name="campaign" size={34} color={theme.colors.primary} />
         </View>
         <Text style={{ fontSize: 22, fontFamily: theme.fonts.semibold, color: theme.colors.textPrimary, textAlign: "center" }}>{t("household.announcementTitle")}</Text>
-        <ScrollView style={{ maxHeight: 360, alignSelf: "stretch" }}>
+        <ScrollView nestedScrollEnabled style={{ maxHeight: 360, alignSelf: "stretch" }}>
           <Text testID="checkin-announcement-text" style={{ fontSize: 18, lineHeight: 26, fontFamily: theme.fonts.regular, color: theme.colors.textSecondary, textAlign: "center" }}>
             {AnnouncementHelper.normalize(text)}
           </Text>

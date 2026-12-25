@@ -30,8 +30,6 @@
     "changePin": "Admin-PIN ändern",
     "changePrinter": "Drucker ändern",
     "changeService": "Gottesdienst ändern",
-    "mannedMode": "Betreuter Stationsmodus",
-    "mannedModeHint": "Fügt Check-out durch Mitarbeiter und Profilbearbeitung hinzu",
     "setPin": "Admin-PIN festlegen",
     "subtitle": "Verwalten Sie die Kioskgeräte-Einstellungen",
     "title": "Admin-Einstellungen",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Alles erledigt!",
-    "checkinError": "Etwas hat nicht geklappt – bitte wenden Sie sich an einen Mitarbeiter.",
     "gateNotOpen": "Check-in ist gerade nicht geöffnet",
     "haveAGreatService": "Wir wünschen Ihnen einen schönen Gottesdienst.",
     "labelsPrinted": "Namensschilder gedruckt",
@@ -130,11 +127,11 @@
     "mobilePhone": "Mobiltelefon",
     "nametagNotes": "Notizen für Namensschild",
     "saveFailed": "Speichern nicht möglich. Bitte versuchen Sie es erneut.",
-    "title": "Profil bearbeiten"
+    "title": "Profil bearbeiten",
+    "birthDateInvalid": "Geben Sie ein gültiges Datum im Format JJJJ-MM-TT ein."
   },
   "header": {
-    "logoutConfirm": "Möchten Sie sich wirklich abmelden?",
-    "secretMenuTitle": "Geheimmenü"
+    "logoutConfirm": "Möchten Sie sich wirklich abmelden?"
   },
   "household": {
     "addGuest": "Gast hinzufügen",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "Diagnose",
     "noPrinter": "Kein Drucker",
-    "noPrinterSelected": "Kein Drucker ausgewählt",
     "noneFound": "Keine Drucker in diesem Netzwerk gefunden",
     "rescan": "Erneut suchen",
     "saveRestart": "Speichern & Neu starten",
@@ -241,7 +237,11 @@
     "enterIpHint": "Geben Sie die Adresse des Druckers ein, wenn die Suche ihn nicht findet",
     "ipAddress": "IP-Adresse",
     "model": "Druckermodell",
-    "usePrinter": "Diesen Drucker verwenden"
+    "usePrinter": "Diesen Drucker verwenden",
+    "share": "Teilen",
+    "clear": "Löschen",
+    "logEmpty": "Noch keine Einträge. Tippen Sie auf Testdruck, um die Druckerdiagnose aufzuzeichnen.",
+    "otherHint": "Nicht aufgeführt? Die meisten anderen Netzwerk-Etikettendrucker verstehen ZPL oder TSPL, Bondrucker ESC/POS. Sehen Sie im Handbuch Ihres Druckers nach."
   },
   "selectChurch": {
     "emptySubtitle": "Ihr Konto hat auf keine Gemeinde Zugriff.",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}} ist für den Check-in geschlossen – trotzdem einchecken?",
     "confirmOutsideRange": "{{name}} liegt außerhalb der Altersgruppe von {{group}} – trotzdem einchecken?",
     "eligible": "Geeignet",
-    "outsideRange": "Außerhalb der Altersgruppe"
+    "outsideRange": "Außerhalb der Altersgruppe",
+    "full": "Voll",
+    "open": "Offen"
   },
   "services": {
     "checkinNotOpen": "Der Check-in für diesen Gottesdienst ist gerade nicht geöffnet.",
@@ -356,5 +358,24 @@
     "printing": "Ihre Etiketten werden gedruckt...",
     "subtitle": "Halten Sie den QR-Code auf Ihrem Telefon vor die Kamera",
     "title": "Code scannen"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Nur ändern, wenn Ihre Gemeinde einen eigenen B1-Server betreibt.",
+    "address": "Serveradresse",
+    "standard": "Standardserver",
+    "connect": "Verbinden",
+    "useStandard": "Standardserver verwenden",
+    "confirmTitle": "Server wechseln?",
+    "confirmMessage": "Diese Station wird abgemeldet, und ihre PIN und Wartelisten werden gelöscht.",
+    "confirm": "Server wechseln",
+    "invalid": "Geben Sie eine sichere Adresse ein, z. B. https://church.example.org/api",
+    "unreachable": "Diese Adresse ist nicht erreichbar. Prüfen Sie die Schreibweise und ob der Server läuft.",
+    "notB1": "Diese Adresse hat geantwortet, ist aber kein B1-Server.",
+    "saveFailed": "Der Server konnte nicht gewechselt werden. Bitte versuchen Sie es erneut."
+  },
+  "notFound": {
+    "title": "Diese Seite gibt es nicht.",
+    "home": "Zur Startseite"
   }
 }

@@ -30,8 +30,6 @@
     "changePin": "관리자 PIN 변경",
     "changePrinter": "프린터 변경",
     "changeService": "예배 변경",
-    "mannedMode": "유인 스테이션 모드",
-    "mannedModeHint": "자원봉사자 체크아웃 및 프로필 편집을 추가합니다",
     "setPin": "관리자 PIN 설정",
     "subtitle": "키오스크 장치 설정을 관리하세요",
     "title": "관리자 설정",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "모두 완료되었습니다!",
-    "checkinError": "체크인이 제대로 처리되지 않았습니다. 봉사자에게 문의해주세요.",
     "gateNotOpen": "지금은 체크인이 열려 있지 않습니다",
     "haveAGreatService": "은혜로운 예배 되세요.",
     "labelsPrinted": "명찰이 출력되었습니다",
@@ -130,11 +127,11 @@
     "mobilePhone": "휴대폰",
     "nametagNotes": "명찰 메모",
     "saveFailed": "저장하지 못했습니다. 다시 시도해주세요.",
-    "title": "프로필 편집"
+    "title": "프로필 편집",
+    "birthDateInvalid": "YYYY-MM-DD 형식으로 올바른 날짜를 입력하세요."
   },
   "header": {
-    "logoutConfirm": "정말 로그아웃하시겠습니까?",
-    "secretMenuTitle": "비밀 메뉴"
+    "logoutConfirm": "정말 로그아웃하시겠습니까?"
   },
   "household": {
     "addGuest": "게스트 추가",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "진단",
     "noPrinter": "프린터 없음",
-    "noPrinterSelected": "선택된 프린터 없음",
     "noneFound": "이 네트워크에서 프린터를 찾을 수 없습니다",
     "rescan": "다시 검색",
     "saveRestart": "저장 및 재시작",
@@ -241,7 +237,11 @@
     "enterIpHint": "검색으로 프린터를 찾을 수 없으면 주소를 입력하세요",
     "ipAddress": "IP 주소",
     "model": "프린터 모델",
-    "usePrinter": "이 프린터 사용"
+    "usePrinter": "이 프린터 사용",
+    "share": "공유",
+    "clear": "지우기",
+    "logEmpty": "아직 로그가 없습니다. 테스트 인쇄를 눌러 프린터 진단을 기록하세요.",
+    "otherHint": "목록에 없나요? 대부분의 다른 네트워크 라벨 프린터는 ZPL 또는 TSPL을, 영수증 프린터는 ESC/POS를 지원합니다. 프린터 설명서를 확인하세요."
   },
   "selectChurch": {
     "emptySubtitle": "계정에 접근 가능한 교회가 없습니다.",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}}: 체크인이 마감되었습니다. 그래도 체크인하시겠습니까?",
     "confirmOutsideRange": "{{name}}: {{group}}의 연령 범위를 벗어납니다. 그래도 체크인하시겠습니까?",
     "eligible": "가능",
-    "outsideRange": "연령 범위 벗어남"
+    "outsideRange": "연령 범위 벗어남",
+    "full": "가득 참",
+    "open": "열림"
   },
   "services": {
     "checkinNotOpen": "지금은 이 예배의 체크인이 열려 있지 않습니다.",
@@ -356,5 +358,24 @@
     "printing": "라벨을 출력하는 중...",
     "subtitle": "휴대폰의 QR 코드를 카메라에 대세요",
     "title": "코드 스캔"
+  },
+  "server": {
+    "title": "서버",
+    "subtitle": "교회에서 자체 B1 서버를 운영하는 경우에만 변경하세요.",
+    "address": "서버 주소",
+    "standard": "표준 서버",
+    "connect": "연결",
+    "useStandard": "표준 서버 사용",
+    "confirmTitle": "서버를 변경할까요?",
+    "confirmMessage": "이 스테이션은 로그아웃되고 PIN과 대기 목록이 삭제됩니다.",
+    "confirm": "서버 변경",
+    "invalid": "보안 주소를 입력하세요. 예: https://church.example.org/api",
+    "unreachable": "해당 주소에 연결할 수 없습니다. 철자와 서버 실행 여부를 확인하세요.",
+    "notB1": "응답은 받았지만 B1 서버가 아닙니다.",
+    "saveFailed": "서버를 변경하지 못했습니다. 다시 시도하세요."
+  },
+  "notFound": {
+    "title": "존재하지 않는 화면입니다.",
+    "home": "홈 화면으로 이동"
   }
 }

@@ -1,7 +1,6 @@
-import { VisitHelper } from "../src/helpers/VisitHelper";
 import { expect, test } from "@playwright/test";
 import { enableManned, startKiosk } from "./helpers/kiosk";
-import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO } from "./helpers/api";
+import { apiLogin, deleteVisitsForPeople, directCheckin, DEMO, isRecent } from "./helpers/api";
 
 const AJWT = (jwt: string) => ({ Authorization: "Bearer " + jwt });
 const ATT = (process.env.API_BASE || "http://127.0.0.1:8084") + "/attendance";
@@ -45,7 +44,7 @@ test("checkout by last name finds the family's active check-ins and records the 
   const active = await (await request.get(ATT + "/visits/active?peopleIds=" + olivia + "," + noah, { headers: AJWT(attendance) })).json();
   expect(active).toEqual([]);
   const visits = await (await request.get(ATT + "/visits?personId=" + olivia, { headers: AJWT(attendance) })).json();
-  const todays = visits.find((v: any) => v.serviceId === DEMO.serviceId && VisitHelper.isToday(v));
+  const todays = visits.find((v: any) => v.serviceId === DEMO.serviceId && isRecent(v));
   expect(todays?.checkedOutBy).toBe("Emily Davis");
 });
 

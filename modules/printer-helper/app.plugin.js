@@ -6,10 +6,10 @@ const {
 const path = require("path");
 const fs = require("fs");
 
-const withBrotherIOS = (config) => {
+const withLabelPrinters = (config) => {
   config = withInfoPlist(config, (config) => {
     config.modResults["NSLocalNetworkUsageDescription"] =
-      "B1 Checkin needs local network access to find and communicate with Brother label printers on your WiFi network.";
+      "B1 Checkin needs local network access to find and communicate with label printers on your WiFi network.";
 
     config.modResults["NSBonjourServices"] = [
       "_pdl-datastream._tcp",
@@ -62,4 +62,4 @@ const withBrotherIOS = (config) => {
   return config;
 };
 
-module.exports = withBrotherIOS;
+module.exports = withLabelPrinters;

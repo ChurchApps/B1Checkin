@@ -30,8 +30,6 @@
     "changePin": "Cambiar PIN de Admin",
     "changePrinter": "Cambiar Impresora",
     "changeService": "Cambiar Servicio",
-    "mannedMode": "Modo de estación atendida",
-    "mannedModeHint": "Agrega salida por voluntario y edición de perfil",
     "setPin": "Establecer PIN de Admin",
     "subtitle": "Administre la configuración del dispositivo kiosco",
     "title": "Configuración de Admin",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "¡Todo listo!",
-    "checkinError": "Algo no salió bien. Por favor, acuda a un voluntario.",
     "gateNotOpen": "el registro no está abierto ahora",
     "haveAGreatService": "Que tenga un excelente servicio.",
     "labelsPrinted": "Etiquetas de nombre impresas",
@@ -130,11 +127,11 @@
     "mobilePhone": "Teléfono móvil",
     "nametagNotes": "Notas de la etiqueta",
     "saveFailed": "No se pudo guardar. Por favor intente de nuevo.",
-    "title": "Editar perfil"
+    "title": "Editar perfil",
+    "birthDateInvalid": "Escriba una fecha real con el formato AAAA-MM-DD."
   },
   "header": {
-    "logoutConfirm": "¿Está seguro de que desea cerrar sesión?",
-    "secretMenuTitle": "Menú Secreto"
+    "logoutConfirm": "¿Está seguro de que desea cerrar sesión?"
   },
   "household": {
     "addGuest": "Agregar un Invitado",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "Diagnóstico",
     "noPrinter": "Sin Impresora",
-    "noPrinterSelected": "No se ha seleccionado ninguna impresora",
     "noneFound": "No se encontraron impresoras en esta red",
     "rescan": "Buscar de Nuevo",
     "saveRestart": "Guardar y Reiniciar",
@@ -241,7 +237,11 @@
     "enterIpHint": "Escriba la dirección de la impresora si la búsqueda no la encuentra",
     "ipAddress": "Dirección IP",
     "model": "Modelo de impresora",
-    "usePrinter": "Usar esta impresora"
+    "usePrinter": "Usar esta impresora",
+    "share": "Compartir",
+    "clear": "Borrar",
+    "logEmpty": "Aún no hay registros. Toque Impresión de Prueba para obtener el diagnóstico de la impresora.",
+    "otherHint": "¿No aparece? La mayoría de las demás impresoras de etiquetas en red entienden ZPL o TSPL, y las de recibos, ESC/POS. Consulte el manual de su impresora."
   },
   "selectChurch": {
     "emptySubtitle": "Su cuenta no tiene acceso a ninguna iglesia.",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}} está cerrado para el registro. ¿Registrar de todos modos?",
     "confirmOutsideRange": "{{name}} está fuera del rango de edad de {{group}}. ¿Registrar de todos modos?",
     "eligible": "Apto",
-    "outsideRange": "Fuera del rango de edad"
+    "outsideRange": "Fuera del rango de edad",
+    "full": "Lleno",
+    "open": "Abierto"
   },
   "services": {
     "checkinNotOpen": "El registro para este servicio no está abierto en este momento.",
@@ -356,5 +358,24 @@
     "printing": "Imprimiendo sus etiquetas...",
     "subtitle": "Acerque a la cámara el código QR de su teléfono",
     "title": "Escanear código"
+  },
+  "server": {
+    "title": "Servidor",
+    "subtitle": "Cámbielo solo si su iglesia tiene su propio servidor B1.",
+    "address": "Dirección del servidor",
+    "standard": "Servidor estándar",
+    "connect": "Conectar",
+    "useStandard": "Usar el servidor estándar",
+    "confirmTitle": "¿Cambiar de servidor?",
+    "confirmMessage": "Esta estación cerrará la sesión y borrará su PIN y sus listas de espera.",
+    "confirm": "Cambiar servidor",
+    "invalid": "Escriba una dirección segura, como https://church.example.org/api",
+    "unreachable": "No se pudo acceder a esa dirección. Revise la ortografía y que el servidor esté en marcha.",
+    "notB1": "Esa dirección respondió, pero no es un servidor B1.",
+    "saveFailed": "No se pudo cambiar el servidor. Inténtelo de nuevo."
+  },
+  "notFound": {
+    "title": "Esta pantalla no existe.",
+    "home": "Ir a la pantalla de inicio"
   }
 }

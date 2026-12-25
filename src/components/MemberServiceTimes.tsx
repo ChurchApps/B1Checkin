@@ -3,10 +3,10 @@ import { Pressable, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { MaterialIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { ArrayHelper, CachedData, CheckinType, GroupInterface, PersonInterface, screenNavigationProps, ServiceTimeHelper, ServiceTimeInterface, VisitHelper, VisitInterface, VisitSessionInterface, VisitSessionHelper } from "../helpers";
+import { ArrayHelper, CachedData, CheckinType, GroupInterface, PersonInterface, ServiceTimeHelper, ServiceTimeInterface, VisitHelper, VisitInterface, VisitSessionInterface, VisitSessionHelper } from "../helpers";
 import { useAppTheme } from "../theme";
 
-interface Props { person: PersonInterface, selectedMemberId: string, navigation: screenNavigationProps, pendingVisits: VisitInterface[] }
+interface Props { person: PersonInterface, selectedMemberId: string, pendingVisits: VisitInterface[] }
 
 const CHECKIN_TYPES: { value: CheckinType; icon: any; labelKey: "household.type.member" | "household.type.guest" | "household.type.volunteer" }[] = [
   { value: "member", icon: "person", labelKey: "household.type.member" },

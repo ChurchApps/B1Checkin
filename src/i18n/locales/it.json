@@ -30,8 +30,6 @@
     "changePin": "Cambia PIN Admin",
     "changePrinter": "Cambia Stampante",
     "changeService": "Cambia Servizio",
-    "mannedMode": "Modalità postazione presidiata",
-    "mannedModeHint": "Aggiunge il check-out tramite volontario e la modifica del profilo",
     "setPin": "Imposta PIN Admin",
     "subtitle": "Gestisci le impostazioni del dispositivo chiosco",
     "title": "Impostazioni Admin",
@@ -40,7 +38,6 @@
   },
   "checkinComplete": {
     "allSet": "Tutto fatto!",
-    "checkinError": "Qualcosa non è andato a buon fine — rivolgiti a un volontario.",
     "gateNotOpen": "il check-in non è aperto ora",
     "haveAGreatService": "Buona celebrazione.",
     "labelsPrinted": "Cartellini stampati",
@@ -130,11 +127,11 @@
     "mobilePhone": "Cellulare",
     "nametagNotes": "Note per il cartellino",
     "saveFailed": "Impossibile salvare. Riprova.",
-    "title": "Modifica profilo"
+    "title": "Modifica profilo",
+    "birthDateInvalid": "Inserisci una data reale nel formato AAAA-MM-GG."
   },
   "header": {
-    "logoutConfirm": "Sei sicuro di voler uscire?",
-    "secretMenuTitle": "Menu Segreto"
+    "logoutConfirm": "Sei sicuro di voler uscire?"
   },
   "household": {
     "addGuest": "Aggiungi un Ospite",
@@ -228,7 +225,6 @@
   "printers": {
     "diagnostics": "Diagnostica",
     "noPrinter": "Nessuna Stampante",
-    "noPrinterSelected": "Nessuna stampante selezionata",
     "noneFound": "Nessuna stampante trovata su questa rete",
     "rescan": "Cerca di nuovo",
     "saveRestart": "Salva e Riavvia",
@@ -241,7 +237,11 @@
     "enterIpHint": "Digita l'indirizzo della stampante se la ricerca non la trova",
     "ipAddress": "Indirizzo IP",
     "model": "Modello di stampante",
-    "usePrinter": "Usa questa stampante"
+    "usePrinter": "Usa questa stampante",
+    "share": "Condividi",
+    "clear": "Cancella",
+    "logEmpty": "Ancora nessuna voce. Tocca Stampa di Prova per registrare la diagnostica della stampante.",
+    "otherHint": "Non è in elenco? La maggior parte delle altre stampanti di etichette di rete supporta ZPL o TSPL e quelle per ricevute ESC/POS. Consulta il manuale della stampante."
   },
   "selectChurch": {
     "emptySubtitle": "Il tuo account non ha accesso ad alcuna chiesa.",
@@ -262,7 +262,9 @@
     "confirmClosed": "{{name}} è chiuso per il check-in. Fare comunque il check-in?",
     "confirmOutsideRange": "{{name}} è fuori dalla fascia d'età di {{group}}. Fare comunque il check-in?",
     "eligible": "Idoneo",
-    "outsideRange": "Fuori dalla fascia d'età"
+    "outsideRange": "Fuori dalla fascia d'età",
+    "full": "Pieno",
+    "open": "Aperto"
   },
   "services": {
     "checkinNotOpen": "Il check-in per questo servizio non è aperto in questo momento.",
@@ -356,5 +358,24 @@
     "printing": "Stampa delle etichette in corso...",
     "subtitle": "Avvicina alla fotocamera il codice QR del tuo telefono",
     "title": "Scansiona codice"
+  },
+  "server": {
+    "title": "Server",
+    "subtitle": "Modificalo solo se la tua chiesa ha un proprio server B1.",
+    "address": "Indirizzo del server",
+    "standard": "Server standard",
+    "connect": "Connetti",
+    "useStandard": "Usa il server standard",
+    "confirmTitle": "Cambiare server?",
+    "confirmMessage": "Questa postazione verrà disconnessa e il PIN e le liste d'attesa verranno cancellati.",
+    "confirm": "Cambia server",
+    "invalid": "Inserisci un indirizzo sicuro, ad esempio https://church.example.org/api",
+    "unreachable": "Impossibile raggiungere l'indirizzo. Controlla l'ortografia e che il server sia attivo.",
+    "notB1": "L'indirizzo ha risposto, ma non è un server B1.",
+    "saveFailed": "Impossibile cambiare server. Riprova."
+  },
+  "notFound": {
+    "title": "Questa schermata non esiste.",
+    "home": "Vai alla schermata iniziale"
   }
 }

@@ -49,9 +49,7 @@ test("a live search with no matches says so", async ({ page }) => {
 test("Search retries a malformed live response instead of caching no matches", async ({ page }) => {
   await startKiosk(page);
   await page.getByRole("button", { name: "Search by name" }).click();
-  await page.route("**/people/search?term=Smith*", route => route.fulfill({
-    contentType: "text/html", body: "<p>Unavailable</p>"
-  }), { times: 1 });
+  await page.route("**/people/search?term=Smith*", route => route.fulfill({ contentType: "text/html", body: "<p>Unavailable</p>" }), { times: 1 });
   const liveResponse = page.waitForResponse(r => r.url().includes("/people/search?term=Smith"));
   await page.getByPlaceholder("Enter last name").fill("Smith");
   await (await liveResponse).finished();

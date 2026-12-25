@@ -3,16 +3,14 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-na
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
-import { ApiHelper, CachedData, PersonInterface, screenNavigationProps } from "../src/helpers";
+import { ApiHelper, CachedData, PersonInterface } from "../src/helpers";
 import { findHouseholdGuest } from "../src/helpers/GuestMatchHelper";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import { useAppTheme } from "../src/theme";
 import { Button, Card, Screen, TextField } from "../src/components/ui";
 
-interface Props { navigation: screenNavigationProps }
-
-const AddGuest = (props: Props) => {
+const AddGuest = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const router = useRouter();
@@ -91,7 +89,7 @@ const AddGuest = (props: Props) => {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} footer={footer} scroll={false}>
+      <Screen header={<Header />} footer={footer} scroll={false}>
         <Subheader title={t("addGuest.title")} subtitle={t("addGuest.subtitle")} onBack={() => router.back()} />
         <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ flex: 1 }}>
           <Card padding="xl">

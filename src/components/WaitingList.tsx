@@ -72,7 +72,7 @@ export default function WaitingList({ phone, failed, lookup }: Props) {
       <Button size="md" variant={status || rows.length ? "secondary" : "ghost"} label={[status, title].filter(Boolean).join(" · ")}
         onPress={() => { setDigits(phone.slice(-4)); setOpen(true); }} />
       <Sheet visible={open} onClose={() => setOpen(false)} dismissible={!busy}>
-        <ScrollView style={{ maxHeight: 480 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: theme.spacing.md }}>
+        <ScrollView nestedScrollEnabled style={{ maxHeight: 480 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: theme.spacing.md }}>
           <Text style={{ ...theme.type.h1, color: theme.colors.textPrimary }}>{t("arrivals.heading")}</Text>
           <Text style={{ ...theme.type.body, color: theme.colors.textPrimary }}>
             {t("arrivals.instructions")}

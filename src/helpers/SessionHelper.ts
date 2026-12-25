@@ -100,6 +100,14 @@ export class SessionHelper {
     await AsyncStorage.multiRemove([...LEFTOVER, "@StationMode"]);
   }
 
+  // Signing out hands the station over: the next account must not inherit this church's PIN, look or selection.
+  static async signOut() {
+    await this.clear();
+    CachedData.churchAppearance = null;
+    CachedData.kioskPin = "";
+    await AsyncStorage.multiRemove(["@SelectedChurchId", "@ChurchAppearance", "@CheckinTheme", "@KioskPIN"]);
+  }
+
   // Only an answer from the Api can end a saved session. "offline" means nothing was decided and the
   // saved credential is untouched: signing in would erase a station's registration.
   static async restore(): Promise<LoginUserChurchInterface[] | null | "offline"> {

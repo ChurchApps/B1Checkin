@@ -3,22 +3,21 @@ import { Platform, Pressable, Switch, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useNavigation } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { returnToLogin } from "../src/helpers/restart";
 import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import PinEntryModal from "../src/components/PinEntryModal";
-import { CachedData, screenNavigationProps, SessionHelper } from "../src/helpers";
+import { CachedData, ServerHelper, SessionHelper } from "../src/helpers";
 import { useAppTheme } from "../src/theme";
 import { Button, IconName, ListRow, Screen, Sheet, TextField, Toast } from "../src/components/ui";
 import { MaterialIcons } from "@expo/vector-icons";
-
-interface Props { navigation: screenNavigationProps; }
 
 const getVersion = () => {
   const pkg = require("../package.json");
   return "v" + pkg.version;
 };
 
-const AdminSettings = (props: Props) => {
+const AdminSettings = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const [showChangePinModal, setShowChangePinModal] = React.useState(false);
@@ -73,19 +72,7 @@ const AdminSettings = (props: Props) => {
   const handleLogout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
-    try {
-      await SessionHelper.clear();
-      await AsyncStorage.multiRemove(["@SelectedChurchId", "@ChurchAppearance", "@KioskPIN", "@KioskLocked"]);
-    } finally {
-      CachedData.churchAppearance = null;
-      CachedData.kioskPin = "";
-      CachedData.kioskLocked = false;
-      if (Platform.OS === "web") window.location.replace("/");
-      else {
-        router.dismissAll();
-        router.replace("/login");
-      }
-    }
+    try { await SessionHelper.signOut(); } finally { returnToLogin(); }
   };
 
   const menuItems: { icon: IconName; label: string; onPress: () => void; destructive?: boolean }[] = [
@@ -105,7 +92,7 @@ const AdminSettings = (props: Props) => {
 
   return (
     <>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} footer={footer} scroll>
+      <Screen header={<Header />} footer={footer} scroll>
         <Subheader compact title={t("admin.title")} subtitle={t("admin.subtitle")} />
         <Text style={{ ...theme.type.h2, marginBottom: theme.spacing.md }}>{t("station.mode")}</Text>
         {modes.map(item => <Pressable key={item.value} accessibilityRole="radio" accessibilityLabel={item.title}
@@ -148,6 +135,8 @@ const AdminSettings = (props: Props) => {
         />}
         {!CachedData.device && <ListRow title={t("station.register")} subtitle={t("station.registerHint")} left={getIconCircle("devices")}
           right="chevron" onPress={() => setEnrollOpen(true)} />}
+        <ListRow title={t("server.title")} subtitle={ServerHelper.address ? new URL(ServerHelper.address).host : t("server.standard")} left={getIconCircle("dns")}
+          right="chevron" onPress={() => router.navigate("/server")} style={{ marginTop: theme.spacing.sm }} testID="server-settings" />
         <View style={{ height: theme.spacing.lg }} />
         <ListRow
           title={t("common.logout")}

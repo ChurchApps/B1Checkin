@@ -6,13 +6,11 @@ import Header from "../src/components/Header";
 import Subheader from "../src/components/Subheader";
 import PrintUI from "../src/components/PrintUI";
 import CodeScanner from "../src/components/CodeScanner";
-import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, LabelHelper, PersonInterface, PrinterLog, screenNavigationProps, VisitInterface } from "../src/helpers";
+import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, LabelHelper, PersonInterface, PrinterLog, VisitInterface } from "../src/helpers";
 import { useAppTheme } from "../src/theme";
 import { Avatar, Screen, Toast } from "../src/components/ui";
 
-interface Props { navigation: screenNavigationProps }
-
-const Scan = (props: Props) => {
+const Scan = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const [busy, setBusy] = React.useState(false);
@@ -90,7 +88,7 @@ const Scan = (props: Props) => {
 
   return (
     <>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} scroll={false}>
+      <Screen header={<Header />} scroll={false}>
         <Subheader title={t("scan.title")} subtitle={t("scan.subtitle")} onBack={() => router.back()} />
         {busy && printing}
         {/* Stay mounted while busy so a failed code isn't re-read the moment the camera returns. */}

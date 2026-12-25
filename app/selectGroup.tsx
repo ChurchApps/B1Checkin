@@ -14,7 +14,7 @@ import { Avatar, Badge, Button, EmptyState, Screen, Sheet } from "../src/compone
 
 interface GroupCategoryInterface { key: number, name: string, items: GroupInterface[] }
 
-const SelectGroup = (props: any) => {
+const SelectGroup = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const router = useRouter();
@@ -64,7 +64,7 @@ const SelectGroup = (props: any) => {
     let category = "";
     const gt: GroupCategoryInterface[] = [];
 
-    const sortedGroups = [...(serviceTimes?.groups || [])].sort((a, b) => ((a.categoryName || "") > (b.categoryName || "")) ? 1 : -1);
+    const sortedGroups = [...(serviceTimes?.groups || [])].sort((a, b) => (a.categoryName || "").localeCompare(b.categoryName || ""));
 
     sortedGroups?.forEach(g => {
       if (g.categoryName !== category) gt.push({ key: gt.length, name: g.categoryName || "", items: [] });
@@ -152,7 +152,7 @@ const SelectGroup = (props: any) => {
           <Text numberOfLines={1} style={{ fontSize: 18, fontFamily: theme.fonts.regular, color: theme.colors.textPrimary }}>{g.name}</Text>
           {(eligibility !== "unknown" || closed || room) && (
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-              {!closed && room && <Badge label={room.full ? "Full" : "Open"} tone={room.full ? "danger" : "success"} />}
+              {!closed && room && <Badge label={room.full ? t("selectGroup.full") : t("selectGroup.open")} tone={room.full ? "danger" : "success"} />}
               {closed && <Badge label={t("selectGroup.closed")} tone="danger" icon="do-not-disturb-on" />}
               {!closed && eligibility === "eligible" && <Badge label={t("selectGroup.eligible")} tone="success" icon="check-circle" />}
               {!closed && eligibility === "ineligible" && <Badge label={t("selectGroup.outsideRange")} tone="warning" icon="warning-amber" />}
@@ -216,7 +216,7 @@ const SelectGroup = (props: any) => {
 
   return (
     <>
-      <Screen header={<Header navigation={props.navigation} prominentLogo={true} />} footer={footer} scroll={false}>
+      <Screen header={<Header />} footer={footer} scroll={false}>
         {!!personName && (
           <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.md, marginTop: theme.spacing.lg }}>
             <Avatar name={personName} photoUri={person?.photo ? EnvironmentHelper.ContentRoot + person.photo : undefined} size={48} />
@@ -227,7 +227,7 @@ const SelectGroup = (props: any) => {
         )}
         <Subheader
           title={t("selectGroup.title")}
-          subtitle={t("selectGroup.subtitle", { serviceName: serviceTimes?.name || "this service" })}
+          subtitle={t("selectGroup.subtitle", { serviceName: serviceTimes?.name || "" })}
           onBack={() => router.back()}
         />
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: theme.spacing.xl }} style={{ flex: 1 }}>

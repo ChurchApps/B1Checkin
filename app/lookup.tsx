@@ -5,9 +5,7 @@ import { useTranslation } from "react-i18next";
 import { MaterialIcons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import QRCode from "react-native-qrcode-svg";
-import { RouteProp } from "@react-navigation/native";
-import { ScreenList } from "../src/screenList";
-import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, GuestRegisterHelper, PersonInterface, screenNavigationProps, VisitHelper } from "../src/helpers";
+import { ApiHelper, ArrayHelper, CachedData, EnvironmentHelper, FirebaseHelper, GuestRegisterHelper, PersonInterface, VisitHelper } from "../src/helpers";
 import WaitingList from "../src/components/WaitingList";
 import Header from "../src/components/Header";
 import IdleScreen from "../src/components/IdleScreen";
@@ -15,9 +13,6 @@ import { useCheckinTheme } from "../src/context/CheckinThemeContext";
 import { useInactivityTimer } from "../src/hooks/useInactivityTimer";
 import { useAppTheme } from "../src/theme";
 import { Avatar, Button, EmptyState, ListRow, NumberPad, Screen, Sheet, SkeletonList, TextField } from "../src/components/ui";
-
-type ProfileScreenRouteProp = RouteProp<ScreenList, "Lookup">;
-interface Props { navigation: screenNavigationProps; route: ProfileScreenRouteProp; }
 
 // Wait this long after the last keystroke before searching as the person types.
 const LIVE_SEARCH_DELAY_MS = 400;
@@ -45,7 +40,7 @@ const ScanCodeButton = ({ label, onPress }: { label: string; onPress: () => void
   );
 };
 
-const Lookup = (props: Props) => {
+const Lookup = () => {
   const { t } = useTranslation();
   const theme = useAppTheme();
   const { theme: checkinTheme } = useCheckinTheme();
@@ -176,7 +171,7 @@ const Lookup = (props: Props) => {
     if (CachedData.stationMode !== "checkout" && CachedData.startOnScanner) router.navigate("/scan");
     if (CachedData.userChurch?.church?.id) {
       ApiHelper.getAnonymous("/settings/public/" + CachedData.userChurch.church.id, "MembershipApi")
-        .then((settings: any) => { setShowQR(settings?.enableQRGuestRegistration === "true"); })
+        .then((settings: any) => { setShowQR(settings?.enableQRGuestRegistration === "true" && GuestRegisterHelper.isAvailable); })
         .catch(() => { setShowQR(false); });
     }
   }, []);
@@ -377,7 +372,7 @@ const Lookup = (props: Props) => {
   return (
     <>
       <Screen
-        header={<Header navigation={props.navigation} prominentLogo={true} />}
+        header={<Header />}
         onUserActivity={resetTimer}
         overlay={<IdleScreen visible={isIdle} onDismiss={dismiss} />}>
         {manned && !isIdle && <WaitingList phone={searchMode === "phone" ? phone : ""} failed={searchFailed} lookup={digits => {

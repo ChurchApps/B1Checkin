@@ -35,7 +35,6 @@ export class CachedData {
   static printer: AvailablePrinter = { model: "none", ipAddress: "", brand: "" };
 
   static kioskPin: string = "";
-  static kioskLocked: boolean = false;
 
   static labelTemplates: LabelTemplateInterface[] = [];
   static stationMode: "self" | "manned" | "checkout" = "self";

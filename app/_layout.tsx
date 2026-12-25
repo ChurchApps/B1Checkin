@@ -70,6 +70,8 @@ function RootLayout() {
             <Stack.Screen name="checkout" />
             <Stack.Screen name="scan" />
             <Stack.Screen name="printers" />
+            <Stack.Screen name="diagnostics" />
+            <Stack.Screen name="server" />
             <Stack.Screen name="setPin" />
             <Stack.Screen name="adminSettings" />
             <Stack.Screen name="privacyPolicy" />

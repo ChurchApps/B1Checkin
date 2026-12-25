@@ -33,7 +33,8 @@ export const ListRow: React.FC<Props> = ({ title, subtitle, left, right, onPress
     alignItems: "center",
     paddingHorizontal: theme.spacing.lg,
     gap: theme.spacing.md,
-    ...theme.elevation.e1
+    // The selected fill is translucent, and on Android a shadow shows through it.
+    ...(selected ? {} : theme.elevation.e1)
   };
 
   const renderRight = () => {

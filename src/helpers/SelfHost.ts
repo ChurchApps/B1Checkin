@@ -1,3 +1,4 @@
+// Set by scripts/selfhost.sh: the whole build targets one church's servers.
 export const selfHosted = process.env.EXPO_PUBLIC_STAGE === "selfhost";
 
 export function endpoint(raw?: string) {

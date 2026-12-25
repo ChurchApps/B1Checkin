@@ -114,9 +114,7 @@ const PinEntryModal = (props: PinEntryModalProps) => {
     if (step === "confirm") {
       if (pin === confirmPin) {
         await AsyncStorage.setItem("@KioskPIN", pin);
-        await AsyncStorage.setItem("@KioskLocked", "true");
         CachedData.kioskPin = pin;
-        CachedData.kioskLocked = true;
         onSuccess();
       } else {
         setError(t("setPin.pinMismatch"));

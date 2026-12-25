@@ -6,7 +6,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Updates from "expo-updates";
 import { useTranslation } from "react-i18next";
 import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
-import { ApiHelper, CachedData, EnvironmentHelper, SessionHelper } from "../src/helpers";
+import { ApiHelper, CachedData, EnvironmentHelper, ServerHelper, SessionHelper } from "../src/helpers";
+import ServerLink from "../src/components/ServerLink";
 import { useCheckinTheme } from "../src/context/CheckinThemeContext";
 import { fonts, palette } from "../src/theme/tokens";
 
@@ -30,6 +31,7 @@ export default function Splash() {
   const { t } = useTranslation();
   const { loadTheme } = useCheckinTheme();
   const [statusMessage, setStatusMessage] = React.useState("");
+  const [offline, setOffline] = React.useState(false);
   const navigationState = useRootNavigationState();
   const hasNavigated = useRef(false);
   const pendingNavigation = useRef<string | null>(null);
@@ -79,15 +81,13 @@ export default function Splash() {
   }, [isNavigationReady, safeNavigate]);
 
   useEffect(() => {
-    EnvironmentHelper.init();
     setStatusMessage(t("splash.initializing"));
-
-    const initTimer = setTimeout(() => {
-      checkForUpdates();
-    }, 100);
-
-    return () => clearTimeout(initTimer);
-  }, [t]);
+    // Without knowing which server a saved sign-in belongs to, it must not be sent anywhere.
+    EnvironmentHelper.init().then(checkForUpdates, () => {
+      EnvironmentHelper.connect();
+      safeNavigate("/login");
+    });
+  }, []);
 
   const checkForUpdates = async () => {
     try {
@@ -112,7 +112,7 @@ export default function Splash() {
 
   const checkStoredCredentials = async () => {
     try {
-      const [selectedChurchId, churchAppearance, savedPrinter, kioskPin, kioskLocked, stationMode, startOnScanner] = await AsyncStorage.multiGet(["@SelectedChurchId", "@ChurchAppearance", "@Printer", "@KioskPIN", "@KioskLocked", "@StationMode", "@StartOnScanner"]);
+      const [selectedChurchId, churchAppearance, savedPrinter, kioskPin, stationMode, startOnScanner] = await AsyncStorage.multiGet(["@SelectedChurchId", "@ChurchAppearance", "@Printer", "@KioskPIN", "@StationMode", "@StartOnScanner"]);
 
       if (stationMode[1] === "manned" || stationMode[1] === "checkout") {
         CachedData.stationMode = stationMode[1];
@@ -133,18 +133,17 @@ export default function Splash() {
       if (kioskPin[1]) {
         CachedData.kioskPin = kioskPin[1];
       }
-      if (kioskLocked[1] === "true") {
-        CachedData.kioskLocked = true;
-      }
 
       setStatusMessage(t("splash.loggingIn"));
       let churches = await SessionHelper.restore();
       while (churches === "offline") {
         setStatusMessage(t("splash.cantConnect"));
+        setOffline(true);
         await new Promise(resolve => setTimeout(resolve, 5000));
         if (!mounted.current) return;
         churches = await SessionHelper.restore();
       }
+      if (!mounted.current) return;
       if (!churches) {
         safeNavigate("/login");
         return;
@@ -186,6 +185,8 @@ export default function Splash() {
       <View style={{ alignItems: "center", gap: 16 }}>
         <IndeterminateBar />
         <Text style={{ fontSize: 15, fontFamily: fonts.regular, color: palette.ink3, textAlign: "center", paddingHorizontal: 24 }}>{statusMessage}</Text>
+        {/* A server that moved would otherwise leave the station retrying forever. */}
+        {offline && !!ServerHelper.address && <ServerLink />}
       </View>
     </View>
   );

@@ -64,7 +64,7 @@ test.describe("already checked in today", () => {
   const JOHN = "PER00000001";
   test.beforeEach(async ({ request }) => {
     const { attendance } = await apiLogin(request);
-    await deleteVisitsForPeople(request, attendance, DEMO.serviceId, [JOHN]);
+    await deleteVisitsForPeople(request, attendance, DEMO.serviceId, DEMO.smiths);
     await directCheckin(request, attendance, { serviceId: DEMO.serviceId, personId: JOHN, serviceTimeId: DEMO.serviceTimeId, groupId: DEMO.preschool });
   });
 

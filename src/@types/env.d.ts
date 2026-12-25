@@ -1,10 +1,3 @@
-declare module "@env" {
-  export const CONTENT_ROOT: string;
-  export const MEMBERSHIP_API: string;
-  export const ATTENDANCE_API: string;
-  export const STAGE: string | undefined;
-}
-
 declare module "react-native-qrcode-svg" {
   import { Component } from "react";
   interface QRCodeProps {
