@@ -31,9 +31,15 @@ export function usePickupReview(selectedVisitIds: string[], pickupPeople: Househ
         CachedData.clearFamily();
         navigation.reset({ index: 0, routes: [{ name: CachedData.home.slice(1) as never }] });
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         lock.current = false;
         setSubmitting(false);
+        // The server's pickup list is newer than the one loaded with this family.
+        if (error instanceof Error && error.message.startsWith("HTTP 409") && error.message.includes("notAuthorized")) {
+          setPending({ name: pickedBy, personId: pickedById, override: true });
+          setBlocked({ name: pickedBy, personId: pickedById, status: "notAuthorized" });
+          return;
+        }
         Toast.show(t("checkout.checkoutFailed"), "error");
       });
   };
